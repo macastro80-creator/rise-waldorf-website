@@ -1,8 +1,9 @@
 /**
  * RISE Waldorf School (crwaldorf.org) — Admin Hub Client Controller (admin-hub.js)
- * Drives Sections 1 & 2, top-pinned 1-click alerts with 60s Undo grace window,
- * Pre-Trial & 9-item Day-of SOP Checklists, field-trip clash warnings, and
- * read-only live previews for Sections 3–6 (editors arrive in Epic 4).
+ * Drives Sections 1–6: admissions CRM, dynamic grades, top-pinned 1-click alerts
+ * with 60s Undo grace window, Pre-Trial & 9-item Day-of SOP Checklists, field-trip
+ * clash warnings, and full UX-DR16 bilingual editors for Teachers, Letters/Broadcast,
+ * School Calendar, and Tuition/Trial Fees (Epics 3 & 4).
  */
 (function () {
   'use strict';
@@ -14,6 +15,9 @@
     lastMatchedChildren: 0,
     grades: [],
     teachers: [],
+    letters: [],
+    calendarEvents: [],
+    tuitionData: null,
     activeFamilyId: null,
     undoToken: null,
     undoTimer: null
@@ -29,6 +33,19 @@
     discarded_by_family: 'Descartado por la Familia',
     discarded_by_school: 'Descartado por la Escuela'
   };
+
+  var CATEGORY_LABELS = {
+    academic_term: 'Semanas de Clases',
+    holiday_break: 'Vacaciones / Cerrado',
+    field_trip: 'Excursión',
+    festival: 'Festival',
+    community: 'Comunidad'
+  };
+
+  var MONTH_SHORT_ES = [
+    '', 'Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun',
+    'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'
+  ];
 
   function esc(str) {
     return String(str === null || str === undefined ? '' : str)
@@ -101,7 +118,13 @@
       });
       closeDrawer();
       if (key === 'grades') loadGrades();
-      if (key === 'teachers' || key === 'comms' || key === 'calendar' || key === 'tuition') loadOverview();
+      if (key === 'teachers') loadTeachers();
+      if (key === 'comms') {
+        loadLetters();
+        loadFeedbacks();
+      }
+      if (key === 'calendar') loadCalendar();
+      if (key === 'tuition') loadTuition();
     }
 
     buttons.forEach(function (btn) {
@@ -539,48 +562,530 @@
     });
   }
 
-  function loadOverview() {
-    apiFetch('/api/admin/overview').then(function (resp) {
+  function initBilingualTabs() {
+    document.querySelectorAll('[data-bilingual-scope]').forEach(function (scope) {
+      var tabs = scope.querySelectorAll('[data-lang-tab]');
+      var panels = scope.querySelectorAll('[data-lang-panel]');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var lang = tab.getAttribute('data-lang-tab');
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+          });
+          panels.forEach(function (p) {
+            p.setAttribute('data-lang-hidden', p.getAttribute('data-lang-panel') === lang ? 'false' : 'true');
+          });
+        });
+      });
+    });
+  }
+
+  function showInlineMessage(el, message, isError) {
+    if (!el) return;
+    if (!message) {
+      el.hidden = true;
+      el.textContent = '';
+      return;
+    }
+    el.textContent = message;
+    el.hidden = false;
+  }
+
+  function clearFieldErrors(scope) {
+    if (!scope) return;
+    scope.querySelectorAll('.rws-field-error').forEach(function (el) {
+      el.classList.remove('rws-field-error');
+    });
+  }
+
+  function highlightMissingFields(scope, fieldMap, missingFields) {
+    clearFieldErrors(scope);
+    if (!Array.isArray(missingFields) || missingFields.length === 0) return;
+    missingFields.forEach(function (mf) {
+      var key = mf.lang + ':' + mf.field;
+      var el = fieldMap[key] || fieldMap[mf.field];
+      if (el) el.classList.add('rws-field-error');
+    });
+    var first = missingFields[0];
+    if (first && (first.lang === 'en' || first.lang === 'es')) {
+      var tab = scope.querySelector('[data-lang-tab="' + first.lang + '"]');
+      if (tab) tab.click();
+    }
+  }
+
+  function letterSlotLabel(l) {
+    var s = Number(l.slot_number);
+    if (s === 0) return 'Bienvenida (0)';
+    if (l.calendar_month >= 1 && l.calendar_month <= 12) return MONTH_SHORT_ES[l.calendar_month] + ' (' + s + ')';
+    if (s === 99) return 'Post-Visita (99)';
+    if (s === 101) return 'SOP: Confirm. Trial';
+    if (s === 102) return 'SOP: Agenda Jueves';
+    if (s === 103) return 'SOP: Recordatorio';
+    return 'Slot ' + s;
+  }
+
+  // ===========================================================================
+  // SECTION 3 — BILINGUAL TEACHER PROFILE MANAGER (Story 4.1, FR-19)
+  // ===========================================================================
+  function resetTeacherForm() {
+    var form = document.getElementById('form-teacher-editor');
+    if (!form) return;
+    form.reset();
+    document.getElementById('teacher-id').value = '';
+    document.getElementById('teacher-photo-url').value = '/assets/images/teacher-elena.svg';
+    document.getElementById('teacher-sort-order').value = String((state.teachers.length || 0) + 1);
+    document.getElementById('teacher-is-active').checked = true;
+    document.getElementById('teacher-editor-heading').textContent = 'Nuevo Perfil Docente';
+    clearFieldErrors(form);
+    showInlineMessage(document.getElementById('teacher-form-error'), '');
+    showInlineMessage(document.getElementById('teacher-form-success'), '');
+  }
+
+  function populateTeacherForm(t) {
+    var en = (t.translations_jsonb && t.translations_jsonb.en) || {};
+    var es = (t.translations_jsonb && t.translations_jsonb.es) || {};
+    document.getElementById('teacher-id').value = t.id || '';
+    document.getElementById('teacher-full-name').value = t.full_name || t.name || '';
+    document.getElementById('teacher-photo-url').value = t.photo_url || '/assets/images/teacher-elena.svg';
+    document.getElementById('teacher-sort-order').value = String(t.sort_order || 1);
+    document.getElementById('teacher-is-active').checked = t.is_active !== false;
+    document.getElementById('teacher-en-role').value = en.role_title || en.role || '';
+    document.getElementById('teacher-en-training').value = en.training || '';
+    document.getElementById('teacher-en-origin').value = en.origin || '';
+    document.getElementById('teacher-en-inspiration').value = en.inspiration || '';
+    document.getElementById('teacher-en-quote').value = en.quote || '';
+    document.getElementById('teacher-en-alt').value = en.photo_alt || '';
+    document.getElementById('teacher-es-role').value = es.role_title || es.role || '';
+    document.getElementById('teacher-es-training').value = es.training || '';
+    document.getElementById('teacher-es-origin').value = es.origin || '';
+    document.getElementById('teacher-es-inspiration').value = es.inspiration || '';
+    document.getElementById('teacher-es-quote').value = es.quote || '';
+    document.getElementById('teacher-es-alt').value = es.photo_alt || '';
+    document.getElementById('teacher-editor-heading').textContent = 'Editando: ' + (t.full_name || t.name || '');
+    clearFieldErrors(document.getElementById('form-teacher-editor'));
+    showInlineMessage(document.getElementById('teacher-form-error'), '');
+    showInlineMessage(document.getElementById('teacher-form-success'), '');
+    document.getElementById('form-teacher-editor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function submitTeacherForm(forceDraft) {
+    var form = document.getElementById('form-teacher-editor');
+    var errEl = document.getElementById('teacher-form-error');
+    var okEl = document.getElementById('teacher-form-success');
+    showInlineMessage(errEl, '');
+    showInlineMessage(okEl, '');
+
+    var id = document.getElementById('teacher-id').value.trim();
+    var isActive = forceDraft ? false : document.getElementById('teacher-is-active').checked;
+    var payload = {
+      full_name: document.getElementById('teacher-full-name').value,
+      photo_url: document.getElementById('teacher-photo-url').value,
+      sort_order: Number(document.getElementById('teacher-sort-order').value) || 1,
+      is_active: isActive,
+      translations_jsonb: {
+        en: {
+          role_title: document.getElementById('teacher-en-role').value,
+          training: document.getElementById('teacher-en-training').value,
+          origin: document.getElementById('teacher-en-origin').value,
+          inspiration: document.getElementById('teacher-en-inspiration').value,
+          quote: document.getElementById('teacher-en-quote').value,
+          photo_alt: document.getElementById('teacher-en-alt').value
+        },
+        es: {
+          role_title: document.getElementById('teacher-es-role').value,
+          training: document.getElementById('teacher-es-training').value,
+          origin: document.getElementById('teacher-es-origin').value,
+          inspiration: document.getElementById('teacher-es-inspiration').value,
+          quote: document.getElementById('teacher-es-quote').value,
+          photo_alt: document.getElementById('teacher-es-alt').value
+        }
+      }
+    };
+
+    var url = id ? '/api/admin/teachers/' + encodeURIComponent(id) : '/api/admin/teachers';
+    var method = id ? 'PUT' : 'POST';
+
+    apiFetch(url, { method: method, body: payload }).then(function (r) {
+      if (!r.json || !r.json.ok) {
+        var err = (r.json && r.json.error) || {};
+        showInlineMessage(errEl, err.message || 'No se pudo guardar el perfil.', true);
+        highlightMissingFields(form, {
+          full_name: document.getElementById('teacher-full-name'),
+          'en:role_title': document.getElementById('teacher-en-role'),
+          'en:training': document.getElementById('teacher-en-training'),
+          'en:origin': document.getElementById('teacher-en-origin'),
+          'en:inspiration': document.getElementById('teacher-en-inspiration'),
+          'es:role_title': document.getElementById('teacher-es-role'),
+          'es:training': document.getElementById('teacher-es-training'),
+          'es:origin': document.getElementById('teacher-es-origin'),
+          'es:inspiration': document.getElementById('teacher-es-inspiration')
+        }, err.missing_fields || []);
+        return;
+      }
+      clearFieldErrors(form);
+      showInlineMessage(
+        okEl,
+        isActive
+          ? '✓ Perfil publicado inmediatamente en /our-teachers/ y /es/our-teachers/.'
+          : '✓ Borrador guardado (Inactivo — oculto del sitio público).'
+      );
+      loadTeachers();
+    });
+  }
+
+  function loadTeachers() {
+    var listEl = document.getElementById('teachers-list');
+    if (!listEl) return;
+    apiFetch('/api/admin/teachers').then(function (resp) {
       if (!resp.json || !resp.json.ok) return;
-      var d = resp.json.data;
-      var tEl = document.getElementById('preview-teachers');
-      if (tEl) {
-        tEl.innerHTML = (d.teachers || []).map(function (t) {
-          return '<article class="rws-grade-card"><div class="rws-grade-card__header"><strong>' + esc(t.full_name || t.name) + '</strong></div>' +
-            '<div class="rws-grade-card__body">' + esc(t.is_active !== false ? 'Activo' : 'Inactivo') + '</div></article>';
+      state.teachers = (resp.json.data && resp.json.data.teachers) || [];
+      if (state.teachers.length === 0) {
+        listEl.innerHTML = '<div class="rws-drawer__card">No hay maestros registrados todavía.</div>';
+        return;
+      }
+      listEl.innerHTML = state.teachers.map(function (t, idx) {
+        var active = t.is_active !== false;
+        var roleEs = (t.translations_jsonb && t.translations_jsonb.es && (t.translations_jsonb.es.role_title || t.translations_jsonb.es.role)) || '';
+        return '<article class="rws-pipeline-row" data-teacher-row="' + esc(t.id) + '">' +
+          '<div class="rws-pipeline-row__head">' +
+          '<div><strong>' + esc(t.full_name || t.name) + '</strong> · <span style="font-size:0.88rem;color:var(--color-ink-muted);">' + esc(roleEs) + '</span>' +
+          '<div style="margin-top:0.25rem;"><span class="rws-badge ' + (active ? 'rws-badge--paid' : 'rws-badge--inactive') + '">' + (active ? 'Activo (Público)' : 'Inactivo / Borrador') + '</span> <span class="rws-badge">Orden ' + esc(t.sort_order) + '</span></div></div>' +
+          '<div style="display:flex;gap:0.4rem;flex-wrap:wrap;">' +
+          '<button type="button" class="rws-pill-btn" data-teacher-move="up" data-idx="' + idx + '"' + (idx === 0 ? ' disabled' : '') + '>↑</button>' +
+          '<button type="button" class="rws-pill-btn" data-teacher-move="down" data-idx="' + idx + '"' + (idx === state.teachers.length - 1 ? ' disabled' : '') + '>↓</button>' +
+          '<button type="button" class="rws-btn rws-btn--secondary" data-teacher-edit="' + esc(t.id) + '" style="padding:0.4rem 0.9rem;font-size:0.85rem;">Editar</button>' +
+          '<button type="button" class="rws-pill-btn" data-teacher-toggle="' + esc(t.id) + '" data-next-active="' + String(!active) + '">' + (active ? 'Desactivar' : 'Activar') + '</button>' +
+          '</div></div></article>';
+      }).join('');
+
+      listEl.querySelectorAll('[data-teacher-edit]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var t = state.teachers.find(function (x) { return x.id === btn.getAttribute('data-teacher-edit'); });
+          if (t) populateTeacherForm(t);
+        });
+      });
+
+      listEl.querySelectorAll('[data-teacher-toggle]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var tid = btn.getAttribute('data-teacher-toggle');
+          var nextActive = btn.getAttribute('data-next-active') === 'true';
+          apiFetch('/api/admin/teachers/' + encodeURIComponent(tid) + '/status', {
+            method: 'PATCH',
+            body: { is_active: nextActive }
+          }).then(function (r) {
+            if (!r.json || !r.json.ok) {
+              var msg = (r.json && r.json.error && r.json.error.message) || 'No se pudo cambiar el estado.';
+              showInlineMessage(document.getElementById('teacher-form-error'), msg, true);
+              return;
+            }
+            showUndoToast(nextActive ? 'Maestro activado en /our-teachers/.' : 'Maestro desactivado (oculto del sitio).', null);
+            loadTeachers();
+          });
+        });
+      });
+
+      listEl.querySelectorAll('[data-teacher-move]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var dir = btn.getAttribute('data-teacher-move');
+          var idx = Number(btn.getAttribute('data-idx'));
+          var targetIdx = dir === 'up' ? idx - 1 : idx + 1;
+          if (targetIdx < 0 || targetIdx >= state.teachers.length) return;
+          var ids = state.teachers.map(function (t) { return t.id; });
+          var tmp = ids[idx];
+          ids[idx] = ids[targetIdx];
+          ids[targetIdx] = tmp;
+          apiFetch('/api/admin/teachers/reorder', {
+            method: 'POST',
+            body: { ordered_ids: ids }
+          }).then(function () {
+            loadTeachers();
+          });
+        });
+      });
+    });
+  }
+
+  // ===========================================================================
+  // SECTION 4 — LETTERS, SOP TEMPLATES, BROADCAST & FEEDBACK INBOX (Story 4.2)
+  // ===========================================================================
+  function populateLetterForm(letter) {
+    if (!letter) return;
+    var en = (letter.translations_jsonb && letter.translations_jsonb.en) || {};
+    var es = (letter.translations_jsonb && letter.translations_jsonb.es) || {};
+    document.getElementById('letter-slot-select').value = String(letter.slot_number);
+    document.getElementById('letter-cadence-days').value = String(letter.send_cadence_days !== undefined ? letter.send_cadence_days : 30);
+    document.getElementById('letter-send-day').value = letter.send_day_of_month ? String(letter.send_day_of_month) : '';
+    document.getElementById('letter-is-active').checked = letter.is_active !== false;
+    document.getElementById('letter-en-subject').value = en.subject || '';
+    document.getElementById('letter-en-preview').value = en.preview_text || '';
+    document.getElementById('letter-en-body').value = en.body_markdown || '';
+    document.getElementById('letter-es-subject').value = es.subject || '';
+    document.getElementById('letter-es-preview').value = es.preview_text || '';
+    document.getElementById('letter-es-body').value = es.body_markdown || '';
+    document.querySelectorAll('[data-letter-pill]').forEach(function (p) {
+      p.setAttribute('aria-pressed', p.getAttribute('data-letter-pill') === String(letter.slot_number) ? 'true' : 'false');
+    });
+    clearFieldErrors(document.getElementById('form-letter-editor'));
+    showInlineMessage(document.getElementById('letter-form-error'), '');
+    showInlineMessage(document.getElementById('letter-form-success'), '');
+  }
+
+  function loadLetters() {
+    var selectEl = document.getElementById('letter-slot-select');
+    var pillsEl = document.getElementById('letter-slot-pills');
+    if (!selectEl) return;
+    apiFetch('/api/admin/letters').then(function (resp) {
+      if (!resp.json || !resp.json.ok) return;
+      state.letters = (resp.json.data && resp.json.data.letters) || [];
+      var currentSlot = selectEl.value;
+      selectEl.innerHTML = state.letters.map(function (l) {
+        return '<option value="' + esc(l.slot_number) + '">' + esc(letterSlotLabel(l)) + '</option>';
+      }).join('');
+      if (pillsEl) {
+        pillsEl.innerHTML = state.letters.map(function (l) {
+          return '<button type="button" class="rws-pill-btn" data-letter-pill="' + esc(l.slot_number) + '" aria-pressed="false">' + esc(letterSlotLabel(l)) + '</button>';
         }).join('');
+        pillsEl.querySelectorAll('[data-letter-pill]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var found = state.letters.find(function (x) { return String(x.slot_number) === btn.getAttribute('data-letter-pill'); });
+            if (found) populateLetterForm(found);
+          });
+        });
       }
-      var fEl = document.getElementById('preview-feedbacks');
-      if (fEl) {
-        var fbs = d.visit_feedbacks || [];
-        fEl.innerHTML = fbs.length
-          ? fbs.map(function (fb) { return '<p style="font-size:0.9rem;"><strong>' + esc(fb.parent_names) + ':</strong> ' + esc(fb.experience_reflection || fb.children_impression || '') + '</p>'; }).join('')
-          : '<p style="font-size:0.9rem;color:var(--color-ink-muted);">Aún no se han recibido reflexiones post-visita.</p>';
+      var target = state.letters.find(function (l) { return String(l.slot_number) === currentSlot; }) || state.letters[0];
+      if (target) populateLetterForm(target);
+    });
+  }
+
+  function loadFeedbacks() {
+    var el = document.getElementById('feedbacks-inbox');
+    if (!el) return;
+    apiFetch('/api/admin/feedbacks').then(function (resp) {
+      if (!resp.json || !resp.json.ok) return;
+      var fbs = (resp.json.data && resp.json.data.feedbacks) || [];
+      if (fbs.length === 0) {
+        el.innerHTML = '<p style="font-size:0.9rem;color:var(--color-ink-muted);margin:0;">Aún no se han recibido reflexiones post-visita.</p>';
+        return;
       }
-      var lEl = document.getElementById('preview-letters');
-      if (lEl) {
-        lEl.innerHTML = (d.aspirational_letters || []).map(function (l) {
-          return '<span class="rws-badge" style="margin:0.2rem;">Slot ' + esc(l.slot_number) + ': ' + esc((l.translations_jsonb && l.translations_jsonb.es && l.translations_jsonb.es.subject) || '') + '</span>';
-        }).join('');
+      el.innerHTML = fbs.map(function (fb) {
+        return '<article class="rws-pipeline-row">' +
+          '<div class="rws-pipeline-row__head">' +
+          '<div><strong>' + esc(fb.parent_names || 'Familia') + '</strong> <span style="font-size:0.82rem;color:var(--color-ink-muted);">(' + esc(fb.reference_code) + ') · ' + esc((fb.submitted_at || '').slice(0, 10)) + '</span>' +
+          '<div style="font-size:0.88rem;margin-top:0.25rem;">' + esc(fb.experience_reflection || '') + ' ' + esc(fb.children_impression || '') + '</div>' +
+          '<div style="margin-top:0.3rem;display:flex;gap:0.35rem;flex-wrap:wrap;">' +
+          (fb.interested_in_trial ? '<span class="rws-badge rws-badge--paid">Interés en Trial</span>' : '') +
+          (fb.interested_in_lots ? '<span class="rws-badge rws-badge--lot">Interés en Lotes</span>' : '') +
+          '</div></div>' +
+          '<button type="button" class="rws-btn rws-btn--secondary" data-open-feedback-family="' + esc(fb.family_id) + '" style="padding:0.4rem 0.9rem;font-size:0.85rem;">Abrir ficha</button>' +
+          '</div></article>';
+      }).join('');
+      el.querySelectorAll('[data-open-feedback-family]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openFamilyDrawer(btn.getAttribute('data-open-feedback-family'));
+        });
+      });
+    });
+  }
+
+  function runBroadcastPreview() {
+    var box = document.getElementById('broadcast-preview-box');
+    var payload = {
+      segment: {
+        quick_filter: document.getElementById('broadcast-quick-filter').value,
+        birth_date_from: document.getElementById('broadcast-dob-from').value,
+        birth_date_to: document.getElementById('broadcast-dob-to').value
       }
-      var cEl = document.getElementById('preview-calendar');
-      if (cEl) {
-        cEl.innerHTML = (d.school_calendar_events || []).map(function (ev) {
-          return '<div class="rws-pipeline-row"><strong>' + esc((ev.translations_jsonb && ev.translations_jsonb.es && ev.translations_jsonb.es.title) || ev.id) + '</strong> · ' + esc(ev.start_date) + ' – ' + esc(ev.end_date) + ' · <span class="rws-badge">' + esc(ev.event_category) + ' / ' + esc(ev.visibility) + '</span></div>';
-        }).join('');
+    };
+    apiFetch('/api/admin/broadcast/preview', { method: 'POST', body: payload }).then(function (r) {
+      if (!r.json || !r.json.ok || !box) return;
+      var d = r.json.data;
+      box.textContent =
+        'Destinatarios elegibles: ' + d.recipient_count +
+        ' (EN: ' + d.locale_breakdown.en + ' · ES: ' + d.locale_breakdown.es + ')' +
+        ' — Excluidos por baja o descarte: ' + d.excluded_count + '.';
+      box.hidden = false;
+    });
+  }
+
+  // ===========================================================================
+  // SECTION 5 — SCHOOL CALENDAR MANAGER (Story 4.3, FR-20B)
+  // ===========================================================================
+  function resetCalendarForm() {
+    var form = document.getElementById('form-calendar-editor');
+    if (!form) return;
+    form.reset();
+    document.getElementById('cal-id').value = '';
+    document.getElementById('cal-sort-order').value = '100';
+    document.getElementById('cal-editor-heading').textContent = 'Nuevo Evento de Calendario';
+    clearFieldErrors(form);
+    showInlineMessage(document.getElementById('cal-form-error'), '');
+    showInlineMessage(document.getElementById('cal-form-success'), '');
+  }
+
+  function populateCalendarForm(ev) {
+    var en = (ev.translations_jsonb && ev.translations_jsonb.en) || {};
+    var es = (ev.translations_jsonb && ev.translations_jsonb.es) || {};
+    document.getElementById('cal-id').value = ev.id || '';
+    document.getElementById('cal-start-date').value = ev.start_date || '';
+    document.getElementById('cal-end-date').value = ev.end_date || '';
+    document.getElementById('cal-category').value = ev.event_category || 'academic_term';
+    document.getElementById('cal-visibility').value = ev.visibility || 'public';
+    document.getElementById('cal-sort-order').value = String(ev.sort_order || 100);
+    document.getElementById('cal-en-title').value = en.title || '';
+    document.getElementById('cal-en-desc').value = en.description || '';
+    document.getElementById('cal-en-location').value = en.location_label || '';
+    document.getElementById('cal-es-title').value = es.title || '';
+    document.getElementById('cal-es-desc').value = es.description || '';
+    document.getElementById('cal-es-location').value = es.location_label || '';
+    document.getElementById('cal-editor-heading').textContent = 'Editando evento: ' + (es.title || en.title || ev.id);
+    clearFieldErrors(document.getElementById('form-calendar-editor'));
+    showInlineMessage(document.getElementById('cal-form-error'), '');
+    showInlineMessage(document.getElementById('cal-form-success'), '');
+    document.getElementById('form-calendar-editor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function loadCalendar() {
+    var listEl = document.getElementById('calendar-list');
+    if (!listEl) return;
+    apiFetch('/api/admin/calendar').then(function (resp) {
+      if (!resp.json || !resp.json.ok) return;
+      state.calendarEvents = (resp.json.data && resp.json.data.events) || [];
+      if (state.calendarEvents.length === 0) {
+        listEl.innerHTML = '<div class="rws-drawer__card">Sin eventos registrados.</div>';
+        return;
       }
-      var tuEl = document.getElementById('preview-tuition');
-      if (tuEl) {
-        tuEl.innerHTML = (d.tuition_schedules || []).map(function (ts) {
-          return '<article class="rws-grade-card"><div class="rws-grade-card__header"><strong>' + esc(ts.grade_slug || ts.grade_id) + '</strong></div>' +
-            '<div class="rws-grade-card__body">Anual: $' + esc(ts.annual_tuition) + ' · Semestral: $' + esc(ts.semester_tuition) + ' · Materiales: $' + esc(ts.materials_fee) + ' · Trial: $' + esc(ts.trial_fee) + '</div></article>';
-        }).join('');
+      listEl.innerHTML = state.calendarEvents.map(function (ev) {
+        var titleEs = (ev.translations_jsonb && ev.translations_jsonb.es && ev.translations_jsonb.es.title) || ev.id;
+        var visCls = ev.visibility === 'public' ? 'rws-badge--paid' : 'rws-badge--internal';
+        var catCls = ev.event_category === 'festival' ? 'rws-badge--festival' : (ev.event_category === 'holiday_break' || ev.event_category === 'field_trip') ? 'rws-badge--lot' : '';
+        return '<article class="rws-pipeline-row">' +
+          '<div class="rws-pipeline-row__head">' +
+          '<div><strong>' + esc(titleEs) + '</strong> · <span style="font-size:0.88rem;color:var(--color-ink-muted);">' + esc(ev.start_date) + ' – ' + esc(ev.end_date) + '</span>' +
+          '<div style="margin-top:0.25rem;display:flex;gap:0.35rem;flex-wrap:wrap;">' +
+          '<span class="rws-badge ' + catCls + '">' + esc(CATEGORY_LABELS[ev.event_category] || ev.event_category) + '</span>' +
+          '<span class="rws-badge ' + visCls + '">' + (ev.visibility === 'public' ? 'Público' : 'Solo Interno') + '</span>' +
+          '</div></div>' +
+          '<div style="display:flex;gap:0.4rem;flex-wrap:wrap;">' +
+          '<button type="button" class="rws-btn rws-btn--secondary" data-cal-edit="' + esc(ev.id) + '" style="padding:0.4rem 0.9rem;font-size:0.85rem;">Editar</button>' +
+          '<button type="button" class="rws-pill-btn" data-cal-delete="' + esc(ev.id) + '">Eliminar</button>' +
+          '</div></div></article>';
+      }).join('');
+
+      listEl.querySelectorAll('[data-cal-edit]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var ev = state.calendarEvents.find(function (x) { return x.id === btn.getAttribute('data-cal-edit'); });
+          if (ev) populateCalendarForm(ev);
+        });
+      });
+      listEl.querySelectorAll('[data-cal-delete]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var id = btn.getAttribute('data-cal-delete');
+          apiFetch('/api/admin/calendar/' + encodeURIComponent(id), { method: 'DELETE' }).then(function () {
+            showUndoToast('Evento eliminado del calendario escolar.', null);
+            loadCalendar();
+          });
+        });
+      });
+    });
+  }
+
+  // ===========================================================================
+  // SECTION 6 — TUITION & TRIAL COST MANAGER (Story 4.3, FR-20C)
+  // ===========================================================================
+  function loadTuition() {
+    var listEl = document.getElementById('tuition-editor-list');
+    if (!listEl) return;
+    apiFetch('/api/admin/tuition').then(function (resp) {
+      if (!resp.json || !resp.json.ok) return;
+      state.tuitionData = resp.json.data;
+      var tfs = state.tuitionData.trial_fee_summary;
+      if (tfs) {
+        var en = (tfs.translations_jsonb && tfs.translations_jsonb.en) || {};
+        var es = (tfs.translations_jsonb && tfs.translations_jsonb.es) || {};
+        document.getElementById('trial-fee-amount').value = String(tfs.amount !== undefined ? tfs.amount : 150);
+        document.getElementById('trial-fee-currency').value = state.tuitionData.currency || 'USD';
+        document.getElementById('trial-fee-en-title').value = en.title || '';
+        document.getElementById('trial-fee-en-desc').value = en.description || '';
+        document.getElementById('trial-fee-es-title').value = es.title || '';
+        document.getElementById('trial-fee-es-desc').value = es.description || '';
       }
+
+      var schedules = state.tuitionData.schedules || [];
+      listEl.innerHTML = schedules.map(function (s) {
+        var en = (s.translations_jsonb && s.translations_jsonb.en) || {};
+        var es = (s.translations_jsonb && s.translations_jsonb.es) || {};
+        return '<form class="rws-bilingual-editor" data-tuition-grade-form="' + esc(s.grade_id) + '" data-grade-slug="' + esc(s.grade_slug) + '" novalidate>' +
+          '<h3 style="margin:0;font-size:1.2rem;">' + esc(s.grade_name_es) + ' <span style="font-size:0.85rem;color:var(--color-ink-muted);">(' + esc(s.grade_name_en) + ')</span></h3>' +
+          '<div class="rws-tuition-edit-grid">' +
+          '<div><label class="rws-label">Anual ($)</label><input type="number" step="0.01" min="0" name="annual_tuition" class="rws-input" value="' + esc(s.annual_tuition) + '" /></div>' +
+          '<div><label class="rws-label">Semestral ($)</label><input type="number" step="0.01" min="0" name="semester_tuition" class="rws-input" value="' + esc(s.semester_tuition) + '" /></div>' +
+          '<div><label class="rws-label">Materiales ($)</label><input type="number" step="0.01" min="0" name="materials_fee" class="rws-input" value="' + esc(s.materials_fee) + '" /></div>' +
+          '<div><label class="rws-label">Trial ($)</label><input type="number" step="0.01" min="0" name="trial_fee" class="rws-input" value="' + esc(s.trial_fee) + '" /></div>' +
+          '</div>' +
+          '<div class="rws-bilingual-grid">' +
+          '<div class="rws-bilingual-col"><p class="rws-bilingual-col__title">English (EN)</p>' +
+          '<div><label class="rws-label">Schedule *</label><input type="text" name="en_schedule" class="rws-input" value="' + esc(en.schedule_label || '') + '" /></div>' +
+          '<div><label class="rws-label">Materials Description *</label><textarea name="en_materials" class="rws-textarea">' + esc(en.materials_description || '') + '</textarea></div>' +
+          '<div><label class="rws-label">Notes</label><input type="text" name="en_notes" class="rws-input" value="' + esc(en.notes || '') + '" /></div>' +
+          '</div>' +
+          '<div class="rws-bilingual-col"><p class="rws-bilingual-col__title">Español (ES)</p>' +
+          '<div><label class="rws-label">Horario *</label><input type="text" name="es_schedule" class="rws-input" value="' + esc(es.schedule_label || '') + '" /></div>' +
+          '<div><label class="rws-label">Descripción de materiales *</label><textarea name="es_materials" class="rws-textarea">' + esc(es.materials_description || '') + '</textarea></div>' +
+          '<div><label class="rws-label">Notas</label><input type="text" name="es_notes" class="rws-input" value="' + esc(es.notes || '') + '" /></div>' +
+          '</div></div>' +
+          '<div class="rws-inline-error" data-grade-err hidden></div>' +
+          '<div class="rws-inline-success" data-grade-ok hidden></div>' +
+          '<div class="rws-editor-actions"><button type="submit" class="rws-btn rws-btn--primary">Guardar costos de este grado</button></div>' +
+          '</form>';
+      }).join('');
+
+      listEl.querySelectorAll('[data-tuition-grade-form]').forEach(function (gForm) {
+        gForm.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var errEl = gForm.querySelector('[data-grade-err]');
+          var okEl = gForm.querySelector('[data-grade-ok]');
+          showInlineMessage(errEl, '');
+          showInlineMessage(okEl, '');
+          apiFetch('/api/admin/tuition', {
+            method: 'PUT',
+            body: {
+              currency: document.getElementById('trial-fee-currency').value || 'USD',
+              schedule: {
+                grade_id: gForm.getAttribute('data-tuition-grade-form'),
+                grade_slug: gForm.getAttribute('data-grade-slug'),
+                annual_tuition: Number(gForm.elements.annual_tuition.value),
+                semester_tuition: Number(gForm.elements.semester_tuition.value),
+                materials_fee: Number(gForm.elements.materials_fee.value),
+                trial_fee: Number(gForm.elements.trial_fee.value),
+                translations_jsonb: {
+                  en: {
+                    schedule_label: gForm.elements.en_schedule.value,
+                    materials_description: gForm.elements.en_materials.value,
+                    notes: gForm.elements.en_notes.value
+                  },
+                  es: {
+                    schedule_label: gForm.elements.es_schedule.value,
+                    materials_description: gForm.elements.es_materials.value,
+                    notes: gForm.elements.es_notes.value
+                  }
+                }
+              }
+            }
+          }).then(function (r) {
+            if (!r.json || !r.json.ok) {
+              showInlineMessage(errEl, (r.json && r.json.error && r.json.error.message) || 'No se pudo guardar.', true);
+              return;
+            }
+            showInlineMessage(okEl, '✓ Costos actualizados en vivo en /admissions-tuition/ y /es/admissions-tuition/.');
+          });
+        });
+      });
     });
   }
 
   document.addEventListener('DOMContentLoaded', function () {
     initSidebarNav();
+    initBilingualTabs();
     loadMe();
     loadAlerts();
     loadFamilies();
@@ -625,7 +1130,236 @@
           b.textContent = 'Segmento cargado desde Sección 1: ' + state.lastFamilies.length + ' familia(s) (' + state.lastMatchedChildren + ' niño(s)).';
           b.hidden = false;
         }
+        var qf = document.getElementById('broadcast-quick-filter');
+        var bf = document.getElementById('broadcast-dob-from');
+        var bt = document.getElementById('broadcast-dob-to');
+        if (qf) qf.value = state.quickFilter || '';
+        if (bf) bf.value = (document.getElementById('filter-dob-from') && document.getElementById('filter-dob-from').value) || '';
+        if (bt) bt.value = (document.getElementById('filter-dob-to') && document.getElementById('filter-dob-to').value) || '';
         if (window._rwsOpenAdminSection) window._rwsOpenAdminSection('comms');
+        runBroadcastPreview();
+      });
+    }
+
+    // Section 3: Teacher Editor listeners
+    var newTeacherBtn = document.getElementById('btn-new-teacher');
+    if (newTeacherBtn) newTeacherBtn.addEventListener('click', resetTeacherForm);
+    var resetTeacherBtn = document.getElementById('btn-reset-teacher');
+    if (resetTeacherBtn) resetTeacherBtn.addEventListener('click', resetTeacherForm);
+    var teacherDraftBtn = document.getElementById('btn-save-teacher-draft');
+    if (teacherDraftBtn) teacherDraftBtn.addEventListener('click', function () { submitTeacherForm(true); });
+    var teacherForm = document.getElementById('form-teacher-editor');
+    if (teacherForm) {
+      teacherForm.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        submitTeacherForm(false);
+      });
+    }
+
+    // Section 4: Letters Editor & Broadcast listeners
+    var letterSelect = document.getElementById('letter-slot-select');
+    if (letterSelect) {
+      letterSelect.addEventListener('change', function () {
+        var found = state.letters.find(function (l) { return String(l.slot_number) === letterSelect.value; });
+        if (found) populateLetterForm(found);
+      });
+    }
+    var letterForm = document.getElementById('form-letter-editor');
+    if (letterForm) {
+      letterForm.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var errEl = document.getElementById('letter-form-error');
+        var okEl = document.getElementById('letter-form-success');
+        showInlineMessage(errEl, '');
+        showInlineMessage(okEl, '');
+        var slot = document.getElementById('letter-slot-select').value;
+        var domVal = document.getElementById('letter-send-day').value;
+        apiFetch('/api/admin/letters/' + encodeURIComponent(slot), {
+          method: 'PUT',
+          body: {
+            send_cadence_days: Number(document.getElementById('letter-cadence-days').value) || 0,
+            send_day_of_month: domVal ? Number(domVal) : null,
+            is_active: document.getElementById('letter-is-active').checked,
+            translations_jsonb: {
+              en: {
+                subject: document.getElementById('letter-en-subject').value,
+                preview_text: document.getElementById('letter-en-preview').value,
+                body_markdown: document.getElementById('letter-en-body').value
+              },
+              es: {
+                subject: document.getElementById('letter-es-subject').value,
+                preview_text: document.getElementById('letter-es-preview').value,
+                body_markdown: document.getElementById('letter-es-body').value
+              }
+            }
+          }
+        }).then(function (r) {
+          if (!r.json || !r.json.ok) {
+            var err = (r.json && r.json.error) || {};
+            showInlineMessage(errEl, err.message || 'No se pudo guardar la carta.', true);
+            highlightMissingFields(letterForm, {
+              'en:subject': document.getElementById('letter-en-subject'),
+              'en:body_markdown': document.getElementById('letter-en-body'),
+              'es:subject': document.getElementById('letter-es-subject'),
+              'es:body_markdown': document.getElementById('letter-es-body')
+            }, err.missing_fields || []);
+            return;
+          }
+          clearFieldErrors(letterForm);
+          showInlineMessage(okEl, '✓ Carta guardada y lista para los próximos envíos automáticos.');
+          loadLetters();
+        });
+      });
+    }
+
+    var previewCastBtn = document.getElementById('btn-preview-broadcast');
+    if (previewCastBtn) previewCastBtn.addEventListener('click', runBroadcastPreview);
+    var castForm = document.getElementById('form-broadcast');
+    if (castForm) {
+      castForm.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var errEl = document.getElementById('broadcast-form-error');
+        var okEl = document.getElementById('broadcast-form-success');
+        showInlineMessage(errEl, '');
+        showInlineMessage(okEl, '');
+        apiFetch('/api/admin/broadcast', {
+          method: 'POST',
+          body: {
+            segment: {
+              quick_filter: document.getElementById('broadcast-quick-filter').value,
+              birth_date_from: document.getElementById('broadcast-dob-from').value,
+              birth_date_to: document.getElementById('broadcast-dob-to').value
+            },
+            translations_jsonb: {
+              en: {
+                subject: document.getElementById('broadcast-en-subject').value,
+                body_markdown: document.getElementById('broadcast-en-body').value
+              },
+              es: {
+                subject: document.getElementById('broadcast-es-subject').value,
+                body_markdown: document.getElementById('broadcast-es-body').value
+              }
+            }
+          }
+        }).then(function (r) {
+          if (!r.json || !r.json.ok) {
+            var err = (r.json && r.json.error) || {};
+            showInlineMessage(errEl, err.message || 'No se pudo enviar el comunicado.', true);
+            highlightMissingFields(castForm, {
+              'en:subject': document.getElementById('broadcast-en-subject'),
+              'en:body_markdown': document.getElementById('broadcast-en-body'),
+              'es:subject': document.getElementById('broadcast-es-subject'),
+              'es:body_markdown': document.getElementById('broadcast-es-body')
+            }, err.missing_fields || []);
+            return;
+          }
+          clearFieldErrors(castForm);
+          var d = r.json.data;
+          showInlineMessage(okEl, '✓ Comunicado enviado a ' + d.sent_count + ' familia(s) (EN: ' + d.locale_breakdown.en + ', ES: ' + d.locale_breakdown.es + '; excluidas: ' + d.excluded_count + ').');
+        });
+      });
+    }
+
+    // Section 5: Calendar Manager listeners
+    var newCalBtn = document.getElementById('btn-new-calendar-event');
+    if (newCalBtn) newCalBtn.addEventListener('click', resetCalendarForm);
+    var resetCalBtn = document.getElementById('btn-reset-calendar');
+    if (resetCalBtn) resetCalBtn.addEventListener('click', resetCalendarForm);
+    var calForm = document.getElementById('form-calendar-editor');
+    if (calForm) {
+      calForm.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var errEl = document.getElementById('cal-form-error');
+        var okEl = document.getElementById('cal-form-success');
+        showInlineMessage(errEl, '');
+        showInlineMessage(okEl, '');
+        var id = document.getElementById('cal-id').value.trim();
+        var url = id ? '/api/admin/calendar/' + encodeURIComponent(id) : '/api/admin/calendar';
+        var method = id ? 'PUT' : 'POST';
+        apiFetch(url, {
+          method: method,
+          body: {
+            start_date: document.getElementById('cal-start-date').value,
+            end_date: document.getElementById('cal-end-date').value,
+            event_category: document.getElementById('cal-category').value,
+            visibility: document.getElementById('cal-visibility').value,
+            sort_order: Number(document.getElementById('cal-sort-order').value) || 100,
+            translations_jsonb: {
+              en: {
+                title: document.getElementById('cal-en-title').value,
+                description: document.getElementById('cal-en-desc').value,
+                location_label: document.getElementById('cal-en-location').value
+              },
+              es: {
+                title: document.getElementById('cal-es-title').value,
+                description: document.getElementById('cal-es-desc').value,
+                location_label: document.getElementById('cal-es-location').value
+              }
+            }
+          }
+        }).then(function (r) {
+          if (!r.json || !r.json.ok) {
+            var err = (r.json && r.json.error) || {};
+            showInlineMessage(errEl, err.message || 'No se pudo guardar el evento.', true);
+            highlightMissingFields(calForm, {
+              'en:title': document.getElementById('cal-en-title'),
+              'en:description': document.getElementById('cal-en-desc'),
+              'es:title': document.getElementById('cal-es-title'),
+              'es:description': document.getElementById('cal-es-desc')
+            }, err.missing_fields || []);
+            return;
+          }
+          clearFieldErrors(calForm);
+          showInlineMessage(okEl, '✓ Evento guardado y sincronizado en /visit/ y /rise-community/.');
+          loadCalendar();
+        });
+      });
+    }
+
+    // Section 6: Trial Fee Summary listener
+    var trialFeeForm = document.getElementById('form-trial-fee');
+    if (trialFeeForm) {
+      trialFeeForm.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var errEl = document.getElementById('trial-fee-error');
+        var okEl = document.getElementById('trial-fee-success');
+        showInlineMessage(errEl, '');
+        showInlineMessage(okEl, '');
+        apiFetch('/api/admin/tuition', {
+          method: 'PUT',
+          body: {
+            currency: document.getElementById('trial-fee-currency').value || 'USD',
+            sync_to_grades: document.getElementById('trial-fee-sync').checked,
+            trial_fee_summary: {
+              amount: Number(document.getElementById('trial-fee-amount').value),
+              translations_jsonb: {
+                en: {
+                  title: document.getElementById('trial-fee-en-title').value,
+                  description: document.getElementById('trial-fee-en-desc').value
+                },
+                es: {
+                  title: document.getElementById('trial-fee-es-title').value,
+                  description: document.getElementById('trial-fee-es-desc').value
+                }
+              }
+            }
+          }
+        }).then(function (r) {
+          if (!r.json || !r.json.ok) {
+            var err = (r.json && r.json.error) || {};
+            showInlineMessage(errEl, err.message || 'No se pudo guardar el costo del Trial.', true);
+            highlightMissingFields(trialFeeForm, {
+              'en:title': document.getElementById('trial-fee-en-title'),
+              'en:description': document.getElementById('trial-fee-en-desc'),
+              'es:title': document.getElementById('trial-fee-es-title'),
+              'es:description': document.getElementById('trial-fee-es-desc')
+            }, err.missing_fields || []);
+            return;
+          }
+          clearFieldErrors(trialFeeForm);
+          showInlineMessage(okEl, '✓ Costo del Trial actualizado en vivo en /admissions-tuition/.');
+          loadTuition();
+        });
       });
     }
 

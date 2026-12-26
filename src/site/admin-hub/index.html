@@ -220,38 +220,429 @@
           </div>
         </section>
 
-        <!-- SECTIONS 3–6: Live Read-Only Previews (Full Bilingual Editors in Epic 4) -->
+        <!-- SECTION 3: Maestros — Bilingual Teacher Profile & Staff Rotation Manager (FR-19, Story 4.1) -->
         <section id="panel-teachers" class="rws-admin-panel" hidden>
-          <span class="rws-eyebrow">Sección 3 · Vista Previa (Editor completo en Epic 4)</span>
-          <h1>Maestros Activos (`/our-teachers/`)</h1>
-          <div id="preview-teachers" class="rws-grade-grid"></div>
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+            <div>
+              <span class="rws-eyebrow">Sección 3 · Editor Bilingüe de Maestros (`/our-teachers/`)</span>
+              <h1 style="font-size: clamp(1.75rem, 3vw, 2.3rem); margin: 0;">Maestros y Rotación de Personal</h1>
+            </div>
+            <button type="button" id="btn-new-teacher" class="rws-btn rws-btn--primary">+ Agregar Maestro/a</button>
+          </div>
+
+          <form id="form-teacher-editor" class="rws-bilingual-editor" data-bilingual-scope style="margin-bottom:var(--space-md);" novalidate>
+            <input type="hidden" id="teacher-id" />
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-xs);">
+              <h2 id="teacher-editor-heading" style="margin:0; font-size:1.35rem;">Nuevo Perfil Docente</h2>
+              <label style="display:inline-flex; align-items:center; gap:0.5rem; font-weight:600; min-height:44px;">
+                <input type="checkbox" id="teacher-is-active" checked style="width:20px; height:20px; accent-color:var(--color-forest);" />
+                <span>Activo (publicado en `/our-teachers/`)</span>
+              </label>
+            </div>
+
+            <div class="rws-date-filter-grid">
+              <div>
+                <label class="rws-label" for="teacher-full-name">Nombre completo *</label>
+                <input type="text" id="teacher-full-name" class="rws-input" placeholder="Ej. Valeria Castro" required />
+              </div>
+              <div>
+                <label class="rws-label" for="teacher-photo-url">URL o ruta de foto</label>
+                <input type="text" id="teacher-photo-url" class="rws-input" value="/assets/images/teacher-elena.svg" />
+              </div>
+              <div>
+                <label class="rws-label" for="teacher-sort-order">Orden</label>
+                <input type="number" id="teacher-sort-order" class="rws-input" min="1" value="1" />
+              </div>
+            </div>
+
+            <div class="rws-lang-tabs" role="tablist" aria-label="Idioma del editor docente">
+              <button type="button" class="rws-lang-tab" role="tab" data-lang-tab="en" aria-selected="true">English (EN)</button>
+              <button type="button" class="rws-lang-tab" role="tab" data-lang-tab="es" aria-selected="false">Español (ES)</button>
+            </div>
+
+            <div class="rws-bilingual-grid">
+              <div class="rws-bilingual-col" data-lang-panel="en">
+                <p class="rws-bilingual-col__title">English (EN)</p>
+                <div>
+                  <label class="rws-label" for="teacher-en-role">Role / Grade *</label>
+                  <input type="text" id="teacher-en-role" class="rws-input" />
+                </div>
+                <div>
+                  <label class="rws-label" for="teacher-en-training">Training (Formación) *</label>
+                  <textarea id="teacher-en-training" class="rws-textarea"></textarea>
+                </div>
+                <div>
+                  <label class="rws-label" for="teacher-en-origin">Origin (De dónde es) *</label>
+                  <textarea id="teacher-en-origin" class="rws-textarea"></textarea>
+                </div>
+                <div>
+                  <label class="rws-label" for="teacher-en-inspiration">Inspiration *</label>
+                  <textarea id="teacher-en-inspiration" class="rws-textarea"></textarea>
+                </div>
+                <div>
+                  <label class="rws-label" for="teacher-en-quote">Quote (optional)</label>
+                  <input type="text" id="teacher-en-quote" class="rws-input" />
+                </div>
+                <div>
+                  <label class="rws-label" for="teacher-en-alt">Photo Alt Text</label>
+                  <input type="text" id="teacher-en-alt" class="rws-input" />
+                </div>
+              </div>
+
+              <div class="rws-bilingual-col" data-lang-panel="es" data-lang-hidden="true">
+                <p class="rws-bilingual-col__title">Español (ES)</p>
+                <div>
+                  <label class="rws-label" for="teacher-es-role">Rol / Grado *</label>
+                  <input type="text" id="teacher-es-role" class="rws-input" />
+                </div>
+                <div>
+                  <label class="rws-label" for="teacher-es-training">Formación *</label>
+                  <textarea id="teacher-es-training" class="rws-textarea"></textarea>
+                </div>
+                <div>
+                  <label class="rws-label" for="teacher-es-origin">De dónde es *</label>
+                  <textarea id="teacher-es-origin" class="rws-textarea"></textarea>
+                </div>
+                <div>
+                  <label class="rws-label" for="teacher-es-inspiration">Inspiración *</label>
+                  <textarea id="teacher-es-inspiration" class="rws-textarea"></textarea>
+                </div>
+                <div>
+                  <label class="rws-label" for="teacher-es-quote">Cita breve (opcional)</label>
+                  <input type="text" id="teacher-es-quote" class="rws-input" />
+                </div>
+                <div>
+                  <label class="rws-label" for="teacher-es-alt">Texto alternativo de foto</label>
+                  <input type="text" id="teacher-es-alt" class="rws-input" />
+                </div>
+              </div>
+            </div>
+
+            <div id="teacher-form-error" class="rws-inline-error" role="alert" hidden></div>
+            <div id="teacher-form-success" class="rws-inline-success" role="status" aria-live="polite" hidden></div>
+
+            <div class="rws-editor-actions">
+              <button type="submit" id="btn-save-teacher" class="rws-btn rws-btn--primary">Guardar Maestro/a</button>
+              <button type="button" id="btn-save-teacher-draft" class="rws-btn rws-btn--secondary">Guardar como borrador (Inactivo)</button>
+              <button type="button" id="btn-reset-teacher" class="rws-pill-btn">Cancelar / Limpiar</button>
+            </div>
+          </form>
+
+          <div id="teachers-list" class="rws-pipeline-list"></div>
         </section>
 
+        <!-- SECTION 4: Seguimiento y Comunicaciones (FR-20, Story 4.2) -->
         <section id="panel-comms" class="rws-admin-panel" hidden>
-          <span class="rws-eyebrow">Sección 4 · Bandeja de Feedback y 12 Cartas Mensuales</span>
-          <h1>Seguimiento y Comunicaciones</h1>
-          <div id="comms-segment-banner" class="rws-confirmation-note" hidden></div>
-          <div class="rws-drawer__card" style="margin-bottom:var(--space-md);">
-            <h2 style="font-size:1.35rem; margin-top:0;">Bandeja de Reflexiones Post-Visita</h2>
-            <div id="preview-feedbacks"></div>
-          </div>
+          <span class="rws-eyebrow">Sección 4 · Cartas, Plantillas SOP, Comunicados y Feedbacks</span>
+          <h1 style="font-size: clamp(1.75rem, 3vw, 2.3rem); margin: 0 0 var(--space-md);">Seguimiento y Comunicaciones</h1>
+          <div id="comms-segment-banner" class="rws-confirmation-note" style="margin-bottom:var(--space-md);" hidden></div>
+
+          <!-- Card 1: Welcome + 12 Monthly Rhythm Letters + SOP Templates -->
+          <form id="form-letter-editor" class="rws-bilingual-editor" data-bilingual-scope style="margin-bottom:var(--space-md);" novalidate>
+            <h2 style="margin:0; font-size:1.35rem;">Editor de Cartas (Bienvenida, 12 Mensuales Ene–Dic y Plantillas SOP)</h2>
+            <div id="letter-slot-pills" class="rws-letter-pills" role="group" aria-label="Seleccionar carta"></div>
+
+            <div class="rws-date-filter-grid">
+              <div>
+                <label class="rws-label" for="letter-slot-select">Carta / Plantilla</label>
+                <select id="letter-slot-select" class="rws-select"></select>
+              </div>
+              <div>
+                <label class="rws-label" for="letter-cadence-days">Cadencia (días)</label>
+                <input type="number" id="letter-cadence-days" class="rws-input" min="0" max="365" value="30" />
+              </div>
+              <div>
+                <label class="rws-label" for="letter-send-day">Día del mes (1–28)</label>
+                <input type="number" id="letter-send-day" class="rws-input" min="1" max="28" placeholder="5" />
+              </div>
+              <label style="display:inline-flex; align-items:center; gap:0.5rem; font-weight:600; min-height:44px;">
+                <input type="checkbox" id="letter-is-active" checked style="width:20px; height:20px; accent-color:var(--color-forest);" />
+                <span>Activa</span>
+              </label>
+            </div>
+
+            <div class="rws-lang-tabs" role="tablist" aria-label="Idioma del editor de cartas">
+              <button type="button" class="rws-lang-tab" role="tab" data-lang-tab="en" aria-selected="true">English (EN)</button>
+              <button type="button" class="rws-lang-tab" role="tab" data-lang-tab="es" aria-selected="false">Español (ES)</button>
+            </div>
+
+            <div class="rws-bilingual-grid">
+              <div class="rws-bilingual-col" data-lang-panel="en">
+                <p class="rws-bilingual-col__title">English (EN)</p>
+                <div>
+                  <label class="rws-label" for="letter-en-subject">Subject *</label>
+                  <input type="text" id="letter-en-subject" class="rws-input" />
+                </div>
+                <div>
+                  <label class="rws-label" for="letter-en-preview">Preview Text</label>
+                  <input type="text" id="letter-en-preview" class="rws-input" />
+                </div>
+                <div>
+                  <label class="rws-label" for="letter-en-body">Body (Markdown) *</label>
+                  <textarea id="letter-en-body" class="rws-textarea rws-textarea--tall"></textarea>
+                </div>
+              </div>
+
+              <div class="rws-bilingual-col" data-lang-panel="es" data-lang-hidden="true">
+                <p class="rws-bilingual-col__title">Español (ES)</p>
+                <div>
+                  <label class="rws-label" for="letter-es-subject">Asunto *</label>
+                  <input type="text" id="letter-es-subject" class="rws-input" />
+                </div>
+                <div>
+                  <label class="rws-label" for="letter-es-preview">Texto de vista previa</label>
+                  <input type="text" id="letter-es-preview" class="rws-input" />
+                </div>
+                <div>
+                  <label class="rws-label" for="letter-es-body">Cuerpo de la carta (Markdown) *</label>
+                  <textarea id="letter-es-body" class="rws-textarea rws-textarea--tall"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div style="font-size:var(--text-xs); color:var(--color-ink-muted);">
+              Variables disponibles: <code>{{parent_names}}</code>, <code>{{children_names}}</code>, <code>{{calendly_url}}</code>, <code>{{application_url}}</code>, <code>{{lot_interest_block}}</code>, <code>{{feedback_token}}</code>, <code>{{trial_start_date}}</code>, <code>{{trial_end_date}}</code>.
+            </div>
+            <div id="letter-form-error" class="rws-inline-error" role="alert" hidden></div>
+            <div id="letter-form-success" class="rws-inline-success" role="status" aria-live="polite" hidden></div>
+
+            <div class="rws-editor-actions">
+              <button type="submit" class="rws-btn rws-btn--primary">Guardar carta</button>
+            </div>
+          </form>
+
+          <!-- Card 2: Segment Broadcast Composer -->
+          <form id="form-broadcast" class="rws-bilingual-editor" data-bilingual-scope style="margin-bottom:var(--space-md);" novalidate>
+            <h2 style="margin:0; font-size:1.35rem;">Comunicado por Segmento (Nuevo Grado / Lotes / Visitas)</h2>
+
+            <div class="rws-date-filter-grid">
+              <div>
+                <label class="rws-label" for="broadcast-quick-filter">Segmento</label>
+                <select id="broadcast-quick-filter" class="rws-select">
+                  <option value="">Todas las familias activas</option>
+                  <option value="lots">Con interés en Lotes</option>
+                  <option value="visited">Ya visitaron la escuela</option>
+                  <option value="trial">En Trial</option>
+                  <option value="waitlist">Lista de Espera / Grado Futuro</option>
+                </select>
+              </div>
+              <div>
+                <label class="rws-label" for="broadcast-dob-from">Nacimiento desde</label>
+                <input type="date" id="broadcast-dob-from" class="rws-input" />
+              </div>
+              <div>
+                <label class="rws-label" for="broadcast-dob-to">Nacimiento hasta</label>
+                <input type="date" id="broadcast-dob-to" class="rws-input" />
+              </div>
+              <div>
+                <button type="button" id="btn-preview-broadcast" class="rws-btn rws-btn--secondary" style="width:100%;">Previsualizar destinatarios</button>
+              </div>
+            </div>
+
+            <div id="broadcast-preview-box" class="rws-inline-success" aria-live="polite" hidden></div>
+
+            <div class="rws-lang-tabs" role="tablist" aria-label="Idioma del comunicado">
+              <button type="button" class="rws-lang-tab" role="tab" data-lang-tab="en" aria-selected="true">English (EN)</button>
+              <button type="button" class="rws-lang-tab" role="tab" data-lang-tab="es" aria-selected="false">Español (ES)</button>
+            </div>
+
+            <div class="rws-bilingual-grid">
+              <div class="rws-bilingual-col" data-lang-panel="en">
+                <p class="rws-bilingual-col__title">English (EN)</p>
+                <div>
+                  <label class="rws-label" for="broadcast-en-subject">Subject *</label>
+                  <input type="text" id="broadcast-en-subject" class="rws-input" placeholder="e.g. Opening Grade 7 next term at RISE" />
+                </div>
+                <div>
+                  <label class="rws-label" for="broadcast-en-body">Message *</label>
+                  <textarea id="broadcast-en-body" class="rws-textarea"></textarea>
+                </div>
+              </div>
+              <div class="rws-bilingual-col" data-lang-panel="es" data-lang-hidden="true">
+                <p class="rws-bilingual-col__title">Español (ES)</p>
+                <div>
+                  <label class="rws-label" for="broadcast-es-subject">Asunto *</label>
+                  <input type="text" id="broadcast-es-subject" class="rws-input" placeholder="Ej. Abrimos Grado 7 el próximo período en RISE" />
+                </div>
+                <div>
+                  <label class="rws-label" for="broadcast-es-body">Mensaje *</label>
+                  <textarea id="broadcast-es-body" class="rws-textarea"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div id="broadcast-form-error" class="rws-inline-error" role="alert" hidden></div>
+            <div id="broadcast-form-success" class="rws-inline-success" role="status" aria-live="polite" hidden></div>
+
+            <div class="rws-editor-actions">
+              <button type="submit" class="rws-btn rws-btn--primary">Enviar comunicado</button>
+            </div>
+          </form>
+
+          <!-- Card 3: Post-Visit Feedback Inbox -->
           <div class="rws-drawer__card">
-            <h2 style="font-size:1.35rem; margin-top:0;">12 Cartas del Ritmo del Año + Bienvenida + Post-Visita</h2>
-            <p style="font-size:var(--text-sm); color:var(--color-ink-muted);">El editor bilingüe completo y el envío masivo por segmento se activan en Epic 4.</p>
-            <div id="preview-letters"></div>
+            <h2 style="font-size:1.35rem; margin-top:0;">Bandeja de Reflexiones Post-Visita</h2>
+            <div id="feedbacks-inbox" class="rws-pipeline-list"></div>
           </div>
         </section>
 
+        <!-- SECTION 5: Calendario Escolar Manager (FR-20B, Story 4.3) -->
         <section id="panel-calendar" class="rws-admin-panel" hidden>
-          <span class="rws-eyebrow">Sección 5 · Vista Previa (Editor completo en Epic 4)</span>
-          <h1>Calendario Escolar (`holiday_break`, `field_trip`, `festival`)</h1>
-          <div id="preview-calendar" class="rws-pipeline-list"></div>
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+            <div>
+              <span class="rws-eyebrow">Sección 5 · Calendario Escolar Público e Interno</span>
+              <h1 style="font-size: clamp(1.75rem, 3vw, 2.3rem); margin: 0;">Calendario Escolar (`holiday_break`, `field_trip`, `festival`)</h1>
+            </div>
+            <button type="button" id="btn-new-calendar-event" class="rws-btn rws-btn--primary">+ Nuevo Evento / Período</button>
+          </div>
+
+          <form id="form-calendar-editor" class="rws-bilingual-editor" data-bilingual-scope style="margin-bottom:var(--space-md);" novalidate>
+            <input type="hidden" id="cal-id" />
+            <h2 id="cal-editor-heading" style="margin:0; font-size:1.35rem;">Nuevo Evento de Calendario</h2>
+
+            <div class="rws-date-filter-grid">
+              <div>
+                <label class="rws-label" for="cal-start-date">Inicio *</label>
+                <input type="date" id="cal-start-date" class="rws-input" required />
+              </div>
+              <div>
+                <label class="rws-label" for="cal-end-date">Fin *</label>
+                <input type="date" id="cal-end-date" class="rws-input" required />
+              </div>
+              <div>
+                <label class="rws-label" for="cal-category">Categoría *</label>
+                <select id="cal-category" class="rws-select">
+                  <option value="academic_term">Semanas de Clases (`academic_term`)</option>
+                  <option value="holiday_break">Vacaciones / Cerrado (`holiday_break`)</option>
+                  <option value="field_trip">Excursión (`field_trip`)</option>
+                  <option value="festival">Festival (`festival`)</option>
+                  <option value="community">Comunidad (`community`)</option>
+                </select>
+              </div>
+              <div>
+                <label class="rws-label" for="cal-visibility">Visibilidad *</label>
+                <select id="cal-visibility" class="rws-select">
+                  <option value="public">Público (`/visit/` y `/rise-community/`)</option>
+                  <option value="internal_only">Solo Interno (oculta en web; bloquea Trials)</option>
+                </select>
+              </div>
+              <div>
+                <label class="rws-label" for="cal-sort-order">Orden</label>
+                <input type="number" id="cal-sort-order" class="rws-input" value="100" />
+              </div>
+            </div>
+
+            <div class="rws-lang-tabs" role="tablist" aria-label="Idioma del evento de calendario">
+              <button type="button" class="rws-lang-tab" role="tab" data-lang-tab="en" aria-selected="true">English (EN)</button>
+              <button type="button" class="rws-lang-tab" role="tab" data-lang-tab="es" aria-selected="false">Español (ES)</button>
+            </div>
+
+            <div class="rws-bilingual-grid">
+              <div class="rws-bilingual-col" data-lang-panel="en">
+                <p class="rws-bilingual-col__title">English (EN)</p>
+                <div>
+                  <label class="rws-label" for="cal-en-title">Title *</label>
+                  <input type="text" id="cal-en-title" class="rws-input" />
+                </div>
+                <div>
+                  <label class="rws-label" for="cal-en-desc">Description *</label>
+                  <textarea id="cal-en-desc" class="rws-textarea"></textarea>
+                </div>
+                <div>
+                  <label class="rws-label" for="cal-en-location">Location / Label</label>
+                  <input type="text" id="cal-en-location" class="rws-input" />
+                </div>
+              </div>
+              <div class="rws-bilingual-col" data-lang-panel="es" data-lang-hidden="true">
+                <p class="rws-bilingual-col__title">Español (ES)</p>
+                <div>
+                  <label class="rws-label" for="cal-es-title">Título *</label>
+                  <input type="text" id="cal-es-title" class="rws-input" />
+                </div>
+                <div>
+                  <label class="rws-label" for="cal-es-desc">Descripción *</label>
+                  <textarea id="cal-es-desc" class="rws-textarea"></textarea>
+                </div>
+                <div>
+                  <label class="rws-label" for="cal-es-location">Ubicación / Etiqueta</label>
+                  <input type="text" id="cal-es-location" class="rws-input" />
+                </div>
+              </div>
+            </div>
+
+            <div id="cal-form-error" class="rws-inline-error" role="alert" hidden></div>
+            <div id="cal-form-success" class="rws-inline-success" role="status" aria-live="polite" hidden></div>
+
+            <div class="rws-editor-actions">
+              <button type="submit" class="rws-btn rws-btn--primary">Guardar evento</button>
+              <button type="button" id="btn-reset-calendar" class="rws-pill-btn">Cancelar / Limpiar</button>
+            </div>
+          </form>
+
+          <div id="calendar-list" class="rws-pipeline-list"></div>
         </section>
 
+        <!-- SECTION 6: Costos y Colegiatura Manager (FR-20C, Story 4.3) -->
         <section id="panel-tuition" class="rws-admin-panel" hidden>
-          <span class="rws-eyebrow">Sección 6 · Vista Previa (Editor completo en Epic 4)</span>
-          <h1>Costos y Colegiatura (`/admissions-tuition/`)</h1>
-          <div id="preview-tuition" class="rws-grade-grid"></div>
+          <span class="rws-eyebrow">Sección 6 · Costos en Vivo (`/admissions-tuition/`)</span>
+          <h1 style="font-size: clamp(1.75rem, 3vw, 2.3rem); margin: 0 0 var(--space-md);">Costos y Colegiatura</h1>
+
+          <form id="form-trial-fee" class="rws-bilingual-editor" data-bilingual-scope style="margin-bottom:var(--space-md);" novalidate>
+            <h2 style="margin:0; font-size:1.35rem;">Costo del Two-Day Trial (Banner Principal)</h2>
+            <div class="rws-date-filter-grid">
+              <div>
+                <label class="rws-label" for="trial-fee-amount">Monto del Trial *</label>
+                <input type="number" step="0.01" min="0" id="trial-fee-amount" class="rws-input" required />
+              </div>
+              <div>
+                <label class="rws-label" for="trial-fee-currency">Moneda</label>
+                <input type="text" id="trial-fee-currency" class="rws-input" value="USD" maxlength="6" />
+              </div>
+              <label style="display:inline-flex; align-items:center; gap:0.5rem; font-weight:600; min-height:44px;">
+                <input type="checkbox" id="trial-fee-sync" checked style="width:20px; height:20px; accent-color:var(--color-forest);" />
+                <span>Sincronizar en todos los grados</span>
+              </label>
+            </div>
+
+            <div class="rws-lang-tabs" role="tablist" aria-label="Idioma de costo de Trial">
+              <button type="button" class="rws-lang-tab" role="tab" data-lang-tab="en" aria-selected="true">English (EN)</button>
+              <button type="button" class="rws-lang-tab" role="tab" data-lang-tab="es" aria-selected="false">Español (ES)</button>
+            </div>
+
+            <div class="rws-bilingual-grid">
+              <div class="rws-bilingual-col" data-lang-panel="en">
+                <p class="rws-bilingual-col__title">English (EN)</p>
+                <div>
+                  <label class="rws-label" for="trial-fee-en-title">Banner Title *</label>
+                  <input type="text" id="trial-fee-en-title" class="rws-input" />
+                </div>
+                <div>
+                  <label class="rws-label" for="trial-fee-en-desc">Description *</label>
+                  <textarea id="trial-fee-en-desc" class="rws-textarea"></textarea>
+                </div>
+              </div>
+              <div class="rws-bilingual-col" data-lang-panel="es" data-lang-hidden="true">
+                <p class="rws-bilingual-col__title">Español (ES)</p>
+                <div>
+                  <label class="rws-label" for="trial-fee-es-title">Título del banner *</label>
+                  <input type="text" id="trial-fee-es-title" class="rws-input" />
+                </div>
+                <div>
+                  <label class="rws-label" for="trial-fee-es-desc">Descripción *</label>
+                  <textarea id="trial-fee-es-desc" class="rws-textarea"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div id="trial-fee-error" class="rws-inline-error" role="alert" hidden></div>
+            <div id="trial-fee-success" class="rws-inline-success" role="status" aria-live="polite" hidden></div>
+
+            <div class="rws-editor-actions">
+              <button type="submit" class="rws-btn rws-btn--primary">Guardar costo del Trial</button>
+            </div>
+          </form>
+
+          <div id="tuition-editor-list" class="rws-pipeline-list"></div>
         </section>
       </main>
     </div>

@@ -282,6 +282,66 @@
           "body_markdown": "Queridos {{parent_names}},\n\nMuchas gracias por compartir una mañana con nosotros en RISE Waldorf School. Fue una alegría recibirlos y mostrarles nuestro ritmo diario, la huerta y las aulas.\n\nCuando tengan un momento tranquilo, nos encantaría conocer cómo vivió su familia la visita, cómo se sintió {{children_names}} y cualquier pregunta que haya surgido:\n\nCompartan su breve reflexión aquí: /es/visit/feedback/?token={{feedback_token}}\n\nCuando se sientan listos para el siguiente paso, con mucho gusto invitamos a {{children_names}} a un **Trial de dos días** (con merienda y almuerzo preparados en nuestra cocina). Pueden completar el Registro en {{application_url}} o agendar una conversación de 45 minutos con la directora Amanda Easton en {{calendly_url}}.\n\n{{lot_interest_block}}\n\nCon cariño,\n**Jakelin \"Jaky\" Jiron Arias**\nCoordinadora Escolar de RISE\njakelinj@crwaldorf.org · (506) 7011 7892"
         }
       }
+    },
+    {
+      "id": "letter-slot-101-trial-confirmation",
+      "slot_number": 101,
+      "calendar_month": null,
+      "festival_milestone": "trial_confirmation",
+      "send_cadence_days": 0,
+      "is_active": true,
+      "translations_jsonb": {
+        "en": {
+          "subject": "Two-Day Trial Confirmation — RISE Waldorf School ({{trial_start_date}})",
+          "preview_text": "All details for your upcoming Two-Day Trial (8:00 a.m. – 2:00 p.m.), meals, and what to bring.",
+          "body_markdown": "Hello {{parent_names}}! We look forward to welcoming your family for a Two-Day Trial at RISE Waldorf School.\n\nDates: {{trial_start_date}} to {{trial_end_date}} (8:00 a.m. – 2:00 p.m.).\n\nStudent & classroom: {{children_summary}}.\n\n{{calendly_block}}\n\nWhat to bring: please pack a water bottle and a change of clothes.\n\nMeals: snack and lunch are provided by the school.\n\nAllergies / dietary restrictions: please double-check that any allergies or dietary restrictions are clearly listed."
+        },
+        "es": {
+          "subject": "Confirmación de Trial de Dos Días — RISE Waldorf School ({{trial_start_date}})",
+          "preview_text": "Todos los detalles de su próximo Trial de dos días (8:00 a. m. – 2:00 p. m.), alimentación y qué traer.",
+          "body_markdown": "¡Hola {{parent_names}}! Nos alegra confirmar el Trial de dos días en RISE Waldorf School.\n\nFechas: {{trial_start_date}} al {{trial_end_date}} (8:00 a. m. – 2:00 p. m.).\n\nEstudiantes y grado: {{children_summary}}.\n\n{{calendly_block}}\n\nPor favor traer: botella de agua (water bottle) y muda de ropa extra (change of clothes).\n\nAlimentación: la escuela provee merienda y almuerzo (snack and lunch provided by the school).\n\nAlergias / restricciones dietéticas: por favor confirmen que cualquier alergia esté reportada con claridad."
+        }
+      }
+    },
+    {
+      "id": "letter-slot-102-thursday-digest",
+      "slot_number": 102,
+      "calendar_month": null,
+      "festival_milestone": "thursday_faculty_digest",
+      "send_cadence_days": 0,
+      "is_active": true,
+      "translations_jsonb": {
+        "en": {
+          "subject": "[RISE Thursday Faculty Agenda Digest] {{entries_count}} upcoming trial(s) ({{digest_date_cr}})",
+          "preview_text": "Weekly summary of visiting students, field-trip crossover verification, and unpaid invoice flags.",
+          "body_markdown": "Thursday Faculty Agenda Digest ({{digest_date_cr}})\n\nUpcoming Two-Day Trials: {{entries_count}}\nUnpaid invoices requiring follow-up: {{unpaid_count}}\nCalendar / field-trip conflicts detected: {{conflict_count}}\n\nPlease review each student card in /admin-hub/ and post visiting student details on the weekly Faculty Agenda."
+        },
+        "es": {
+          "subject": "[RISE Agenda Docente del Jueves] {{entries_count}} trial(s) próximo(s) ({{digest_date_cr}})",
+          "preview_text": "Resumen semanal de estudiantes visitantes, verificación de excursiones y alertas de pago pendiente.",
+          "body_markdown": "Resumen para Agenda Docente del Jueves ({{digest_date_cr}})\n\nTrials de dos días próximos: {{entries_count}}\nFacturas pendientes de pago: {{unpaid_count}}\nConflictos de calendario / excursiones detectados: {{conflict_count}}\n\nPor favor revisen cada ficha en /admin-hub/ y compartan los detalles en la Agenda Docente semanal."
+        }
+      }
+    },
+    {
+      "id": "letter-slot-103-day-before-reminder",
+      "slot_number": 103,
+      "calendar_month": null,
+      "festival_milestone": "trial_day_before_reminder",
+      "send_cadence_days": 0,
+      "is_active": true,
+      "translations_jsonb": {
+        "en": {
+          "subject": "See you tomorrow at RISE Waldorf School! ({{trial_start_date}})",
+          "preview_text": "A warm reminder for tomorrow's 8:00 a.m. – 2:00 p.m. trial day.",
+          "body_markdown": "Hello {{parent_names}},\n\nWe look forward to welcoming you tomorrow ({{trial_start_date}}, 8:00 a.m. – 2:00 p.m.) at RISE Waldorf School.\n\nPlease remember a water bottle and a change of clothes. Snack and lunch are provided by the school.\n\nWarmly,\nJakelin \"Jaky\" Jiron Arias\njakelinj@crwaldorf.org · (506) 7011 7892"
+        },
+        "es": {
+          "subject": "¡Nos vemos mañana en RISE Waldorf School! ({{trial_start_date}})",
+          "preview_text": "Un cálido recordatorio para el día de Trial de mañana (8:00 a. m. – 2:00 p. m.).",
+          "body_markdown": "Hola {{parent_names}},\n\nNos alegra esperarlos mañana ({{trial_start_date}}, 8:00 a. m. – 2:00 p. m.) en RISE Waldorf School.\n\nRecuerden traer botella de agua y muda de ropa extra. Merienda y almuerzo incluidos por la escuela.\n\nCon cariño,\nJakelin \"Jaky\" Jiron Arias\njakelinj@crwaldorf.org · (506) 7011 7892"
+        }
+      }
     }
   ]
 }
