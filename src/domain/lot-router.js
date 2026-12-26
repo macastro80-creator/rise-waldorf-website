@@ -98,21 +98,24 @@ function enqueueLotLead(store, family, children = []) {
   return job;
 }
 
-function enqueueStaffNotification(store, { jobType = 'staff_notification', recipients = [], subject = '', familyId = null, payload = {} }) {
+function enqueueStaffNotification(store, { jobType = 'staff_notification', recipients = [], cc = [], subject = '', familyId = null, deliverAfter = null, payload = {} }) {
   store.outbox_jobs = Array.isArray(store.outbox_jobs) ? store.outbox_jobs : [];
   const nowIso = new Date().toISOString();
   const recipientList = Array.isArray(recipients) ? recipients.filter(Boolean) : [String(recipients)];
+  const ccList = Array.isArray(cc) ? cc.filter(Boolean) : cc ? [String(cc)] : [];
   const job = {
     id: crypto.randomUUID(),
     job_type: jobType,
     recipient: recipientList.join(', '),
     recipients: recipientList,
+    cc: ccList,
     subject,
     family_id: familyId,
     status: 'pending',
     attempts: 0,
     max_attempts: 5,
-    next_attempt_at: nowIso,
+    deliver_after: deliverAfter || null,
+    next_attempt_at: deliverAfter || nowIso,
     created_at: nowIso,
     sent_at: null,
     latency_ms: null,
@@ -146,6 +149,10 @@ async function processOutboxQueue(getStore, writeStore, options = {}) {
 
   for (const job of store.outbox_jobs) {
     if (!job || job.status !== 'pending') continue;
+    if (job.deliver_after) {
+      const deliverAfterMs = Date.parse(job.deliver_after);
+      if (Number.isFinite(deliverAfterMs) && deliverAfterMs > nowMs) continue;
+    }
     const dueMs = Date.parse(job.next_attempt_at || job.created_at || '');
     if (Number.isFinite(dueMs) && dueMs > nowMs) continue;
 

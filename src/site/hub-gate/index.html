@@ -43,26 +43,41 @@
             Enter the shared seasonal access key provided by the school office. Unlocking sets an <code>HttpOnly; Secure; SameSite=Lax</code> session cookie for the selected portal only.
           </p>
 
-          <!-- Localized Error State Banner (Shown when ?error=1 or invalid password) -->
+          <!-- Localized Error / Locked State Banners -->
           <div id="hub-gate-error" class="rws-status-banner rws-status-banner--error" role="alert" hidden>
             <span aria-hidden="true">&#9888;</span>
-            <strong>Incorrect hub password.</strong> Please verify whether you are unlocking the <strong>Parents Hub</strong> or <strong>Teachers Hub</strong> and try again, or contact <a href="mailto:admissions@crwaldorf.org">admissions@crwaldorf.org</a>.
+            <span id="hub-gate-error-text"><strong>Incorrect hub password.</strong> Please verify whether you are unlocking the <strong>Admin Hub</strong>, <strong>Parents Hub</strong>, or <strong>Teachers Hub</strong> and try again, or contact <a href="mailto:admissions@crwaldorf.org">admissions@crwaldorf.org</a>.</span>
+          </div>
+          <div id="hub-gate-locked" class="rws-status-banner" role="status" hidden>
+            <span aria-hidden="true">&#10003;</span>
+            <span id="hub-gate-locked-text">Your session is locked. Sign in with your RISE credentials to continue.</span>
           </div>
 
-          <form action="/api/hub-unlock" method="POST">
-            <input type="hidden" name="return_to" value="/parents-hub/" />
+          <form action="/api/hub-unlock" method="POST" id="hub-gate-form">
+            <input type="hidden" name="return_to" id="hub-return-to" value="/parents-hub/" />
             <input type="hidden" name="locale" value="en" />
 
             <div class="rws-field">
               <label class="rws-label" for="hub-scope">Select Portal Scope</label>
-              <select class="rws-select" id="hub-scope" name="hub_scope">
+              <select class="rws-select" id="hub-scope" name="hub_scope" data-hub-scope-select>
+                <option value="admin">Admin Hub — Amanda, Jaky, Anastasia &amp; Justin (Admissions &amp; Operations)</option>
                 <option value="parent">Parents Hub — Calendars, Weekly Menu, Schedules &amp; Classroom Updates</option>
                 <option value="teacher">Teachers Hub — Classrooms, Curriculum Folders &amp; Classroom Needs</option>
               </select>
             </div>
 
+            <div class="rws-field" id="hub-email-field" hidden>
+              <label class="rws-label" for="hub-email">Staff Email Address *</label>
+              <input class="rws-input"
+                     type="email"
+                     id="hub-email"
+                     name="email"
+                     autocomplete="email"
+                     placeholder="amanda@crwaldorf.org" />
+            </div>
+
             <div class="rws-field">
-              <label class="rws-label" for="hub-password">Shared Access Password *</label>
+              <label class="rws-label" for="hub-password">Access Password *</label>
               <div style="display: flex; gap: 0.5rem; align-items: center;">
                 <input class="rws-input"
                        type="password"

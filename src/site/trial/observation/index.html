@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-page-key="trial-observation">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Teacher Trial Observation — RISE Waldorf School</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles/tokens.css" />
+  <link rel="stylesheet" href="/styles/base.css" />
+  <link rel="stylesheet" href="/styles/components.css" />
+</head>
+<body>
+  <a href="#main-content" class="rws-skip-link">Skip to main content</a>
+  <main id="main-content" class="rws-section">
+    <div class="rws-container" style="max-width: 680px;">
+      <article class="rws-form-card" style="border-color: var(--color-forest); border-radius: var(--radius-lg);" data-tokenized-form="trial-observation" data-locale="en">
+        <span class="rws-eyebrow">RISE Waldorf School · Faculty Observation Form</span>
+        <h1 style="font-size: clamp(2rem, 4vw, 2.65rem); margin-bottom: var(--space-xs);">Two-Day Trial Observation</h1>
+        <p id="tok-greeting" style="color: var(--color-ink-muted); margin-bottom: var(--space-md);">Loading visiting student details…</p>
+        <div id="obs-student-context" class="rws-confirmation-note" hidden></div>
+
+        <div id="tok-status-card" class="rws-status-banner" hidden role="status"></div>
+        <div id="tok-error" class="rws-status-banner rws-status-banner--error" hidden role="alert"></div>
+
+        <form id="tok-form" hidden novalidate>
+          <div class="rws-field">
+            <label class="rws-label" for="obs-teacher">Teacher Name *</label>
+            <input class="rws-input" type="text" id="obs-teacher" name="teacher_name" required placeholder="e.g., Maestra Elena Vargas" />
+          </div>
+          <div class="rws-field" id="obs-child-select-wrap" hidden>
+            <label class="rws-label" for="obs-child-id">Visiting Student</label>
+            <select class="rws-select" id="obs-child-id" name="child_id"></select>
+          </div>
+          <div class="rws-field">
+            <label class="rws-label" for="obs-social">Social Integration &amp; Peer Connections</label>
+            <textarea class="rws-textarea" id="obs-social" name="social_integration"></textarea>
+          </div>
+          <div class="rws-field">
+            <label class="rws-label" for="obs-rhythm">Participation in Daily Rhythm &amp; Main Lesson</label>
+            <textarea class="rws-textarea" id="obs-rhythm" name="classroom_rhythm"></textarea>
+          </div>
+          <div class="rws-field">
+            <label class="rws-label" for="obs-readiness">Readiness Notes / Support Needs</label>
+            <textarea class="rws-textarea" id="obs-readiness" name="readiness_notes"></textarea>
+          </div>
+          <div class="rws-field">
+            <label class="rws-label" for="obs-rec">Initial Recommendation</label>
+            <select class="rws-select" id="obs-rec" name="recommendation">
+              <option value="strong_fit">Strong fit for the class</option>
+              <option value="ready_for_discussion" selected>Ready for faculty/director discussion</option>
+              <option value="suggest_alternate_grade">Suggest alternate grade placement</option>
+              <option value="not_ready_yet">Not ready for enrollment yet</option>
+            </select>
+          </div>
+          <button type="submit" class="rws-btn rws-btn--primary" id="tok-submit" style="width: 100%; min-height: 48px;">
+            Submit Observation to Admin Hub
+          </button>
+        </form>
+      </article>
+    </div>
+  </main>
+  <script src="/scripts/tokenized-forms.js" defer></script>
+</body>
+</html>

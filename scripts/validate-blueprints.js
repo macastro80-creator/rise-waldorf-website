@@ -150,6 +150,12 @@ function runValidation(options = { quiet: false }) {
 
     // Check noindex meta tag on protected hubs, hub-gate, campaign pages, 404, and _specimen
     const requiresNoIndex =
+      relFromSite.startsWith('admin-hub/') ||
+      relFromSite.startsWith('es/admin-hub/') ||
+      relFromSite.startsWith('visit/feedback/') ||
+      relFromSite.startsWith('es/visit/feedback/') ||
+      relFromSite.startsWith('trial/observation/') ||
+      relFromSite.startsWith('es/trial/observation/') ||
       relFromSite.startsWith('parents-hub/') ||
       relFromSite.startsWith('es/parents-hub/') ||
       relFromSite.startsWith('teachers-hub/') ||
