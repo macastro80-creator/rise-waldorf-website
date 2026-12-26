@@ -1,0 +1,2471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RISE Waldorf School Website — Architectural &amp; Creative Brainstorming Keepsake</title>
+  <style>
+    :root {
+      --color-warm-paper: #F4EFE4;
+      --color-warm-paper-deep: #EBE3D2;
+      --color-warm-paper-card: #FAF7F0;
+      --color-forest: #405747;
+      --color-forest-deep: #2B3C30;
+      --color-ink: #243028;
+      --color-ink-muted: #526156;
+      --color-sage: #849477;
+      --color-sage-tint: rgba(132, 148, 119, 0.16);
+      --color-ochre: #C89B58;
+      --color-ochre-tint: rgba(200, 155, 88, 0.16);
+      --color-terracotta: #B76F58;
+      --color-terracotta-tint: rgba(183, 111, 88, 0.14);
+      --color-muted-blue: #A7C0BE;
+      --color-muted-blue-tint: rgba(167, 192, 190, 0.22);
+      --color-dusty-rose: #BD9490;
+      --color-dusty-rose-tint: rgba(189, 148, 144, 0.18);
+      --border-soft: rgba(64, 87, 71, 0.16);
+      --border-strong: rgba(64, 87, 71, 0.32);
+      --shadow-soft: 0 10px 30px -10px rgba(43, 60, 48, 0.08), 0 2px 8px -2px rgba(43, 60, 48, 0.05);
+      --shadow-hover: 0 18px 38px -12px rgba(43, 60, 48, 0.15), 0 4px 12px -2px rgba(43, 60, 48, 0.08);
+      --font-serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--color-warm-paper);
+      color: var(--color-ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: var(--color-warm-paper);
+    }
+
+    /* Tactile 2KB SVG Paper Noise Overlay */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--color-forest);
+      outline-offset: 3px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, .serif-heading {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--color-forest-deep);
+      line-height: 1.18;
+    }
+
+    .marginalia {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--color-terracotta);
+      font-size: 1.12rem;
+    }
+
+    /* Top Navigation & Sticky Control Bar */
+    .top-ribbon {
+      background: var(--color-forest-deep);
+      color: var(--color-warm-paper);
+      padding: 0.55rem 1.5rem;
+      font-size: 0.82rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--color-ochre);
+    }
+
+    .top-ribbon-badges {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .ribbon-pill {
+      background: rgba(244, 239, 228, 0.12);
+      padding: 0.18rem 0.65rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--color-warm-paper);
+      border: 1px solid rgba(200, 155, 88, 0.35);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      padding: 4.5rem 1.5rem 3.5rem;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--color-terracotta);
+      background: var(--color-terracotta-tint);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1.15rem;
+      border: 1px solid rgba(183, 111, 88, 0.3);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4.5vw, 3.85rem);
+      margin-bottom: 1.1rem;
+      color: var(--color-forest-deep);
+    }
+
+    .hero-goal {
+      font-size: 1.15rem;
+      color: var(--color-ink-muted);
+      max-width: 65ch;
+      margin-bottom: 1.75rem;
+    }
+
+    .palette-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1.25rem;
+    }
+
+    .swatch-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: var(--color-warm-paper-card);
+      border: 1px solid var(--border-soft);
+      font-size: 0.76rem;
+      font-family: var(--font-mono);
+      color: var(--color-ink);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+    }
+
+    .swatch-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.15);
+      flex-shrink: 0;
+    }
+
+    .hero-stats-card {
+      background: var(--color-warm-paper-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 1.85rem;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-stats-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--color-forest), var(--color-sage), var(--color-ochre), var(--color-terracotta), var(--color-muted-blue), var(--color-dusty-rose));
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin: 1.1rem 0;
+    }
+
+    .stat-box {
+      background: var(--color-warm-paper);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1rem;
+    }
+
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--color-forest);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--color-ink-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Watercolor SVG Section Divider */
+    .watercolor-divider {
+      width: 100%;
+      height: 36px;
+      display: block;
+      margin: 1rem 0;
+      overflow: hidden;
+    }
+
+    /* Synthesis Climax Showcase (Top Climax) */
+    .synthesis-section {
+      max-width: 1280px;
+      margin: 1rem auto 3rem;
+      padding: 0 1.5rem;
+    }
+
+    .synthesis-banner {
+      background: linear-gradient(145deg, #324638 0%, #405747 65%, #4F6856 100%);
+      color: var(--color-warm-paper);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 2.2rem;
+      box-shadow: var(--shadow-hover);
+      position: relative;
+      border: 1px solid rgba(200, 155, 88, 0.4);
+    }
+
+    .synthesis-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+      border-bottom: 1px solid rgba(244, 239, 228, 0.16);
+      padding-bottom: 1.2rem;
+    }
+
+    .synthesis-header h2 {
+      color: var(--color-warm-paper);
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+    }
+
+    .synthesis-header p {
+      color: rgba(244, 239, 228, 0.85);
+      max-width: 62ch;
+      font-size: 0.98rem;
+    }
+
+    .synthesis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .theme-card {
+      background: rgba(244, 239, 228, 0.08);
+      border: 1px solid rgba(244, 239, 228, 0.2);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      color: var(--color-warm-paper);
+    }
+
+    .theme-card:hover, .theme-card.active {
+      background: rgba(244, 239, 228, 0.18);
+      border-color: var(--color-ochre);
+      transform: translateY(-3px);
+    }
+
+    .theme-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-ochre);
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .theme-card h3 {
+      color: #FFFDF8;
+      font-size: 1.22rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .theme-card p {
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: rgba(244, 239, 228, 0.9);
+    }
+
+    .theme-filter-hint {
+      margin-top: 0.85rem;
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      color: var(--color-muted-blue);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* Sticky Interactive Explorer Bar */
+    .explorer-bar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(244, 239, 228, 0.94);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 0.9rem 1.5rem;
+      box-shadow: 0 4px 20px rgba(43, 60, 48, 0.06);
+    }
+
+    .explorer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      flex: 1 1 320px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.65rem 2.5rem 0.65rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--color-warm-paper-card);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      color: var(--color-ink);
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 0.65rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      font-size: 0.8rem;
+      color: var(--color-ink-muted);
+      cursor: pointer;
+      padding: 0.25rem 0.45rem;
+      border-radius: 99px;
+    }
+
+    .clear-btn:hover {
+      background: var(--color-sage-tint);
+      color: var(--color-forest-deep);
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 0.4rem;
+      overflow-x: auto;
+      padding-bottom: 0.2rem;
+      scrollbar-width: thin;
+    }
+
+    .tech-pill {
+      border: 1px solid var(--border-soft);
+      background: var(--color-warm-paper-card);
+      color: var(--color-ink);
+      padding: 0.38rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .tech-pill:hover {
+      border-color: var(--color-forest);
+      background: var(--color-sage-tint);
+    }
+
+    .tech-pill.active {
+      background: var(--color-forest);
+      color: var(--color-warm-paper);
+      border-color: var(--color-forest-deep);
+    }
+
+    .tech-pill .count-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      opacity: 0.85;
+      padding: 0.05rem 0.38rem;
+      border-radius: 99px;
+      background: rgba(0,0,0,0.08);
+    }
+
+    .tech-pill.active .count-badge {
+      background: rgba(255,255,255,0.2);
+    }
+
+    .status-readout {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--color-forest);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    /* Main Container */
+    .main-container {
+      max-width: 1280px;
+      margin: 2.5rem auto 5rem;
+      padding: 0 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3.5rem;
+    }
+
+    /* Technique Section Wrapper */
+    .technique-section {
+      background: var(--color-warm-paper-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 2.2rem;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .technique-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .technique-title-group {
+      max-width: 760px;
+    }
+
+    .technique-category-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.2rem 0.65rem;
+      border-radius: 99px;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .cat-creative { background: var(--color-ochre-tint); color: #8A6121; border: 1px solid rgba(200,155,88,0.4); }
+    .cat-biomimetic { background: var(--color-sage-tint); color: var(--color-forest-deep); border: 1px solid rgba(132,148,119,0.4); }
+    .cat-deep { background: var(--color-terracotta-tint); color: #8C4732; border: 1px solid rgba(183,111,88,0.4); }
+    .cat-cultural { background: var(--color-dusty-rose-tint); color: #784F4B; border: 1px solid rgba(189,148,144,0.45); }
+    .cat-collaborative { background: var(--color-muted-blue-tint); color: #365957; border: 1px solid rgba(167,192,190,0.55); }
+    .cat-structured { background: rgba(64, 87, 71, 0.12); color: var(--color-forest-deep); border: 1px solid rgba(64,87,71,0.3); }
+    .cat-constraint { background: rgba(200, 155, 88, 0.22); color: #6E4B16; border: 1px solid rgba(200,155,88,0.5); }
+
+    .technique-header h2 {
+      font-size: clamp(1.65rem, 2.6vw, 2.25rem);
+      margin-bottom: 0.35rem;
+    }
+
+    .technique-subtitle {
+      color: var(--color-ink-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Idea Card Base */
+    .idea-card {
+      background: var(--color-warm-paper);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .idea-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--color-sage);
+    }
+
+    .idea-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--color-ink-muted);
+    }
+
+    .idea-id {
+      background: var(--color-warm-paper-deep);
+      color: var(--color-forest-deep);
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .idea-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--color-forest-deep);
+      margin-bottom: 0.3rem;
+    }
+
+    .idea-body {
+      font-size: 0.93rem;
+      color: var(--color-ink);
+      line-height: 1.6;
+    }
+
+    .idea-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.25rem;
+    }
+
+    .mini-tag {
+      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      padding: 0.12rem 0.48rem;
+      border-radius: 99px;
+      background: rgba(64, 87, 71, 0.08);
+      color: var(--color-forest);
+    }
+
+    /* Technique 1: First Principles Blueprint Diagram + Grid */
+    .fp-blueprint-diagram {
+      background: var(--color-forest-deep);
+      color: var(--color-warm-paper);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--color-ochre);
+      font-family: var(--font-mono);
+    }
+
+    .fp-equation {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+      padding: 0.75rem 0;
+    }
+
+    .fp-node {
+      background: rgba(244, 239, 228, 0.1);
+      border: 1px solid var(--color-ochre);
+      padding: 0.6rem 1rem;
+      border-radius: var(--radius-sm);
+      color: #FFF;
+      text-align: center;
+    }
+
+    .fp-op {
+      color: var(--color-ochre);
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    .standard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.15rem;
+    }
+
+    /* Technique 2: Metamorphosis Lifecycle Stepper & Timeline */
+    .meta-stage-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .meta-stage-btn {
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--color-warm-paper);
+      color: var(--color-forest-deep);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .meta-stage-btn.active {
+      background: var(--color-sage);
+      color: #FFF;
+      border-color: var(--color-forest);
+    }
+
+    .meta-timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 1.15rem;
+      position: relative;
+    }
+
+    .stage-pill {
+      display: inline-block;
+      padding: 0.18rem 0.6rem;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .stage-egg { background: var(--color-ochre-tint); color: #7C551A; }
+    .stage-larva { background: var(--color-sage-tint); color: var(--color-forest-deep); }
+    .stage-pupa { background: var(--color-muted-blue-tint); color: #2D5250; }
+    .stage-adult { background: var(--color-terracotta-tint); color: #823E29; }
+
+    /* Technique 3: TRIZ Contradiction Resolver Cards */
+    .triz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .triz-conflict-box {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 0.5rem;
+      align-items: center;
+      background: rgba(183, 111, 88, 0.09);
+      border: 1px dashed var(--color-terracotta);
+      padding: 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--color-forest-deep);
+    }
+
+    .triz-vs {
+      background: var(--color-terracotta);
+      color: #FFF;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 0.15rem 0.4rem;
+      border-radius: 99px;
+    }
+
+    .triz-resolution-box {
+      background: rgba(132, 148, 119, 0.14);
+      border-left: 4px solid var(--color-forest);
+      padding: 0.85rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.9rem;
+    }
+
+    /* Technique 4: Ritual Innovation Interactive Triad + Cards */
+    .triad-interactive {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      padding: 1.1rem;
+      background: var(--color-warm-paper);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-soft);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .triad-buttons {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .triad-btn {
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--color-warm-paper-card);
+      transition: all 0.2s ease;
+    }
+
+    .triad-btn[data-triad="head"].active { background: var(--color-muted-blue); color: var(--color-forest-deep); }
+    .triad-btn[data-triad="heart"].active { background: var(--color-terracotta); color: #FFF; }
+    .triad-btn[data-triad="hands"].active { background: var(--color-sage); color: #FFF; }
+
+    /* Technique 5: Reverse Brainstorming Failure -> Inverse Matrix */
+    .reverse-card-failure {
+      background: rgba(189, 148, 144, 0.18);
+      border-left: 3px solid var(--color-terracotta);
+      padding: 0.65rem 0.85rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      color: #5E2F23;
+    }
+
+    .reverse-card-solution {
+      background: rgba(167, 192, 190, 0.2);
+      border-left: 3px solid var(--color-forest);
+      padding: 0.75rem 0.85rem;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      color: var(--color-ink);
+    }
+
+    /* Technique 6: Role Playing Persona Switcher */
+    .persona-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .persona-chip {
+      padding: 0.4rem 0.8rem;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      border: 1px solid var(--border-strong);
+      background: var(--color-warm-paper);
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--color-forest-deep);
+    }
+
+    .persona-chip.active {
+      background: var(--color-forest-deep);
+      color: var(--color-warm-paper);
+    }
+
+    .persona-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.08rem;
+      background: var(--color-warm-paper-deep);
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--color-ochre);
+      color: var(--color-forest-deep);
+    }
+
+    /* Technique 8: Backcasting Reverse Timeline (Week 18 -> Day 1) */
+    .backcast-timeline {
+      position: relative;
+      padding-left: 2rem;
+      border-left: 3px solid var(--color-ochre);
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .backcast-node {
+      position: relative;
+    }
+
+    .backcast-node::before {
+      content: "";
+      position: absolute;
+      left: -2.48rem;
+      top: 1.2rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--color-terracotta);
+      border: 3px solid var(--color-warm-paper-card);
+      box-shadow: 0 0 0 2px var(--color-ochre);
+    }
+
+    .backcast-header-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 0.4rem;
+    }
+
+    .target-badge {
+      background: var(--color-forest-deep);
+      color: var(--color-warm-paper);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .move-badge {
+      background: var(--color-ochre-tint);
+      color: #6E4B16;
+      border: 1px solid var(--color-ochre);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    /* Footer & Architectural Blueprint Climax */
+    .footer-keepsake {
+      max-width: 1280px;
+      margin: 0 auto 4rem;
+      padding: 0 1.5rem;
+    }
+
+    .footer-card {
+      background: var(--color-forest-deep);
+      color: var(--color-warm-paper);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      border: 1px solid var(--color-sage);
+    }
+
+    .hidden-by-filter {
+      display: none !important;
+    }
+
+    @media print {
+      .explorer-bar, .top-ribbon {
+        display: none !important;
+      }
+      .technique-section, .idea-card {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Top Ribbon -->
+  <header class="top-ribbon">
+    <div>
+      <strong>RISE WALDORF SCHOOL (crwaldorf.org)</strong> &mdash; Canonical Brainstorming Keepsake
+    </div>
+    <div class="top-ribbon-badges">
+      <span class="ribbon-pill">102 Ideas</span>
+      <span class="ribbon-pill">10 Techniques</span>
+      <span class="ribbon-pill">5 Synthesis Themes</span>
+      <span class="ribbon-pill">Mode: Autonomous</span>
+      <span class="ribbon-pill">2026-10-28</span>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">
+          <span>&#10022; Phase 1 Launch &amp; Phase 2&ndash;4 Future-Proof Architecture</span>
+        </div>
+        <h1>A Living Digital Campus on Warm Cotton Paper</h1>
+        <p class="hero-goal">
+          <strong>Session Goal:</strong> Create the bilingual online version of <code>crwaldorf.org</code> for Phase 1 while leaving the architecture, data model, editing area, and UX ready for future phases (CRM, analytics, panels, marketing automation).
+        </p>
+        <p class="marginalia" aria-hidden="true">
+          &ldquo;A more human way to grow &mdash; rooted in people, rhythm, and place.&rdquo;
+        </p>
+
+        <!-- Brand Palette Tokens -->
+        <div class="palette-bar" aria-label="RISE Waldorf School Color Tokens">
+          <span class="swatch-chip"><span class="swatch-dot" style="background:#F4EFE4"></span>#F4EFE4 Warm Paper</span>
+          <span class="swatch-chip"><span class="swatch-dot" style="background:#405747"></span>#405747 Forest</span>
+          <span class="swatch-chip"><span class="swatch-dot" style="background:#849477"></span>#849477 Sage</span>
+          <span class="swatch-chip"><span class="swatch-dot" style="background:#C89B58"></span>#C89B58 Ochre</span>
+          <span class="swatch-chip"><span class="swatch-dot" style="background:#B76F58"></span>#B76F58 Terracotta</span>
+          <span class="swatch-chip"><span class="swatch-dot" style="background:#A7C0BE"></span>#A7C0BE Muted Blue</span>
+          <span class="swatch-chip"><span class="swatch-dot" style="background:#BD9490"></span>#BD9490 Dusty Rose</span>
+        </div>
+      </div>
+
+      <div class="hero-stats-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h2 style="font-size:1.45rem;">Session Vital Signs</h2>
+          <span class="stage-pill stage-larva">Status: Complete</span>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-num">102</div>
+            <div class="stat-label">Complete Architectural &amp; UX Ideas</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">10</div>
+            <div class="stat-label">Brainstorming Lenses Applied</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">&lt;2.5s</div>
+            <div class="stat-label">Mobile LCP Target (&lt;50ms HTML Serve)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">5</div>
+            <div class="stat-label">Master Synthesis Themes</div>
+          </div>
+        </div>
+        <p style="font-size:0.84rem;color:var(--color-ink-muted);">
+          Every single idea and insight from <code>.memlog.md</code> is preserved verbatim below. Click any Synthesis Theme or Technique filter to explore how Phase 1 craftsmanship plants the seeds for Phases 2&ndash;4.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Organic SVG Watercolor Divider -->
+  <svg class="watercolor-divider" viewBox="0 0 1440 36" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,18 C240,34 480,2 720,18 C960,34 1200,4 1440,18 L1440,36 L0,36 Z" fill="#849477" fill-opacity="0.18"></path>
+    <path d="M0,24 C360,6 720,32 1080,12 C1260,4 1380,20 1440,26 L1440,36 L0,36 Z" fill="#C89B58" fill-opacity="0.15"></path>
+  </svg>
+
+  <!-- 5 Synthesis Themes Interactive Climax -->
+  <section class="synthesis-section" id="synthesis-climax">
+    <div class="synthesis-banner">
+      <div class="synthesis-header">
+        <div>
+          <span class="eyebrow" style="background:rgba(200,155,88,0.22);color:#F4EFE4;border-color:#C89B58;margin-bottom:0.6rem;">Architectural Climax &bull; 5 Master Insights</span>
+          <h2>The Five Synthesis Themes</h2>
+        </div>
+        <p>
+          Click any theme card below to highlight the cross-cutting ideas across all 10 techniques that power that architectural pillar, or click again to show all 102 ideas.
+        </p>
+      </div>
+      <div class="synthesis-grid" id="synthesis-grid">
+        <button type="button" class="theme-card" data-theme-filter="theme1" onclick="filterByTheme('theme1', this)">
+          <div>
+            <div class="theme-num"><span>Synthesis Theme 01</span><span>#101</span></div>
+            <h3>The Blueprint-Driven Locked CMS</h3>
+            <p>The 'Blueprint-Driven Locked CMS' is the single master key: defining each of the 10 core pages as a declarative JSON slot blueprint solves custom HTML5/CSS3 craftsmanship, locked-layout editing, side-by-side EN/ES translation, and Phase 4 AI-agent knowledge grounding in one stroke.</p>
+          </div>
+          <span class="theme-filter-hint">&#8594; Filter related ideas</span>
+        </button>
+
+        <button type="button" class="theme-card" data-theme-filter="theme2" onclick="filterByTheme('theme2', this)">
+          <div>
+            <div class="theme-num"><span>Synthesis Theme 02</span><span>#102</span></div>
+            <h3>Phase 2-Ready Postgres Spine in Phase 1</h3>
+            <p>'Phase 2-Ready Postgres Spine in Phase 1': planting the enquiries table, enquiry_events ledger, hub_resources registry, and anonymous funnel_events table in Week 1 means Phases 2, 3, and 4 are additive UI layers rather than painful backend rewrites.</p>
+          </div>
+          <span class="theme-filter-hint">&#8594; Filter related ideas</span>
+        </button>
+
+        <button type="button" class="theme-card" data-theme-filter="theme3" onclick="filterByTheme('theme3', this)">
+          <div>
+            <div class="theme-num"><span>Synthesis Theme 03</span><span>#103</span></div>
+            <h3>Honest Handshake Enquiry Capture</h3>
+            <p>'Honest Handshake Enquiry Capture': combining idempotency keys, sessionStorage draft recovery, invisible honeypot/time-trap spam defense, and Postgres-first commit before showing confirmation guarantees 100% reliable Visit capture on spotty mobile networks.</p>
+          </div>
+          <span class="theme-filter-hint">&#8594; Filter related ideas</span>
+        </button>
+
+        <button type="button" class="theme-card" data-theme-filter="theme4" onclick="filterByTheme('theme4', this)">
+          <div>
+            <div class="theme-num"><span>Synthesis Theme 04</span><span>#104</span></div>
+            <h3>Digital Waldorf Craftsmanship at &lt;2.5s LCP</h3>
+            <p>'Digital Waldorf Craftsmanship at &lt;2.5s LCP': pairing pre-rendered HTML snapshots on publish with 2KB SVG paper texture, SVG watercolor section masks, poster-first video, and automated WebP/AVIF upload resizing wins both artistic warmth and top-tier mobile speed.</p>
+          </div>
+          <span class="theme-filter-hint">&#8594; Filter related ideas</span>
+        </button>
+
+        <button type="button" class="theme-card" data-theme-filter="theme5" onclick="filterByTheme('theme5', this)">
+          <div>
+            <div class="theme-num"><span>Synthesis Theme 05</span><span>#105</span></div>
+            <h3>Unbreakable Hub &amp; Release Safety</h3>
+            <p>'Unbreakable Hub &amp; Release Safety': scoping cookies strictly by hub role, injecting X-Robots-Tag noindex headers via middleware, preserving deep-link return URLs across password unlock, and turning the Launch Checklist into an automated pre-flight script de-risks launch and daily school operations.</p>
+          </div>
+          <span class="theme-filter-hint">&#8594; Filter related ideas</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Interactive Search & Technique Filter Bar -->
+  <nav class="explorer-bar" aria-label="Idea Explorer Controls">
+    <div class="explorer-inner">
+      <div class="search-row">
+        <div class="search-input-wrap">
+          <input
+            type="search"
+            id="ideaSearch"
+            class="search-input"
+            placeholder="Search all 102 ideas &amp; 10 techniques (e.g., 'Postgres', 'Spanish', 'LCP', 'Jesse', 'Hub', 'Jotform')..."
+            aria-label="Search all 102 ideas"
+            oninput="applyFilters()"
+          />
+          <button type="button" class="clear-btn" onclick="resetAllFilters()" title="Reset search and filters">Reset</button>
+        </div>
+        <div class="status-readout">
+          <span id="visibleCount">Showing all 102 ideas across 10 techniques</span>
+        </div>
+      </div>
+
+      <div class="filter-pills" id="techFilterBar" role="tablist" aria-label="Filter by Brainstorming Technique">
+        <button type="button" class="tech-pill active" data-tech="all" onclick="selectTechnique('all', this)">
+          All Techniques <span class="count-badge">102</span>
+        </button>
+        <button type="button" class="tech-pill" data-tech="t1" onclick="selectTechnique('t1', this)">
+          1. First Principles <span class="count-badge">11</span>
+        </button>
+        <button type="button" class="tech-pill" data-tech="t2" onclick="selectTechnique('t2', this)">
+          2. Metamorphosis <span class="count-badge">11</span>
+        </button>
+        <button type="button" class="tech-pill" data-tech="t3" onclick="selectTechnique('t3', this)">
+          3. TRIZ Contradictions <span class="count-badge">11</span>
+        </button>
+        <button type="button" class="tech-pill" data-tech="t4" onclick="selectTechnique('t4', this)">
+          4. Ritual Innovation <span class="count-badge">10</span>
+        </button>
+        <button type="button" class="tech-pill" data-tech="t5" onclick="selectTechnique('t5', this)">
+          5. Reverse Brainstorming <span class="count-badge">11</span>
+        </button>
+        <button type="button" class="tech-pill" data-tech="t6" onclick="selectTechnique('t6', this)">
+          6. Role Playing <span class="count-badge">10</span>
+        </button>
+        <button type="button" class="tech-pill" data-tech="t7" onclick="selectTechnique('t7', this)">
+          7. Sensory Exploration <span class="count-badge">10</span>
+        </button>
+        <button type="button" class="tech-pill" data-tech="t8" onclick="selectTechnique('t8', this)">
+          8. Backcasting <span class="count-badge">10</span>
+        </button>
+        <button type="button" class="tech-pill" data-tech="t9" onclick="selectTechnique('t9', this)">
+          9. Ship in 60 Min <span class="count-badge">10</span>
+        </button>
+        <button type="button" class="tech-pill" data-tech="t10" onclick="selectTechnique('t10', this)">
+          10. Cross-Pollination <span class="count-badge">8</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Container -->
+  <main class="main-container" id="ideasContainer">
+
+    <!-- =====================================================================
+         TECHNIQUE 1: FIRST PRINCIPLES THINKING [creative] (11 Ideas)
+         ===================================================================== -->
+    <section class="technique-section" data-tech-section="t1" id="sec-t1">
+      <div class="technique-header">
+        <div class="technique-title-group">
+          <span class="technique-category-tag cat-creative">Technique 01 &bull; [creative] &bull; 11 Ideas</span>
+          <h2>First Principles Thinking</h2>
+          <p class="technique-subtitle">
+            Stripping away CMS bloat and page-builder assumptions down to deterministic HTML5 templates, immutable Postgres ledgers, and CSS token primitives.
+          </p>
+        </div>
+      </div>
+
+      <!-- Custom Visual Treatment: Deterministic Page Rendering Blueprint Diagram -->
+      <div class="fp-blueprint-diagram" aria-label="First Principles Deterministic Rendering Equation">
+        <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--color-ochre);margin-bottom:0.35rem;">
+          Architectural Axiom &mdash; Deterministic Page Function &amp; Immutable Enquiry Ledger
+        </div>
+        <div class="fp-equation">
+          <div class="fp-node">Locked HTML5 Template<br><small style="color:var(--color-muted-blue)">12 Pure Semantic Components</small></div>
+          <span class="fp-op">+</span>
+          <div class="fp-node">Validated JSONB Slot Record<br><small style="color:var(--color-muted-blue)">Zero Unapproved Fallback</small></div>
+          <span class="fp-op">+</span>
+          <div class="fp-node">Locale Code (EN / ES)<br><small style="color:var(--color-muted-blue)">page_key &ne; locale_slug</small></div>
+          <span class="fp-op">&rarr;</span>
+          <div class="fp-node" style="background:rgba(132,148,119,0.28);border-color:#849477;">Pre-Baked Static HTML Snapshot<br><small style="color:#F4EFE4">&lt;50ms Serve &bull; &lt;2.5s Mobile LCP</small></div>
+        </div>
+      </div>
+
+      <div class="standard-grid">
+        <article class="idea-card" data-themes="theme1 theme4">
+          <div class="idea-meta"><span class="idea-id">Idea #001</span><span>First Principles</span></div>
+          <div>
+            <h3 class="idea-title">Deterministic Page Function</h3>
+            <p class="idea-body">Treat every page as a deterministic function of (Locked HTML5 Template + Validated JSONB Slot Record + Locale Code), eliminating page-builder drift forever while making Phase 1 pages 100% editable.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 1: Blueprint CMS</span><span class="mini-tag">HTML5 + JSONB</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme4">
+          <div class="idea-meta"><span class="idea-id">Idea #002</span><span>First Principles</span></div>
+          <div>
+            <h3 class="idea-title">Pre-Baked Static HTML Snapshots (&lt;50ms)</h3>
+            <p class="idea-body">Pre-bake static HTML snapshots to disk/memory on publish in Postgres so public pages serve in &lt;50ms with zero DB query overhead on page load, hitting the &lt;2.5s phone LCP target effortlessly.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 4: &lt;2.5s LCP</span><span class="mini-tag">Performance</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme1 theme2">
+          <div class="idea-meta"><span class="idea-id">Idea #003</span><span>First Principles</span></div>
+          <div>
+            <h3 class="idea-title">Identity of Concept vs. Locale Slug</h3>
+            <p class="idea-body">Separate 'Identity of Concept' (e.g., page_key='visit') from 'Locale Slug' ('/visit/' vs '/es/visitar/') in a single routing table so adding a third language later requires zero code changes.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 1: Blueprint CMS</span><span class="mini-tag">Bilingual Routing</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme2 theme3">
+          <div class="idea-meta"><span class="idea-id">Idea #004</span><span>First Principles</span></div>
+          <div>
+            <h3 class="idea-title">Immutable Postgres Ledger for Visit Enquiries</h3>
+            <p class="idea-body">Treat the Visit form submission not as an email trigger, but as an immutable ledger event in Postgres first (status: stored -&gt; notified -&gt; synced_to_crm), guaranteeing zero lost enquiries even if SMTP fails.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 3: Honest Handshake</span><span class="mini-tag">Zero Lost Leads</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme4">
+          <div class="idea-meta"><span class="idea-id">Idea #005</span><span>First Principles</span></div>
+          <div>
+            <h3 class="idea-title">Single Root tokens.css Contract</h3>
+            <p class="idea-body">Store CSS design tokens (--color-warm-paper: #F4EFE4, --color-forest: #405747, etc.) in a single root tokens.css file shared across public pages, hubs, and the Phase 1 editing area.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 4: Craftsmanship</span><span class="mini-tag">Design Tokens</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme1 theme4">
+          <div class="idea-meta"><span class="idea-id">Idea #006</span><span>First Principles</span></div>
+          <div>
+            <h3 class="idea-title">12 Pure Semantic HTML5 UI Components</h3>
+            <p class="idea-body">Build the 12 reusable UI components (header, footer, hero, story block, image-card grid, teacher card, accordion, CTA band, form, resource card, grade tab, document row) as pure semantic HTML5 custom templates with zero client-side framework lock-in.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 1: Blueprint CMS</span><span class="mini-tag">12 Components</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme4">
+          <div class="idea-meta"><span class="idea-id">Idea #007</span><span>First Principles</span></div>
+          <div>
+            <h3 class="idea-title">Progressive HTML5 &lt;details&gt;/&lt;summary&gt; Accordions</h3>
+            <p class="idea-body">Use native HTML5 &lt;details&gt;/&lt;summary&gt; progressively enhanced with 40 lines of vanilla JS for the Waldorf Education and Admissions FAQ accordions—100% keyboard accessible and works at 200% zoom out of the box.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Accessibility</span><span class="mini-tag">200% Zoom</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme1">
+          <div class="idea-meta"><span class="idea-id">Idea #008</span><span>First Principles</span></div>
+          <div>
+            <h3 class="idea-title">'Zero Unapproved Fallback' Publish Guard</h3>
+            <p class="idea-body">Enforce a 'Zero Unapproved Fallback' rule in the template engine: if a Spanish translation or admissions tuition cell is missing, block publish in the editor rather than ever rendering 'TBD' or broken English on live pages.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 1: Blueprint CMS</span><span class="mini-tag">Bilingual Quality</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme2">
+          <div class="idea-meta"><span class="idea-id">Idea #009</span><span>First Principles</span></div>
+          <div>
+            <h3 class="idea-title">Strict Tenant/Pipeline Scope Separation</h3>
+            <p class="idea-body">Make every database table in Phase 1 carry a tenant/pipeline scope or clean schema separation so RISE School sales data and RISE Waldorf School family data never commingle.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 2: Postgres Spine</span><span class="mini-tag">Data Isolation</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme2">
+          <div class="idea-meta"><span class="idea-id">Idea #010</span><span>First Principles</span></div>
+          <div>
+            <h3 class="idea-title">Three Core Postgres Primitives</h3>
+            <p class="idea-body">Design the Phase 1 Postgres schema around three core primitives—Content Revisions, Family Enquiries, and Protected Hub Sessions—so Phase 2 CRM and Phase 3 Panels are schema extensions, not migrations.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 2: Postgres Spine</span><span class="mini-tag">Phase 2-3 Ready</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme5">
+          <div class="idea-meta"><span class="idea-id">Idea #011</span><span>First Principles</span></div>
+          <div>
+            <h3 class="idea-title">Middleware Cache-Control &amp; X-Robots-Tag</h3>
+            <p class="idea-body">Use HTTP response headers (Cache-Control: private, no-store and X-Robots-Tag: noindex, nofollow) at the middleware level for all /parents-hub/, /teachers-hub/, and campaign routes so no private page ever leaks into shared caches or search engines.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 5: Hub &amp; Release Safety</span><span class="mini-tag">Security Headers</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TECHNIQUE 2: METAMORPHOSIS STAGES [biomimetic] (11 Ideas)
+         ===================================================================== -->
+    <section class="technique-section" data-tech-section="t2" id="sec-t2">
+      <div class="technique-header">
+        <div class="technique-title-group">
+          <span class="technique-category-tag cat-biomimetic">Technique 02 &bull; [biomimetic] &bull; 11 Ideas</span>
+          <h2>Metamorphosis Stages</h2>
+          <p class="technique-subtitle">
+            How the organism evolves gracefully from Week 1&ndash;3 Prototype (Egg) to Phase 1 Launch (Larva), Phase 3 Hub Panels (Pupa), and Phase 2&ndash;4 CRM, Drip &amp; AI Agents (Adult) without shedding its database spine.
+          </p>
+        </div>
+      </div>
+
+      <!-- Custom Visual Treatment: Lifecycle Stage Filter -->
+      <div class="meta-stage-tabs" role="group" aria-label="Filter Metamorphosis Stages">
+        <button type="button" class="meta-stage-btn active" onclick="filterMetaStage('all', this)">All Lifecycle Stages (11)</button>
+        <button type="button" class="meta-stage-btn" onclick="filterMetaStage('egg', this)">Egg Stage: Prototype &amp; Schema Seed</button>
+        <button type="button" class="meta-stage-btn" onclick="filterMetaStage('larva', this)">Larva Stage: Phase 1 Public Site</button>
+        <button type="button" class="meta-stage-btn" onclick="filterMetaStage('pupa', this)">Pupa Stage: Hub Gate &amp; Registry</button>
+        <button type="button" class="meta-stage-btn" onclick="filterMetaStage('adult', this)">Adult &amp; Chrysalis: Phase 2&ndash;4 AI &amp; CRM</button>
+      </div>
+
+      <div class="meta-timeline" id="metaTimelineGrid">
+        <article class="idea-card" data-meta-stage="egg" data-themes="theme4">
+          <div class="idea-meta"><span class="idea-id">Idea #012</span><span class="stage-pill stage-egg">Egg Stage (Week 1-3)</span></div>
+          <div>
+            <h3 class="idea-title">Component &amp; Token Specimen Page (/_specimen/)</h3>
+            <p class="idea-body">Egg Stage (Week 1-3 Prototype): Ship a living 'Component &amp; Token Specimen Page' at /_specimen/ on protected staging so Jesse can review typography, Warm Paper contrast, and mobile breakpoints before full page assembly.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 4: Craftsmanship</span><span class="mini-tag">Visual QA</span></div>
+        </article>
+
+        <article class="idea-card" data-meta-stage="egg" data-themes="theme2">
+          <div class="idea-meta"><span class="idea-id">Idea #013</span><span class="stage-pill stage-egg">Egg-to-Larva Bridge</span></div>
+          <div>
+            <h3 class="idea-title">Nullable Phase 2 CRM Columns in Phase 1 Enquiries</h3>
+            <p class="idea-body">Egg-to-Larva Bridge: Design the Phase 1 'enquiries' Postgres table with nullable Phase 2 CRM columns (stage='new', warmth_rating, owner_id, next_action_date, ai_summary_json) already present so Phase 1 Visit entries automatically populate the Phase 2 Kanban board on day one.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 2: Postgres Spine</span><span class="mini-tag">Phase 2 Kanban</span></div>
+        </article>
+
+        <article class="idea-card" data-meta-stage="larva" data-themes="theme2">
+          <div class="idea-meta"><span class="idea-id">Idea #014</span><span class="stage-pill stage-larva">Larva Stage (Phase 1)</span></div>
+          <div>
+            <h3 class="idea-title">Privacy-Safe First-Touch Attribution Cookie</h3>
+            <p class="idea-body">Larva Stage (Phase 1 Public Site): Implement a lightweight 'First-Touch Attribution Cookie' (session-only, privacy-safe, zero PII) that captures entry landing page and UTM parameters and attaches them only when a family submits the Visit form.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 2: Postgres Spine</span><span class="mini-tag">Zero-PII UTM</span></div>
+        </article>
+
+        <article class="idea-card" data-meta-stage="larva" data-themes="theme2">
+          <div class="idea-meta"><span class="idea-id">Idea #015</span><span class="stage-pill stage-larva">Larva-to-Pupa Bridge</span></div>
+          <div>
+            <h3 class="idea-title">Anonymous Cookieless Funnel Event Partition</h3>
+            <p class="idea-body">Larva-to-Pupa Bridge: Log anonymous, cookieless page-milestone events (page_view, visit_cta_click, visit_form_start, visit_form_submit, application_jotform_outbound) into an append-only Postgres partition so Phase 2's funnel dashboard has historical launch data waiting for it.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 2: Postgres Spine</span><span class="mini-tag">Funnel Analytics</span></div>
+        </article>
+
+        <article class="idea-card" data-meta-stage="pupa" data-themes="theme5">
+          <div class="idea-meta"><span class="idea-id">Idea #016</span><span class="stage-pill stage-pupa">Pupa Stage (Hub Gate)</span></div>
+          <div>
+            <h3 class="idea-title">Extensible Session-Claims Cookie for Phase 3</h3>
+            <p class="idea-body">Pupa Stage (Phase 1 Hub Gate -&gt; Phase 3 Full Panels): Build the Phase 1 shared password gate using an extensible session-claims cookie (role: 'parent' | 'teacher', auth_level: 'shared_passcode') so upgrading to individual family/teacher accounts in Phase 3 only swaps the login handler, not the route guards.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 5: Hub Safety</span><span class="mini-tag">Phase 3 Ready</span></div>
+        </article>
+
+        <article class="idea-card" data-meta-stage="pupa" data-themes="theme2">
+          <div class="idea-meta"><span class="idea-id">Idea #017</span><span class="stage-pill stage-pupa">Pupa Stage (Registry)</span></div>
+          <div>
+            <h3 class="idea-title">Database-Backed hub_resources Registry</h3>
+            <p class="idea-body">Pupa Stage (Hub Resource Registry): Instead of hardcoding Google Drive links inside HTML for /parents-hub/ and /teachers-hub/, store them in a 'hub_resources' table with grade_scope, category, owner, and last_verified_at—making Phase 3's full panel redesign a pure UI upgrade.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 2: Postgres Spine</span><span class="mini-tag">Hub Registry</span></div>
+        </article>
+
+        <article class="idea-card" data-meta-stage="adult" data-themes="theme1 theme2">
+          <div class="idea-meta"><span class="idea-id">Idea #018</span><span class="stage-pill stage-adult">Adult Stage (AI &amp; WhatsApp)</span></div>
+          <div>
+            <h3 class="idea-title">Structured JSON Truth for Phase 4 WhatsApp Agent</h3>
+            <p class="idea-body">Adult Stage Readiness (Phase 2-4 AI &amp; WhatsApp): Structure FAQs, Admissions process steps, and Program schedules as structured JSON blocks in Postgres so the Phase 4 WhatsApp enquiry agent can read the exact same approved school truth as the website.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 1: Blueprint CMS</span><span class="mini-tag">Phase 4 AI Grounding</span></div>
+        </article>
+
+        <article class="idea-card" data-meta-stage="adult" data-themes="theme2">
+          <div class="idea-meta"><span class="idea-id">Idea #019</span><span class="stage-pill stage-adult">Adult Stage (Drip)</span></div>
+          <div>
+            <h3 class="idea-title">Explicit Consent Versioning for Newsletter &amp; Drip</h3>
+            <p class="idea-body">Adult Stage Readiness (Newsletter &amp; Drip): Include an explicit, separate 'opt_in_newsletters' boolean with timestamp and consent text version on the Visit and News forms from Day 1, keeping operational Visit emails legally and technically separate from Phase 2 bulk drip campaigns.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 2: Postgres Spine</span><span class="mini-tag">Consent Architecture</span></div>
+        </article>
+
+        <article class="idea-card" data-meta-stage="adult" data-themes="theme5">
+          <div class="idea-meta"><span class="idea-id">Idea #020</span><span class="stage-pill stage-adult">Metamorphic Redirects</span></div>
+          <div>
+            <h3 class="idea-title">Admin-Editable Database Redirect Map</h3>
+            <p class="idea-body">Metamorphic Redirect Map: Store the 126 legacy draft guards and legacy route redirects (/about/ -&gt; /#story, /lets-connect/ -&gt; /visit/) in a database-backed redirect table editable from the admin panel so broken links discovered post-launch can be fixed in 10 seconds without a redeploy.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 5: Release Safety</span><span class="mini-tag">126 Draft Guards</span></div>
+        </article>
+
+        <article class="idea-card" data-meta-stage="adult" data-themes="theme2">
+          <div class="idea-meta"><span class="idea-id">Idea #021</span><span class="stage-pill stage-adult">Shedding the Chrysalis</span></div>
+          <div>
+            <h3 class="idea-title">Internal /apply/ Route Wrapping External Jotform</h3>
+            <p class="idea-body">Shedding the Chrysalis (Jotform Transition): Wrap the external Application Jotform link in an internal route (/apply/ -&gt; 302 to Jotform) that logs the outbound funnel click now and lets the school switch to native Postgres application forms later without changing a single link on the site.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 2: Postgres Spine</span><span class="mini-tag">Jotform Bridge</span></div>
+        </article>
+
+        <article class="idea-card" data-meta-stage="adult" data-themes="theme2 theme5">
+          <div class="idea-meta"><span class="idea-id">Idea #022</span><span class="stage-pill stage-adult">Dormant Feature Flags</span></div>
+          <div>
+            <h3 class="idea-title">Server-Side Feature-Flag Table in Config</h3>
+            <p class="idea-body">Dormant Feature Flags in Config: Build a simple server-side feature-flag table (enable_crm_kanban, enable_whatsapp_agent, enable_individual_hub_logins) so future phases can be built and tested on production data behind closed gates before activation.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 2: Postgres Spine</span><span class="mini-tag">Dark Launch</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TECHNIQUE 3: TRIZ CONTRADICTION [deep] (11 Ideas)
+         ===================================================================== -->
+    <section class="technique-section" data-tech-section="t3" id="sec-t3">
+      <div class="technique-header">
+        <div class="technique-title-group">
+          <span class="technique-category-tag cat-deep">Technique 03 &bull; [deep] &bull; 11 Ideas</span>
+          <h2>TRIZ Contradiction Resolution</h2>
+          <p class="technique-subtitle">
+            Refusing to compromise when two critical requirements collide: resolving 11 architectural contradictions through structural separation in time, space, and layer.
+          </p>
+        </div>
+      </div>
+
+      <div class="triz-grid">
+        <article class="idea-card" data-themes="theme1">
+          <div class="idea-meta"><span class="idea-id">Idea #023</span><span>TRIZ Contradiction #1</span></div>
+          <div class="triz-conflict-box">
+            <span>Custom HTML5/CSS3/JS with no page builder</span>
+            <span class="triz-vs">VS</span>
+            <span>Editors need draft / preview / publish / restore</span>
+          </div>
+          <div class="triz-resolution-box">
+            <strong>Resolution &mdash; Locked-Slot Schema Editor:</strong> Build a 'Locked-Slot Schema Editor' where editors only fill typed form fields (headline, body, teacher bio, photo pick) while the HTML/CSS layout stays 100% locked in code.
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 1: Blueprint CMS</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme4">
+          <div class="idea-meta"><span class="idea-id">Idea #024</span><span>TRIZ Contradiction #2</span></div>
+          <div class="triz-conflict-box">
+            <span>Rich watercolor &amp; photography warmth</span>
+            <span class="triz-vs">VS</span>
+            <span>&lt;2.5s LCP &amp; &lt;0.1 CLS on mobile</span>
+          </div>
+          <div class="triz-resolution-box">
+            <strong>Resolution &mdash; 4KB SVG Masks &amp; Aspect-Ratio AVIF/WebP:</strong> Use SVG/CSS mask edges for watercolor accents (4KB, reusable) and pre-computed aspect-ratio boxes with AVIF/WebP responsive &lt;picture&gt; sets generated on upload.
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 4: &lt;2.5s LCP</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme4">
+          <div class="idea-meta"><span class="idea-id">Idea #025</span><span>TRIZ Contradiction #3</span></div>
+          <div class="triz-conflict-box">
+            <span>Video on Home hero brings the school to life</span>
+            <span class="triz-vs">VS</span>
+            <span>Video destroys mobile load speed and data plans</span>
+          </div>
+          <div class="triz-resolution-box">
+            <strong>Resolution &mdash; Stillness-First Poster LCP:</strong> Render a high-craft still poster frame as standard LCP image; load video bytes only when the user clicks 'Watch a glimpse of RISE' or on fast desktop connections after idle.
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 4: &lt;2.5s LCP</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme1">
+          <div class="idea-meta"><span class="idea-id">Idea #026</span><span>TRIZ Contradiction #4</span></div>
+          <div class="triz-conflict-box">
+            <span>Bilingual parity (English &amp; Spanish)</span>
+            <span class="triz-vs">VS</span>
+            <span>Translator updates copy asynchronously without breaking live pages</span>
+          </div>
+          <div class="triz-resolution-box">
+            <strong>Resolution &mdash; Per-Locale State &amp; Sync Badge:</strong> Independent per-locale publish state with a 'Translation Diff &amp; Sync Badge' that highlights exactly which English paragraphs changed since the Spanish version was last published.
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 1: Blueprint CMS</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme5">
+          <div class="idea-meta"><span class="idea-id">Idea #027</span><span>TRIZ Contradiction #5</span></div>
+          <div class="triz-conflict-box">
+            <span>Shared password convenience for Parents/Teachers Hub in Phase 1</span>
+            <span class="triz-vs">VS</span>
+            <span>Strict security &amp; instant lock out</span>
+          </div>
+          <div class="triz-resolution-box">
+            <strong>Resolution &mdash; HttpOnly Cookies &amp; 1-Click Lock Hub:</strong> Server-signed HttpOnly session cookies with a 1-click 'Lock Hub' button that destroys the server session token and clears Back-button cache via Cache-Control: no-store.
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 5: Hub Safety</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme5">
+          <div class="idea-meta"><span class="idea-id">Idea #028</span><span>TRIZ Contradiction #6</span></div>
+          <div class="triz-conflict-box">
+            <span>Staging needs realistic testing</span>
+            <span class="triz-vs">VS</span>
+            <span>Staging sync must never overwrite live enquiries or hub edits</span>
+          </div>
+          <div class="triz-resolution-box">
+            <strong>Resolution &mdash; One-Way Sanitized Content Pull:</strong> One-way 'Sanitized Content Pull' script that copies only published page/resource tables from Prod to Staging while stripping enquiries and never pushing DB dumps from Staging to Prod.
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 5: Release Safety</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme2">
+          <div class="idea-meta"><span class="idea-id">Idea #029</span><span>TRIZ Contradiction #7</span></div>
+          <div class="triz-conflict-box">
+            <span>Google Docs stay editable in Google for teachers</span>
+            <span class="triz-vs">VS</span>
+            <span>Teachers waste time hunting through messy Drive folders</span>
+          </div>
+          <div class="triz-resolution-box">
+            <strong>Resolution &mdash; Curatorial Document Rows:</strong> Render curatorial 'Document Rows' in Teachers Hub with deep links, document type badges, grade tags, and 'Open in Google Docs' actions while Google handles file permissions.
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 2: Hub Registry</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme5">
+          <div class="idea-meta"><span class="idea-id">Idea #030</span><span>TRIZ Contradiction #8</span></div>
+          <div class="triz-conflict-box">
+            <span>126 old draft pages must not publish by accident</span>
+            <span class="triz-vs">VS</span>
+            <span>Useful content from Let's Connect / About Us must be preserved</span>
+          </div>
+          <div class="triz-resolution-box">
+            <strong>Resolution &mdash; Default-Deny Router + Reference Vault:</strong> Default-deny router where only explicitly registered routes resolve; an archive importer extracts old text into a read-only reference vault inside the editor.
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 5: Release Safety</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme3">
+          <div class="idea-meta"><span class="idea-id">Idea #031</span><span>TRIZ Contradiction #9</span></div>
+          <div class="triz-conflict-box">
+            <span>Spam bots flood public school forms</span>
+            <span class="triz-vs">VS</span>
+            <span>Captchas frustrate busy parents on mobile</span>
+          </div>
+          <div class="triz-resolution-box">
+            <strong>Resolution &mdash; Layered Invisible Defense:</strong> Layered invisible defense—honeypot field, cryptographic form-render timestamp (rejects &lt;2s bot submissions), rate limiting per IP, and server-side validation before DB commit.
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 3: Honest Handshake</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme4">
+          <div class="idea-meta"><span class="idea-id">Idea #032</span><span>TRIZ Contradiction #10</span></div>
+          <div class="triz-conflict-box">
+            <span>Jesse needs pixel-accurate design control</span>
+            <span class="triz-vs">VS</span>
+            <span>Alejandra needs maintainable backend templates</span>
+          </div>
+          <div class="triz-resolution-box">
+            <strong>Resolution &mdash; Shared CSS Custom-Property Contract:</strong> Shared CSS custom-property contract and semantic HTML class naming convention where Jesse can tweak spacing/color tokens in one CSS file without touching backend logic.
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 4: Craftsmanship</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme2">
+          <div class="idea-meta"><span class="idea-id">Idea #033</span><span>TRIZ Contradiction #11</span></div>
+          <div class="triz-conflict-box">
+            <span>Rich analytics for campaign ROI</span>
+            <span class="triz-vs">VS</span>
+            <span>Zero names, emails, or child PII in analytics</span>
+          </div>
+          <div class="triz-resolution-box">
+            <strong>Resolution &mdash; Cookie-Free Server Event Counter:</strong> Hash-free, cookie-free server-side event counter keyed only by page route, UTM source/medium/campaign, and coarse device viewport class.
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 2: Postgres Spine</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TECHNIQUE 4: RITUAL INNOVATION [cultural] (10 Ideas)
+         ===================================================================== -->
+    <section class="technique-section" data-tech-section="t4" id="sec-t4">
+      <div class="technique-header">
+        <div class="technique-title-group">
+          <span class="technique-category-tag cat-cultural">Technique 04 &bull; [cultural] &bull; 10 Ideas</span>
+          <h2>Ritual Innovation</h2>
+          <p class="technique-subtitle">
+            Translating the living daily rhythms of a Costa Rica Waldorf school&mdash;morning circle, seasonal festivals, Head-Heart-Hands, and warm thresholds&mdash;into digital rituals.
+          </p>
+        </div>
+      </div>
+
+      <!-- Custom Visual Treatment: Interactive Head, Heart, Hands Triad Preview -->
+      <div class="triad-interactive" id="triadPreviewBox">
+        <div>
+          <strong style="font-family:var(--font-serif);font-size:1.2rem;color:var(--color-forest-deep);">Interactive Preview: Head, Heart, Hands Accent Rhythm (Idea #035)</strong>
+          <p id="triadReadout" style="font-size:0.88rem;color:var(--color-ink-muted);margin-top:0.2rem;">
+            Currently previewing <strong>Head (Clarity)</strong> &mdash; Muted Blue (#A7C0BE) subtle accent shift on /waldorf-education/.
+          </p>
+        </div>
+        <div class="triad-buttons">
+          <button type="button" class="triad-btn active" data-triad="head" onclick="switchTriad('head', this)">Head &bull; Clarity (#A7C0BE)</button>
+          <button type="button" class="triad-btn" data-triad="heart" onclick="switchTriad('heart', this)">Heart &bull; Empathy (#B76F58)</button>
+          <button type="button" class="triad-btn" data-triad="hands" onclick="switchTriad('hands', this)">Hands &bull; Making (#849477)</button>
+        </div>
+      </div>
+
+      <div class="standard-grid">
+        <article class="idea-card" data-themes="theme4">
+          <div class="idea-meta"><span class="idea-id">Idea #034</span><span>Ritual Innovation</span></div>
+          <div>
+            <h3 class="idea-title">The Threshold Breath</h3>
+            <p class="idea-body">The Threshold Breath: Open the Home page with a calm, unhurried rhythm—warm paper background (#F4EFE4), generous whitespace, and a gentle seasonal watercolor edge that makes visiting crwaldorf.org feel like stepping onto the Costa Rica campus.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 4: Craftsmanship</span><span class="mini-tag">Home Threshold</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme4">
+          <div class="idea-meta"><span class="idea-id">Idea #035</span><span>Ritual Innovation</span></div>
+          <div>
+            <h3 class="idea-title">Head, Heart, Hands Interactive Triad</h3>
+            <p class="idea-body">Head, Heart, Hands Interactive Triad: Structure the Waldorf Education page around a tactile three-part rhythm where switching or scrolling through Head (clarity), Heart (empathy), and Hands (making) shifts the subtle accent color (Muted Blue -&gt; Terracotta -&gt; Sage).</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 4: Craftsmanship</span><span class="mini-tag">Waldorf Education</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme4">
+          <div class="idea-meta"><span class="idea-id">Idea #036</span><span>Ritual Innovation</span></div>
+          <div>
+            <h3 class="idea-title">A Day With Rhythm Vertical Storyline</h3>
+            <p class="idea-body">A Day With Rhythm Vertical Storyline: On /programs/, design 'We gather, We explore, We move, We make, We belong' as a flowing vertical sun-arc timeline anchored by real Grade 1-2 rhythms rather than rigid clock-face corporate tables.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Programs</span><span class="mini-tag">Sun-Arc Timeline</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme3">
+          <div class="idea-meta"><span class="idea-id">Idea #037</span><span>Ritual Innovation</span></div>
+          <div>
+            <h3 class="idea-title">The Personal Welcome Ritual on /visit/</h3>
+            <p class="idea-body">The Personal Welcome Ritual on /visit/: Frame the Visit request form not as a cold 'Lead Capture Form' but as an 'Invitation to Step Onto Campus'—paired side-by-side with 'What to Expect' (A personal welcome, See learning in action, A chance to connect, A sense of place).</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 3: Honest Handshake</span><span class="mini-tag">/visit/ UX</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme3">
+          <div class="idea-meta"><span class="idea-id">Idea #038</span><span>Ritual Innovation</span></div>
+          <div>
+            <h3 class="idea-title">The Honest Handshake Confirmation</h3>
+            <p class="idea-body">The Honest Handshake Confirmation: Only display the Visit confirmation screen after Postgres confirms the transaction is durably written on disk, displaying a warm confirmation card with a reference number and exact expectations for when Admissions will reply.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 3: Honest Handshake</span><span class="mini-tag">Durable Receipt</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme2">
+          <div class="idea-meta"><span class="idea-id">Idea #039</span><span>Ritual Innovation</span></div>
+          <div>
+            <h3 class="idea-title">The Morning Bell Hub Layout</h3>
+            <p class="idea-body">The Morning Bell Hub Layout: Organize /parents-hub/ and /teachers-hub/ around the actual Monday-morning ritual—placing 'This Week's Menu, Calendar, Class Schedules, and Waivers' in the top four quick-action cards before any deep archives.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Parents &amp; Teachers Hubs</span><span class="mini-tag">Monday Ritual</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme1">
+          <div class="idea-meta"><span class="idea-id">Idea #040</span><span>Ritual Innovation</span></div>
+          <div>
+            <h3 class="idea-title">Seasonal Festival Story Cards</h3>
+            <p class="idea-body">Seasonal Festival Story Cards: On Life at RISE (/rise-community/), replace sterile calendar grids with rich 'Festival &amp; Community Moment' story cards that honor Waldorf seasonal rhythms without requiring constant timetable maintenance.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Life at RISE</span><span class="mini-tag">Low-Maintenance</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme1">
+          <div class="idea-meta"><span class="idea-id">Idea #041</span><span>Ritual Innovation</span></div>
+          <div>
+            <h3 class="idea-title">Teacher Voices as Living Craft</h3>
+            <p class="idea-body">Teacher Voices as Living Craft: On /our-teachers/ and Home, pair each teacher's action photo (teaching, gardening, handwork) with a one-sentence 'Why I teach at RISE' voice quote and a mandatory 'review_date' field so bios stay authentic and current.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Our Teachers</span><span class="mini-tag">Content Freshness</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme5">
+          <div class="idea-meta"><span class="idea-id">Idea #042</span><span>Ritual Innovation</span></div>
+          <div>
+            <h3 class="idea-title">The Intentional Lock Gesture</h3>
+            <p class="idea-body">The Intentional Lock Gesture: Give the 'Lock Hub' button in Parents and Teachers Hubs a tactile, reassuring lock transition that returns the user to the public Home page with a clear banner: 'Hub locked—your session is closed on this device.'</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 5: Hub Safety</span><span class="mini-tag">Session Closure</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme5">
+          <div class="idea-meta"><span class="idea-id">Idea #043</span><span>Ritual Innovation</span></div>
+          <div>
+            <h3 class="idea-title">The Quiet Window Release Ceremony</h3>
+            <p class="idea-body">The Quiet Window Release Ceremony: Turn the 10-step Coolify production deployment checklist into an automated 'Release Ritual Script' that runs pre-flight backup verification, checks HTTPS, tests both hub gates, fires a synthetic test enquiry, and verifies all redirects.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 5: Release Safety</span><span class="mini-tag">Coolify Pre-Flight</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TECHNIQUE 5: REVERSE BRAINSTORMING [creative] (11 Ideas)
+         ===================================================================== -->
+    <section class="technique-section" data-tech-section="t5" id="sec-t5">
+      <div class="technique-header">
+        <div class="technique-title-group">
+          <span class="technique-category-tag cat-creative">Technique 05 &bull; [creative] &bull; 11 Ideas</span>
+          <h2>Reverse Brainstorming (Failure Mode &rarr; Inverse Solution)</h2>
+          <p class="technique-subtitle">
+            Deliberately engineering how the launch could fail in Costa Rica's real-world conditions&mdash;spotty 3G, 15MB DSLR uploads, Word paste chaos, late logos&mdash;and building the exact architectural antidote first.
+          </p>
+        </div>
+      </div>
+
+      <div class="standard-grid">
+        <article class="idea-card" data-themes="theme3">
+          <div class="idea-meta"><span class="idea-id">Idea #044</span><span>Reverse Brainstorming</span></div>
+          <div class="reverse-card-failure"><strong>Failure Mode:</strong> Parent clicks 'Request a Visit' twice on spotty Costa Rica mobile signal and creates duplicate enquiries or sees an error.</div>
+          <div class="reverse-card-solution"><strong>Inverse Solution:</strong> Generate an idempotency key per form render; double-taps gracefully return the existing saved confirmation.</div>
+          <div class="idea-tags"><span class="mini-tag">Theme 3: Honest Handshake</span><span class="mini-tag">Idempotency</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme3">
+          <div class="idea-meta"><span class="idea-id">Idea #045</span><span>Reverse Brainstorming</span></div>
+          <div class="reverse-card-failure"><strong>Failure Mode:</strong> Email notification to Admissions fails silently because SMTP times out, and a family is ignored.</div>
+          <div class="reverse-card-solution"><strong>Inverse Solution:</strong> Decouple DB save from email delivery with a Postgres-backed retry queue and an alert banner in the Editing/Admin area for any unacknowledged enquiry &gt;1 hour old.</div>
+          <div class="idea-tags"><span class="mini-tag">Theme 3: Honest Handshake</span><span class="mini-tag">Retry Queue</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme5">
+          <div class="idea-meta"><span class="idea-id">Idea #046</span><span>Reverse Brainstorming</span></div>
+          <div class="reverse-card-failure"><strong>Failure Mode:</strong> A parent unlocks /parents-hub/ and guesses a URL or uses the same session to peek at /teachers-hub/ staff notes.</div>
+          <div class="reverse-card-solution"><strong>Inverse Solution:</strong> Cryptographically scope hub session cookies by hub_type ('parent' vs 'teacher') and enforce strict middleware role checks on every route.</div>
+          <div class="idea-tags"><span class="mini-tag">Theme 5: Hub Safety</span><span class="mini-tag">Role-Scoped Cookies</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme5">
+          <div class="idea-meta"><span class="idea-id">Idea #047</span><span>Reverse Brainstorming</span></div>
+          <div class="reverse-card-failure"><strong>Failure Mode:</strong> Search engines index a campaign landing page or a hub resource page because someone linked to it.</div>
+          <div class="reverse-card-solution"><strong>Inverse Solution:</strong> Auto-inject both &lt;meta name='robots' content='noindex, nofollow'&gt; and HTTP X-Robots-Tag headers on all non-core routes by default.</div>
+          <div class="idea-tags"><span class="mini-tag">Theme 5: Hub Safety</span><span class="mini-tag">Noindex Guard</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme1">
+          <div class="idea-meta"><span class="idea-id">Idea #048</span><span>Reverse Brainstorming</span></div>
+          <div class="reverse-card-failure"><strong>Failure Mode:</strong> An editor pastes formatted Word/Google Docs text into the editing area and breaks the Cormorant Garamond / Inter typography.</div>
+          <div class="reverse-card-solution"><strong>Inverse Solution:</strong> Strip all inline HTML styles on paste in the editor, allowing only semantic paragraphs, bold/italic, and validated links.</div>
+          <div class="idea-tags"><span class="mini-tag">Theme 1: Blueprint CMS</span><span class="mini-tag">Paste Sanitizer</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme1">
+          <div class="idea-meta"><span class="idea-id">Idea #049</span><span>Reverse Brainstorming</span></div>
+          <div class="reverse-card-failure"><strong>Failure Mode:</strong> Final logo and school name decision arrives late from leadership and blocks the entire build.</div>
+          <div class="reverse-card-solution"><strong>Inverse Solution:</strong> Parameterize brand_name, logo_svg_light, and logo_svg_dark in a single central config/database record so the entire site updates in 5 seconds when approved.</div>
+          <div class="idea-tags"><span class="mini-tag">Theme 1: Blueprint CMS</span><span class="mini-tag">Brand Config</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme4">
+          <div class="idea-meta"><span class="idea-id">Idea #050</span><span>Reverse Brainstorming</span></div>
+          <div class="reverse-card-failure"><strong>Failure Mode:</strong> A broken image upload (15MB raw DSLR photo from campus) ruins mobile LCP.</div>
+          <div class="reverse-card-solution"><strong>Inverse Solution:</strong> Build an automatic image ingestion pipeline in the editor that rejects/resizes uploads into 400w, 800w, and 1600w WebP/AVIF derivatives before publishing.</div>
+          <div class="idea-tags"><span class="mini-tag">Theme 4: &lt;2.5s LCP</span><span class="mini-tag">WebP/AVIF Pipeline</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme4">
+          <div class="idea-meta"><span class="idea-id">Idea #051</span><span>Reverse Brainstorming</span></div>
+          <div class="reverse-card-failure"><strong>Failure Mode:</strong> The Waldorf 8-year curriculum diagram is unreadable on a 360px phone screen or screen reader.</div>
+          <div class="reverse-card-solution"><strong>Inverse Solution:</strong> Render the visual progression alongside a structured semantic HTML ol/li card stack on mobile that doubles as the screen-reader accessible equivalent.</div>
+          <div class="idea-tags"><span class="mini-tag">360px Mobile</span><span class="mini-tag">WCAG AA</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme5">
+          <div class="idea-meta"><span class="idea-id">Idea #052</span><span>Reverse Brainstorming</span></div>
+          <div class="reverse-card-failure"><strong>Failure Mode:</strong> Someone merges a PR to GitHub main and accidentally triggers a broken production deploy mid-school-day.</div>
+          <div class="reverse-card-solution"><strong>Inverse Solution:</strong> Disable auto-deploy on Coolify production; merges deploy to protected staging only, while production requires a manual tag/release promotion after backup.</div>
+          <div class="idea-tags"><span class="mini-tag">Theme 5: Release Safety</span><span class="mini-tag">Coolify Governance</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme1">
+          <div class="idea-meta"><span class="idea-id">Idea #053</span><span>Reverse Brainstorming</span></div>
+          <div class="reverse-card-failure"><strong>Failure Mode:</strong> A bad content edit wipes out the Admissions page right before an open house.</div>
+          <div class="reverse-card-solution"><strong>Inverse Solution:</strong> Store every page save as an immutable row in 'page_revisions' with a 1-click 'Restore Previous Version' button in the editing area.</div>
+          <div class="idea-tags"><span class="mini-tag">Theme 1: Blueprint CMS</span><span class="mini-tag">1-Click Restore</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme4">
+          <div class="idea-meta"><span class="idea-id">Idea #054</span><span>Reverse Brainstorming</span></div>
+          <div class="reverse-card-failure"><strong>Failure Mode:</strong> Dusty Rose (#BD9490) fails WCAG AA contrast when used behind small text.</div>
+          <div class="reverse-card-solution"><strong>Inverse Solution:</strong> Encode strict token pairings in CSS (e.g., Warm Paper #F4EFE4 always pairs with deep Forest #405747 text; Dusty Rose restricted to decorative accents/borders only).</div>
+          <div class="idea-tags"><span class="mini-tag">Theme 4: Craftsmanship</span><span class="mini-tag">WCAG AA Contrast</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TECHNIQUE 6: ROLE PLAYING [collaborative] (10 Ideas)
+         ===================================================================== -->
+    <section class="technique-section" data-tech-section="t6" id="sec-t6">
+      <div class="technique-header">
+        <div class="technique-title-group">
+          <span class="technique-category-tag cat-collaborative">Technique 06 &bull; [collaborative] &bull; 10 Ideas</span>
+          <h2>Role Playing &mdash; 10 Human Perspectives</h2>
+          <p class="technique-subtitle">
+            Stepping directly into the shoes of every human who touches <code>crwaldorf.org</code>: relocating parents, Jesse, the Spanish translator, Admissions, 7:30 AM parents, teachers between classes, David &amp; Amanda, and future Alejandra.
+          </p>
+        </div>
+      </div>
+
+      <!-- Custom Visual Treatment: Persona Switcher Bar -->
+      <div class="persona-switcher" role="group" aria-label="Filter by Stakeholder Persona">
+        <button type="button" class="persona-chip active" onclick="filterPersona('all', this)">All 10 Personas</button>
+        <button type="button" class="persona-chip" onclick="filterPersona('parent-reloc', this)">Relocating Parent (390px)</button>
+        <button type="button" class="persona-chip" onclick="filterPersona('jesse', this)">Jesse (Design Owner)</button>
+        <button type="button" class="persona-chip" onclick="filterPersona('translator', this)">Spanish Translator</button>
+        <button type="button" class="persona-chip" onclick="filterPersona('admissions', this)">Admissions Owner</button>
+        <button type="button" class="persona-chip" onclick="filterPersona('parent-730', this)">RISE Parent @ 7:30 AM</button>
+        <button type="button" class="persona-chip" onclick="filterPersona('teacher', this)">RISE Teacher</button>
+        <button type="button" class="persona-chip" onclick="filterPersona('leadership', this)">Leadership (David &amp; Amanda)</button>
+        <button type="button" class="persona-chip" onclick="filterPersona('alejandra', this)">Future Alejandra</button>
+        <button type="button" class="persona-chip" onclick="filterPersona('privacy', this)">Privacy-Conscious Family</button>
+        <button type="button" class="persona-chip" onclick="filterPersona('applicant', this)">Job Applicant</button>
+      </div>
+
+      <div class="standard-grid" id="personaGrid">
+        <article class="idea-card" data-persona="parent-reloc" data-themes="theme1">
+          <div class="idea-meta"><span class="idea-id">Idea #055</span><span>Persona: Relocating Parent (390px Phone)</span></div>
+          <div class="persona-quote">&ldquo;I need to know in 30 seconds what ages RISE actually serves right now vs the full Waldorf 8-year vision, where you are located in Costa Rica, and how to visit.&rdquo;</div>
+          <p class="idea-body"><strong>Architectural Move:</strong> Add a crystal-clear 'Grades Currently Offered' pill bar on Home, Waldorf Education, and Programs.</p>
+          <div class="idea-tags"><span class="mini-tag">Clarity in 30s</span><span class="mini-tag">390px Mobile</span></div>
+        </article>
+
+        <article class="idea-card" data-persona="jesse" data-themes="theme4">
+          <div class="idea-meta"><span class="idea-id">Idea #056</span><span>Persona: Jesse (Design &amp; Visual System Owner)</span></div>
+          <div class="persona-quote">&ldquo;I don't want to file a ticket every time a line-height or card padding feels slightly off against the mockup.&rdquo;</div>
+          <p class="idea-body"><strong>Architectural Move:</strong> Give Staging a toggleable 'Design Review Overlay' (grid lines, token inspector, and mockup-diff opacity slider) for fast visual QA.</p>
+          <div class="idea-tags"><span class="mini-tag">Theme 4: Craftsmanship</span><span class="mini-tag">Design QA Overlay</span></div>
+        </article>
+
+        <article class="idea-card" data-persona="translator" data-themes="theme1">
+          <div class="idea-meta"><span class="idea-id">Idea #057</span><span>Persona: Spanish Translator</span></div>
+          <div class="persona-quote">&ldquo;I need to see the English context right next to my Spanish fields, and know which pages are waiting on me.&rdquo;</div>
+          <p class="idea-body"><strong>Architectural Move:</strong> Build a 'Side-by-Side Bilingual Editor View' with a filter for 'Needs Spanish Translation' and 'Needs Reviewer Sign-off'.</p>
+          <div class="idea-tags"><span class="mini-tag">Theme 1: Blueprint CMS</span><span class="mini-tag">EN/ES Side-by-Side</span></div>
+        </article>
+
+        <article class="idea-card" data-persona="admissions" data-themes="theme2 theme3">
+          <div class="idea-meta"><span class="idea-id">Idea #058</span><span>Persona: Admissions Owner</span></div>
+          <div class="persona-quote">&ldquo;When a Visit request lands in my inbox, tell me which page convinced them, what language they browsed in, and let me reply in one click.&rdquo;</div>
+          <p class="idea-body"><strong>Architectural Move:</strong> Include browsing locale, first landing page, UTM source, and a pre-filled mailto/WhatsApp quick-reply link in the Admissions notification.</p>
+          <div class="idea-tags"><span class="mini-tag">Theme 3: Honest Handshake</span><span class="mini-tag">1-Click Reply</span></div>
+        </article>
+
+        <article class="idea-card" data-persona="parent-730" data-themes="theme5">
+          <div class="idea-meta"><span class="idea-id">Idea #059</span><span>Persona: Current RISE Parent at 7:30 AM</span></div>
+          <div class="persona-quote">&ldquo;I entered the hub password after clicking a direct link to the Weekly Menu from WhatsApp—don't dump me on the Hub home page after I unlock!&rdquo;</div>
+          <p class="idea-body"><strong>Architectural Move:</strong> Preserve the 'return_to' deep-link URL across the password gate so unlock lands directly on the intended resource.</p>
+          <div class="idea-tags"><span class="mini-tag">Theme 5: Hub Safety</span><span class="mini-tag">Deep-Link return_to</span></div>
+        </article>
+
+        <article class="idea-card" data-persona="teacher" data-themes="theme2">
+          <div class="idea-meta"><span class="idea-id">Idea #060</span><span>Persona: RISE Teacher Between Classes</span></div>
+          <div class="persona-quote">&ldquo;I need my Grade 3-4 folder, parkour schedule, and family-hours log on my tablet in two taps.&rdquo;</div>
+          <p class="idea-body"><strong>Architectural Move:</strong> Remember the teacher's last-selected Grade tab in localStorage so returning to /teachers-hub/ opens their classroom immediately.</p>
+          <div class="idea-tags"><span class="mini-tag">Teachers Hub</span><span class="mini-tag">Grade Tab Memory</span></div>
+        </article>
+
+        <article class="idea-card" data-persona="leadership" data-themes="theme1 theme5">
+          <div class="idea-meta"><span class="idea-id">Idea #061</span><span>Persona: School Leadership (David &amp; Amanda)</span></div>
+          <div class="persona-quote">&ldquo;We cannot have unapproved tuition numbers, held job openings, or draft volunteer policies go live by mistake.&rdquo;</div>
+          <p class="idea-body"><strong>Architectural Move:</strong> Add a 'Leadership Sign-Off Lock' checkbox on Admissions tuition tables and Work With Us job postings before they can switch from Draft to Published.</p>
+          <div class="idea-tags"><span class="mini-tag">Theme 1: Blueprint CMS</span><span class="mini-tag">Sign-Off Lock</span></div>
+        </article>
+
+        <article class="idea-card" data-persona="alejandra" data-themes="theme5">
+          <div class="idea-meta"><span class="idea-id">Idea #062</span><span>Persona: Future Alejandra (6 Months Post-Launch)</span></div>
+          <div class="persona-quote">&ldquo;I want zero mystery when debugging backups or checking if the site is healthy.&rdquo;</div>
+          <p class="idea-body"><strong>Architectural Move:</strong> Build a private /_health/ endpoint and admin status card showing last Postgres backup timestamp, disk space, email queue health, and SSL expiry.</p>
+          <div class="idea-tags"><span class="mini-tag">Theme 5: Release Safety</span><span class="mini-tag">/_health/ Telemetry</span></div>
+        </article>
+
+        <article class="idea-card" data-persona="privacy" data-themes="theme2">
+          <div class="idea-meta"><span class="idea-id">Idea #063</span><span>Persona: Privacy-Conscious Family</span></div>
+          <div class="persona-quote">&ldquo;What happens to my family's enquiry data and photos?&rdquo;</div>
+          <p class="idea-body"><strong>Architectural Move:</strong> Make /privacy/ a plain-language, human-readable table showing exact data collected, why, retention period, and who to contact—matching the warmth of the school rather than dense legalese.</p>
+          <div class="idea-tags"><span class="mini-tag">Plain-Language Privacy</span><span class="mini-tag">Family Trust</span></div>
+        </article>
+
+        <article class="idea-card" data-persona="applicant" data-themes="theme1">
+          <div class="idea-meta"><span class="idea-id">Idea #064</span><span>Persona: Job Applicant on /work-with-us/</span></div>
+          <div class="persona-quote">&ldquo;Let me read the full role description without losing my place or downloading a PDF.&rdquo;</div>
+          <p class="idea-body"><strong>Architectural Move:</strong> Use progressive-disclosure inline role drawers with deep-linkable anchor hashes (#role-handwork-teacher) that only render when role status='approved_live'.</p>
+          <div class="idea-tags"><span class="mini-tag">Work With Us</span><span class="mini-tag">Status: approved_live</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TECHNIQUE 7: SENSORY EXPLORATION [creative] (10 Ideas)
+         ===================================================================== -->
+    <section class="technique-section" data-tech-section="t7" id="sec-t7">
+      <div class="technique-header">
+        <div class="technique-title-group">
+          <span class="technique-category-tag cat-creative">Technique 07 &bull; [creative] &bull; 10 Ideas</span>
+          <h2>Sensory Exploration</h2>
+          <p class="technique-subtitle">
+            Crafting tactile warmth, cotton-paper texture, organic watercolor edges, literary reading rhythm, one-thumb touch ergonomics, and fridge-ready print stylesheets without byte bloat.
+          </p>
+        </div>
+      </div>
+
+      <div class="standard-grid">
+        <article class="idea-card" data-themes="theme4">
+          <div class="idea-meta"><span class="idea-id">Idea #065</span><span>Sensory Exploration</span></div>
+          <div>
+            <h3 class="idea-title">Tactile Paper Texture without Byte Bloat</h3>
+            <p class="idea-body">Tactile Paper Texture without Byte Bloat: Use a tiny 2KB SVG feTurbulence noise filter at 3% opacity over #F4EFE4 Warm Paper so the background feels like real handmade cotton watercolor paper at zero network cost.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 4: &lt;2.5s LCP</span><span class="mini-tag">2KB SVG feTurbulence</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme4">
+          <div class="idea-meta"><span class="idea-id">Idea #066</span><span>Sensory Exploration</span></div>
+          <div>
+            <h3 class="idea-title">Organic Watercolor Section Dividers</h3>
+            <p class="idea-body">Organic Watercolor Section Dividers: Create 4 modular SVG/WebP edge masks in Sage (#849477), Ochre (#C89B58), and Terracotta (#B76F58) that sit strictly between sections—never behind body text—preserving crisp readability.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 4: Craftsmanship</span><span class="mini-tag">4 Modular Edge Masks</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme4">
+          <div class="idea-meta"><span class="idea-id">Idea #067</span><span>Sensory Exploration</span></div>
+          <div>
+            <h3 class="idea-title">Literary Typography Rhythm</h3>
+            <p class="idea-body">Literary Typography Rhythm: Pair Cormorant Garamond headings (tight tracking, fluid clamp() sizing) with Inter 18px body copy at 1.65 line-height and 65ch max-width so long-form Waldorf stories read like an art book.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Cormorant + Inter</span><span class="mini-tag">65ch Measure</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme4">
+          <div class="idea-meta"><span class="idea-id">Idea #068</span><span>Sensory Exploration</span></div>
+          <div>
+            <h3 class="idea-title">Handwritten Marginalia Accents</h3>
+            <p class="idea-body">Handwritten Marginalia Accents: Restrict handwritten script notes ('A more human way to grow', 'Rooted in people and place') to decorative aside callouts with aria-hidden='true' when purely visual or clean alt text so screen readers stay uncluttered.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Screen-Reader Clean</span><span class="mini-tag">Marginalia</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme4">
+          <div class="idea-meta"><span class="idea-id">Idea #069</span><span>Sensory Exploration</span></div>
+          <div>
+            <h3 class="idea-title">Calm Motion &amp; Reduced-Motion Respect</h3>
+            <p class="idea-body">Calm Motion &amp; Reduced-Motion Respect: Wrap all scroll-reveal and accordion transitions in @media (prefers-reduced-motion: no-preference) so motion feels like a slow breath for standard users and instantaneous for motion-sensitive visitors.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">prefers-reduced-motion</span><span class="mini-tag">Calm UX</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme4">
+          <div class="idea-meta"><span class="idea-id">Idea #070</span><span>Sensory Exploration</span></div>
+          <div>
+            <h3 class="idea-title">Warm Focus Rings for Keyboard Navigation</h3>
+            <p class="idea-body">Warm Focus Rings for Keyboard Navigation: Style :focus-visible with a 3px solid Forest (#405747) outline offset by 3px on Warm Paper, plus Ochre (#C89B58) on dark footers, making keyboard accessibility feel native to the brand palette.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">:focus-visible</span><span class="mini-tag">Keyboard A11y</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme4">
+          <div class="idea-meta"><span class="idea-id">Idea #071</span><span>Sensory Exploration</span></div>
+          <div>
+            <h3 class="idea-title">Stillness-First Video Player (.vtt EN/ES)</h3>
+            <p class="idea-body">Stillness-First Video Player: Design the Home video trigger with a warm circular play emblem over real campus photography; clicking opens an inline accessible player with captions (.vtt) in both English and Spanish.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 4: &lt;2.5s LCP</span><span class="mini-tag">Bilingual .vtt</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme4">
+          <div class="idea-meta"><span class="idea-id">Idea #072</span><span>Sensory Exploration</span></div>
+          <div>
+            <h3 class="idea-title">Touch-Friendly 48x48px Mobile Controls</h3>
+            <p class="idea-body">Touch-Friendly Mobile Controls: Enforce a minimum 48x48px touch target on all header links, language switchers, grade tabs, and FAQ accordions so parents holding a child in one arm can navigate effortlessly with one thumb.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">48x48px Targets</span><span class="mini-tag">One-Thumb Mobile</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme3">
+          <div class="idea-meta"><span class="idea-id">Idea #073</span><span>Sensory Exploration</span></div>
+          <div>
+            <h3 class="idea-title">Visual Feedback States that Reassure</h3>
+            <p class="idea-body">Visual Feedback States that Reassure: Design distinct, calm visual states for Visit and Feedback forms—Idle, Validating, Saving to School Records (with subtle spinner), Saved Confirmation (Forest green badge), and Retryable Offline/Error State (Terracotta card that preserves typed text).</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 3: Honest Handshake</span><span class="mini-tag">5 Form States</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme4">
+          <div class="idea-meta"><span class="idea-id">Idea #074</span><span>Sensory Exploration</span></div>
+          <div>
+            <h3 class="idea-title">Print-Ready Hub Views (@media print)</h3>
+            <p class="idea-body">Print-Ready Hub Views: Add a clean @media print stylesheet for /parents-hub/ and /teachers-hub/ schedules, menus, and calendars so parents or teachers who want to pin the weekly menu to a fridge or classroom wall get a crisp 1-page print.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">@media print</span><span class="mini-tag">Fridge &amp; Classroom</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TECHNIQUE 8: BACKCASTING [structured] (10 Ideas)
+         ===================================================================== -->
+    <section class="technique-section" data-tech-section="t8" id="sec-t8">
+      <div class="technique-header">
+        <div class="technique-title-group">
+          <span class="technique-category-tag cat-structured">Technique 08 &bull; [structured] &bull; 10 Ideas</span>
+          <h2>Backcasting (Reverse-Timeline from Week 18 to Day 1)</h2>
+          <p class="technique-subtitle">
+            Starting at the completed 4-phase horizon (Week 18 AI &amp; WhatsApp Agent live) and walking backward milestone by milestone to identify the exact Week 1 and Day 1 architectural moves required today.
+          </p>
+        </div>
+      </div>
+
+      <!-- Custom Visual Treatment: Reverse Chronological Timeline -->
+      <div class="backcast-timeline">
+        <article class="idea-card backcast-node" data-themes="theme1 theme2">
+          <div class="idea-meta"><span class="idea-id">Idea #075</span><span>Backcasting Horizon &rarr; Foundation</span></div>
+          <div class="backcast-header-badges">
+            <span class="target-badge">Week 18 Target: Phase 4 AI &amp; WhatsApp Agent Live</span>
+            <span>&rarr;</span>
+            <span class="move-badge">Week 1 Move</span>
+          </div>
+          <p class="idea-body">Store all page content, FAQs, and admissions rules in structured, queryable JSONB content blocks with 'last_approved_at' metadata so future AI agents never hallucinate outdated policies.</p>
+          <div class="idea-tags"><span class="mini-tag">Theme 1: Blueprint CMS</span><span class="mini-tag">Theme 2: Postgres Spine</span></div>
+        </article>
+
+        <article class="idea-card backcast-node" data-themes="theme2">
+          <div class="idea-meta"><span class="idea-id">Idea #076</span><span>Backcasting Horizon &rarr; Foundation</span></div>
+          <div class="backcast-header-badges">
+            <span class="target-badge">Week 16 Target: Phase 3 Granular Parent/Teacher Panels</span>
+            <span>&rarr;</span>
+            <span class="move-badge">Week 1 Move</span>
+          </div>
+          <p class="idea-body">Model hub resources as database rows (id, hub_type, grade_band, category, title_en, title_es, external_url, visibility_rule) instead of static HTML lists.</p>
+          <div class="idea-tags"><span class="mini-tag">Theme 2: Postgres Spine</span><span class="mini-tag">Phase 3 Panels</span></div>
+        </article>
+
+        <article class="idea-card backcast-node" data-themes="theme2">
+          <div class="idea-meta"><span class="idea-id">Idea #077</span><span>Backcasting Horizon &rarr; Foundation</span></div>
+          <div class="backcast-header-badges">
+            <span class="target-badge">Week 13 Target: Phase 2 CRM Kanban &amp; AI Family Profile</span>
+            <span>&rarr;</span>
+            <span class="move-badge">Week 1 Move</span>
+          </div>
+          <p class="idea-body">Design the 'enquiries' table with a linked 'enquiry_events' timeline table so every touchpoint (form submitted, email sent, visit scheduled, Jotform clicked) appends to the family's story from Launch Day.</p>
+          <div class="idea-tags"><span class="mini-tag">Theme 2: Postgres Spine</span><span class="mini-tag">enquiry_events Ledger</span></div>
+        </article>
+
+        <article class="idea-card backcast-node" data-themes="theme2">
+          <div class="idea-meta"><span class="idea-id">Idea #078</span><span>Backcasting Horizon &rarr; Foundation</span></div>
+          <div class="backcast-header-badges">
+            <span class="target-badge">Week 12 Target: Phase 2 Campaign ROI &amp; Funnel Dashboard</span>
+            <span>&rarr;</span>
+            <span class="move-badge">Week 1 Move</span>
+          </div>
+          <p class="idea-body">Build the Campaign Landing Template (/c/:slug) and UTM capture middleware in Phase 1 so the moment Phase 2 begins, campaign attribution is already wired into the Visit form.</p>
+          <div class="idea-tags"><span class="mini-tag">Theme 2: Postgres Spine</span><span class="mini-tag">/c/:slug Template</span></div>
+        </article>
+
+        <article class="idea-card backcast-node" data-themes="theme5">
+          <div class="idea-meta"><span class="idea-id">Idea #079</span><span>Backcasting Horizon &rarr; Foundation</span></div>
+          <div class="backcast-header-badges">
+            <span class="target-badge">Week 9 Target: Phase 1 Launch Sign-Off &amp; Restore Drill</span>
+            <span>&rarr;</span>
+            <span class="move-badge">Week 1 Move</span>
+          </div>
+          <p class="idea-body">Set up automated daily pg_dump backups to off-box storage in Coolify during Phase 0 Setup and run the first live restore drill onto Staging in Week 1—not Week 9.</p>
+          <div class="idea-tags"><span class="mini-tag">Theme 5: Release Safety</span><span class="mini-tag">Week 1 Restore Drill</span></div>
+        </article>
+
+        <article class="idea-card backcast-node" data-themes="theme1">
+          <div class="idea-meta"><span class="idea-id">Idea #080</span><span>Backcasting Horizon &rarr; Foundation</span></div>
+          <div class="backcast-header-badges">
+            <span class="target-badge">Week 8 Target: 100% Bilingual EN/ES Parity</span>
+            <span>&rarr;</span>
+            <span class="move-badge">Week 2 Move</span>
+          </div>
+          <p class="idea-body">Build the language switcher and URL prefix router (/ vs /es/) in the Phase 1 Prototype alongside Home and Visit so bilingual edge cases are solved in Week 2.</p>
+          <div class="idea-tags"><span class="mini-tag">Theme 1: Blueprint CMS</span><span class="mini-tag">/ vs /es/ Router</span></div>
+        </article>
+
+        <article class="idea-card backcast-node" data-themes="theme1">
+          <div class="idea-meta"><span class="idea-id">Idea #081</span><span>Backcasting Horizon &rarr; Foundation</span></div>
+          <div class="backcast-header-badges">
+            <span class="target-badge">Week 6 Target: Leadership Approves All 10 Core Pages</span>
+            <span>&rarr;</span>
+            <span class="move-badge">Week 3 Move</span>
+          </div>
+          <p class="idea-body">Ship the Locked-Layout Editing Area early in Phase 1 so content owners and the Spanish translator can input and preview real copy while Alejandra builds remaining page templates.</p>
+          <div class="idea-tags"><span class="mini-tag">Theme 1: Blueprint CMS</span><span class="mini-tag">Parallel Content Entry</span></div>
+        </article>
+
+        <article class="idea-card backcast-node" data-themes="theme1 theme3">
+          <div class="idea-meta"><span class="idea-id">Idea #082</span><span>Backcasting Horizon &rarr; Foundation</span></div>
+          <div class="backcast-header-badges">
+            <span class="target-badge">Week 4 Target: Jesse Accepts Prototype Look &amp; Editing Approach</span>
+            <span>&rarr;</span>
+            <span class="move-badge">Week 2 Move</span>
+          </div>
+          <p class="idea-body">Implement the 12 core reusable components and Home + Visit + 1 Hub section first, using real CSS tokens and real Postgres Visit form persistence.</p>
+          <div class="idea-tags"><span class="mini-tag">12 Core Components</span><span class="mini-tag">Prototype Slice</span></div>
+        </article>
+
+        <article class="idea-card backcast-node" data-themes="theme2 theme5">
+          <div class="idea-meta"><span class="idea-id">Idea #083</span><span>Backcasting Horizon &rarr; Foundation</span></div>
+          <div class="backcast-header-badges">
+            <span class="target-badge">Week 1 Target: Sample Change Reaches Staging &amp; Restore Tested</span>
+            <span>&rarr;</span>
+            <span class="move-badge">Day 1 Move</span>
+          </div>
+          <p class="idea-body">Initialize the 'rise-waldorf-website' repo with a clean Dockerfile, Coolify staging/prod environments, separate Postgres instances, and automated schema migration script.</p>
+          <div class="idea-tags"><span class="mini-tag">Theme 5: Release Safety</span><span class="mini-tag">Day 1 Coolify Setup</span></div>
+        </article>
+
+        <article class="idea-card backcast-node" data-themes="theme5">
+          <div class="idea-meta"><span class="idea-id">Idea #084</span><span>Backcasting Horizon &rarr; Foundation</span></div>
+          <div class="backcast-header-badges">
+            <span class="target-badge">Zero-Downtime DNS Cutover Target</span>
+            <span>&rarr;</span>
+            <span class="move-badge">Pre-Launch Move</span>
+          </div>
+          <p class="idea-body">Lower crwaldorf.org DNS TTL to 300 seconds 48 hours before launch window, pre-warm SSL certificates on Coolify, and run an automated curl verifier against all 10 core routes + legacy redirects.</p>
+          <div class="idea-tags"><span class="mini-tag">Theme 5: Release Safety</span><span class="mini-tag">300s DNS TTL</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TECHNIQUE 9: SHIP IN 60 MINUTES [constraint] (10 Ideas)
+         ===================================================================== -->
+    <section class="technique-section" data-tech-section="t9" id="sec-t9">
+      <div class="technique-header">
+        <div class="technique-title-group">
+          <span class="technique-category-tag cat-constraint">Technique 09 &bull; [constraint] &bull; 10 Ideas</span>
+          <h2>Ship in 60 Minutes (Extreme Velocity Constraint)</h2>
+          <p class="technique-subtitle">
+            Eliminating accidental complexity for a solo developer (Alejandra): declarative JSON blueprints that auto-generate the editor UI, single-file macros, and a one-command <code>make verify</code> smoke suite.
+          </p>
+        </div>
+      </div>
+
+      <div class="standard-grid">
+        <article class="idea-card" data-themes="theme1 theme4">
+          <div class="idea-meta"><span class="idea-id">Idea #085</span><span>Ship in 60 Minutes</span></div>
+          <div>
+            <h3 class="idea-title">Radical Stack Simplicity</h3>
+            <p class="idea-body">Radical Stack Simplicity: Use a single lightweight server runtime (e.g., Node/Fastify or Python/FastAPI or Go—whichever Alejandra moves fastest in) serving server-rendered HTML templates + vanilla CSS/JS + Postgres, avoiding heavy SPA build chains and hydration bugs.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">SSR HTML5 + Postgres</span><span class="mini-tag">Zero Hydration Bugs</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme1">
+          <div class="idea-meta"><span class="idea-id">Idea #086</span><span>Ship in 60 Minutes</span></div>
+          <div>
+            <h3 class="idea-title">Single-File Component Macros</h3>
+            <p class="idea-body">Single-File Component Macros: Define each of the 12 reusable UI components (Hero, Story Block, Image Card Grid, Teacher Card, Accordion, CTA Band, Document Row) as a single parameterized server template macro so any page can be assembled in 15 minutes.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 1: Blueprint CMS</span><span class="mini-tag">15-Min Page Assembly</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme1">
+          <div class="idea-meta"><span class="idea-id">Idea #087</span><span>Ship in 60 Minutes</span></div>
+          <div>
+            <h3 class="idea-title">Declarative Page Blueprints (home.blueprint.json)</h3>
+            <p class="idea-body">Declarative Page Blueprints: Represent each of the 10 core pages as a JSON/YAML blueprint of locked slots (e.g., home.blueprint.json defines Hero -&gt; Story -&gt; HeadHeartHands -&gt; Campus -&gt; Teachers -&gt; Community -&gt; VisitCTA), auto-generating the editor form from the blueprint!</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 1: Blueprint CMS</span><span class="mini-tag">Master Key</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme1">
+          <div class="idea-meta"><span class="idea-id">Idea #088</span><span>Ship in 60 Minutes</span></div>
+          <div>
+            <h3 class="idea-title">Auto-Generated Editor Forms from Blueprints</h3>
+            <p class="idea-body">Auto-Generated Editor Forms from Blueprints: Because each page has a declarative slot blueprint, the Phase 1 Editing Area doesn't need custom admin screens per page—one generic Blueprint Editor renders the exact approved fields, character limits, and preview button for all 10 pages.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 1: Blueprint CMS</span><span class="mini-tag">1 Generic Editor</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme3">
+          <div class="idea-meta"><span class="idea-id">Idea #089</span><span>Ship in 60 Minutes</span></div>
+          <div>
+            <h3 class="idea-title">SessionStorage Form Draft Recovery (15 Lines JS)</h3>
+            <p class="idea-body">LocalStorage Form Draft Recovery: In 15 lines of vanilla JS on the Visit form, save non-sensitive in-progress field values to sessionStorage so if a parent's phone browser refreshes or loses connection, their typed question and dates are still there.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 3: Honest Handshake</span><span class="mini-tag">15 Lines Vanilla JS</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme5">
+          <div class="idea-meta"><span class="idea-id">Idea #090</span><span>Ship in 60 Minutes</span></div>
+          <div>
+            <h3 class="idea-title">One-Command Seed &amp; Smoke Test (make verify)</h3>
+            <p class="idea-body">One-Command Seed &amp; Smoke Test: Create a 'make verify' CLI script that seeds sample EN/ES pages, submits a test Visit enquiry, checks that noindex headers exist on /parents-hub/, verifies 360px/768px/1440px layout constraints, and prints PASS/FAIL.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 5: Release Safety</span><span class="mini-tag">make verify</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme5">
+          <div class="idea-meta"><span class="idea-id">Idea #091</span><span>Ship in 60 Minutes</span></div>
+          <div>
+            <h3 class="idea-title">Instant Parameterized Password Gate Controller</h3>
+            <p class="idea-body">Instant Password Gate Template: Build a single parameterized Hub Gate controller that handles both /parents-hub/ and /teachers-hub/ with config-driven title, copy, session cookie name, and post-login redirect.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 5: Hub Safety</span><span class="mini-tag">DRY Controller</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme3">
+          <div class="idea-meta"><span class="idea-id">Idea #092</span><span>Ship in 60 Minutes</span></div>
+          <div>
+            <h3 class="idea-title">Zero-Config Honeypot + Time-Trap Middleware</h3>
+            <p class="idea-body">Zero-Config Honeypot + Time-Trap Middleware: Drop a single reusable middleware function onto /visit/ and hub feedback forms that blocks 99% of automated spam bots without third-party CAPTCHA scripts or external API keys.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 3: Honest Handshake</span><span class="mini-tag">Zero External Keys</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme4">
+          <div class="idea-meta"><span class="idea-id">Idea #093</span><span>Ship in 60 Minutes</span></div>
+          <div>
+            <h3 class="idea-title">Static Asset Fingerprinting on Build</h3>
+            <p class="idea-body">Static Asset Fingerprinting on Build: Append content hashes to tokens.css and app.js automatically so Coolify can serve public assets with 1-year immutable caching while HTML pages refresh immediately on publish.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 4: &lt;2.5s LCP</span><span class="mini-tag">Immutable Caching</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme1">
+          <div class="idea-meta"><span class="idea-id">Idea #094</span><span>Ship in 60 Minutes</span></div>
+          <div>
+            <h3 class="idea-title">Markdown-Lite Bio &amp; Story Field Parser</h3>
+            <p class="idea-body">Markdown-Lite Bio &amp; Story Field Parser: Allow editors to write simple paragraphs and bullet lists in the locked text slots that compile to clean, class-styled HTML5 without needing a bloated WYSIWYG editor.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 1: Blueprint CMS</span><span class="mini-tag">Clean HTML5 Output</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TECHNIQUE 10: CROSS-POLLINATION [creative] (8 Ideas)
+         ===================================================================== -->
+    <section class="technique-section" data-tech-section="t10" id="sec-t10">
+      <div class="technique-header">
+        <div class="technique-title-group">
+          <span class="technique-category-tag cat-creative">Technique 10 &bull; [creative] &bull; 8 Ideas</span>
+          <h2>Cross-Pollination Across 8 Disciplines</h2>
+          <p class="technique-subtitle">
+            Borrowing proven patterns from museum audio guides, Kinfolk print publishing, aviation pre-flight checklists, emergency dispatch systems, botanical field guides, hospitality concierges, clinical privacy portals, and Git version control.
+          </p>
+        </div>
+      </div>
+
+      <div class="standard-grid">
+        <article class="idea-card" data-themes="theme1">
+          <div class="idea-meta"><span class="idea-id">Idea #095</span><span>From: Museum Bilingual Audio Guides</span></div>
+          <div>
+            <h3 class="idea-title">Contextual Section Switching (#hash Preservation)</h3>
+            <p class="idea-body">From Museum Bilingual Audio Guides -&gt; 'Contextual Section Switching': When a user switches between English and Spanish on a long page like Waldorf Education, preserve their current scroll section hash (#curriculum-progression) so they switch languages in-place without losing their spot.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Bilingual UX</span><span class="mini-tag">Hash Preservation</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme4">
+          <div class="idea-meta"><span class="idea-id">Idea #096</span><span>From: Artisanal Print (Kinfolk / Cereal)</span></div>
+          <div>
+            <h3 class="idea-title">Baseline Grid &amp; Captioned Photography with Release Tracking</h3>
+            <p class="idea-body">From Artisanal Print Publishing (Kinfolk / Cereal Magazine) -&gt; 'Baseline Grid &amp; Captioned Photography': Treat every campus photograph like an editorial plate with optional subtle caption metadata (e.g., 'Morning circle in Grade 1-2') and strict photo-release tracking in the media database.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 4: Craftsmanship</span><span class="mini-tag">Photo Release DB</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme5">
+          <div class="idea-meta"><span class="idea-id">Idea #097</span><span>From: Aviation Pre-Flight Checklists</span></div>
+          <div>
+            <h3 class="idea-title">Interactive Launch &amp; Release Gate UI</h3>
+            <p class="idea-body">From Aviation Pre-Flight Checklists -&gt; 'Interactive Launch &amp; Release Gate UI': Build Slide 9's launch readiness criteria ('every menu link works, EN/ES complete, live Visit saved, old routes redirect, signed-out visitor blocked from hubs') as an executable checklist page inside the admin panel.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 5: Release Safety</span><span class="mini-tag">Slide 9 Executable Gate</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme3">
+          <div class="idea-meta"><span class="idea-id">Idea #098</span><span>From: Emergency Dispatch Systems</span></div>
+          <div>
+            <h3 class="idea-title">Zero-Drop Enquiry Receipt Architecture</h3>
+            <p class="idea-body">From Emergency Dispatch Systems -&gt; 'Zero-Drop Enquiry Receipt Architecture': When a Visit request is submitted, write to Postgres first, return a receipt code to the parent immediately, and run background notification workers with dead-letter visibility so no family ever falls through the cracks.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 3: Honest Handshake</span><span class="mini-tag">Dead-Letter Visibility</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme4">
+          <div class="idea-meta"><span class="idea-id">Idea #099</span><span>From: Botanical Field Guides</span></div>
+          <div>
+            <h3 class="idea-title">Curriculum Progression Explorer</h3>
+            <p class="idea-body">From Botanical Field Guides -&gt; 'Curriculum Progression Explorer': On /waldorf-education/, present the developmental journey from Early Childhood through Grade 8 like an illustrated botanical guide—showing how capacities sprout in Kindergarten and mature in upper grades, with clear markers for which grades RISE currently offers.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Waldorf Education</span><span class="mini-tag">Botanical Progression</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme3">
+          <div class="idea-meta"><span class="idea-id">Idea #100</span><span>From: Hospitality Concierge Desks</span></div>
+          <div>
+            <h3 class="idea-title">Warm Post-Visit Follow-Up Hooks (.ics &amp; Campus Notes)</h3>
+            <p class="idea-body">From Hospitality Concierge Desks -&gt; 'Warm Post-Visit Follow-Up Hooks': When a parent submits the Visit form, give them an immediate optional 'Add preferred dates as tentative hold to my calendar' (.ics download) and clear directions/parking notes for the Costa Rica campus.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 3: Honest Handshake</span><span class="mini-tag">.ics Calendar Hold</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme2 theme5">
+          <div class="idea-meta"><span class="idea-id">Idea #101</span><span>From: Clinical Privacy Portals</span></div>
+          <div>
+            <h3 class="idea-title">Zero-PII Analytics &amp; Role-Segregated Database Views</h3>
+            <p class="idea-body">From Clinical Privacy Portals -&gt; 'Zero-PII Analytics &amp; Role-Segregated Hubs': Enforce at the database view layer that analytics queries can only read aggregated anonymous counts, and parent sessions physically cannot query rows where hub_scope='teacher'.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 5: Hub Safety</span><span class="mini-tag">DB View Isolation</span></div>
+        </article>
+
+        <article class="idea-card" data-themes="theme1">
+          <div class="idea-meta"><span class="idea-id">Idea #102</span><span>From: Git Version Control</span></div>
+          <div>
+            <h3 class="idea-title">Human-Readable Content Snapshots</h3>
+            <p class="idea-body">From Git Version Control -&gt; 'Human-Readable Content Snapshots': Every time an editor or translator clicks 'Publish', record 'who, when, locale, and a 1-line summary' so restoring a previous version feels like browsing a clean timeline rather than raw database dumps.</p>
+          </div>
+          <div class="idea-tags"><span class="mini-tag">Theme 1: Blueprint CMS</span><span class="mini-tag">Revision Timeline</span></div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Closing Synthesis & Architectural Reference Footer -->
+  <footer class="footer-keepsake">
+    <div class="footer-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1.5rem;margin-bottom:1.5rem;">
+        <div>
+          <span class="eyebrow" style="background:rgba(200,155,88,0.22);color:#F4EFE4;border-color:#C89B58;margin-bottom:0.6rem;">Complete Architectural Spine Summary</span>
+          <h2 style="color:var(--color-warm-paper);font-size:2rem;">From Phase 1 Craftsmanship to Phase 4 Intelligence</h2>
+        </div>
+        <a href="#synthesis-climax" style="color:var(--color-ochre);font-family:var(--font-mono);font-size:0.85rem;text-decoration:none;border:1px solid var(--color-ochre);padding:0.5rem 1rem;border-radius:99px;">
+          &uarr; Back to Top Synthesis Climax
+        </a>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;font-size:0.9rem;color:rgba(244,239,228,0.9);">
+        <div style="background:rgba(255,255,255,0.06);padding:1.1rem;border-radius:var(--radius-sm);border-left:3px solid var(--color-ochre);">
+          <strong style="color:#FFF;display:block;margin-bottom:0.3rem;">1. Blueprint-Driven Locked CMS</strong>
+          Declarative JSON slot schemas + 12 pure HTML5 macros + side-by-side EN/ES translation diff + zero unapproved fallback + Phase 4 AI truth grounding.
+        </div>
+        <div style="background:rgba(255,255,255,0.06);padding:1.1rem;border-radius:var(--radius-sm);border-left:3px solid var(--color-sage);">
+          <strong style="color:#FFF;display:block;margin-bottom:0.3rem;">2. Phase 2-Ready Postgres Spine</strong>
+          <code>enquiries</code> with nullable CRM columns + <code>enquiry_events</code> timeline + <code>hub_resources</code> registry + anonymous <code>funnel_events</code> partition in Week 1.
+        </div>
+        <div style="background:rgba(255,255,255,0.06);padding:1.1rem;border-radius:var(--radius-sm);border-left:3px solid var(--color-terracotta);">
+          <strong style="color:#FFF;display:block;margin-bottom:0.3rem;">3. Honest Handshake Enquiry Capture</strong>
+          Idempotency keys + 15-line <code>sessionStorage</code> draft recovery + invisible honeypot/time-trap + Postgres commit before confirmation + retry queue.
+        </div>
+        <div style="background:rgba(255,255,255,0.06);padding:1.1rem;border-radius:var(--radius-sm);border-left:3px solid var(--color-muted-blue);">
+          <strong style="color:#FFF;display:block;margin-bottom:0.3rem;">4. Digital Waldorf at &lt;2.5s LCP</strong>
+          Pre-baked HTML snapshots (&lt;50ms) + 2KB SVG paper grain + 4KB watercolor section masks + stillness-first poster video + automated WebP/AVIF pipeline.
+        </div>
+        <div style="background:rgba(255,255,255,0.06);padding:1.1rem;border-radius:var(--radius-sm);border-left:3px solid var(--color-dusty-rose);">
+          <strong style="color:#FFF;display:block;margin-bottom:0.3rem;">5. Unbreakable Hub &amp; Release Safety</strong>
+          Role-scoped HttpOnly cookies + <code>return_to</code> deep-link unlock + middleware <code>X-Robots-Tag: noindex</code> + <code>make verify</code> &amp; Quiet Window release ceremony.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let activeTechnique = 'all';
+    let activeTheme = null;
+
+    function selectTechnique(techId, btnEl) {
+      activeTechnique = techId;
+      document.querySelectorAll('#techFilterBar .tech-pill').forEach(btn => {
+        btn.classList.toggle('active', btn === btnEl);
+      });
+      applyFilters();
+    }
+
+    function filterByTheme(themeKey, cardEl) {
+      if (activeTheme === themeKey) {
+        activeTheme = null;
+        cardEl.classList.remove('active');
+      } else {
+        activeTheme = themeKey;
+        document.querySelectorAll('#synthesis-grid .theme-card').forEach(c => {
+          c.classList.toggle('active', c === cardEl);
+        });
+      }
+      applyFilters();
+    }
+
+    function resetAllFilters() {
+      activeTechnique = 'all';
+      activeTheme = null;
+      const searchInput = document.getElementById('ideaSearch');
+      if (searchInput) searchInput.value = '';
+
+      document.querySelectorAll('#techFilterBar .tech-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-tech') === 'all');
+      });
+      document.querySelectorAll('#synthesis-grid .theme-card').forEach(c => {
+        c.classList.remove('active');
+      });
+
+      // Also reset sub-filters inside Metamorphosis & Role Playing
+      document.querySelectorAll('.meta-stage-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+      document.querySelectorAll('.persona-chip').forEach((b, i) => b.classList.toggle('active', i === 0));
+
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const query = (document.getElementById('ideaSearch').value || '').trim().toLowerCase();
+      const sections = document.querySelectorAll('.technique-section');
+      let totalVisibleIdeas = 0;
+      let visibleSections = 0;
+
+      sections.forEach(sec => {
+        const secId = sec.getAttribute('data-tech-section');
+        const techMatches = (activeTechnique === 'all' || activeTechnique === secId);
+
+        if (!techMatches) {
+          sec.classList.add('hidden-by-filter');
+          return;
+        }
+
+        const cards = sec.querySelectorAll('.idea-card');
+        let secVisibleCount = 0;
+
+        cards.forEach(card => {
+          const text = card.innerText.toLowerCase();
+          const themes = (card.getAttribute('data-themes') || '');
+          const matchesQuery = !query || text.includes(query);
+          const matchesTheme = !activeTheme || themes.includes(activeTheme);
+
+          if (matchesQuery && matchesTheme) {
+            card.classList.remove('hidden-by-filter');
+            secVisibleCount++;
+            totalVisibleIdeas++;
+          } else {
+            card.classList.add('hidden-by-filter');
+          }
+        });
+
+        if (secVisibleCount > 0) {
+          sec.classList.remove('hidden-by-filter');
+          visibleSections++;
+        } else {
+          sec.classList.add('hidden-by-filter');
+        }
+      });
+
+      const readout = document.getElementById('visibleCount');
+      let themeLabel = activeTheme ? ` • Filtered by ${activeTheme.replace('theme', 'Synthesis Theme #')}` : '';
+      readout.textContent = `Showing ${totalVisibleIdeas} of 102 ideas across ${visibleSections} technique${visibleSections === 1 ? '' : 's'}${themeLabel}`;
+    }
+
+    // Technique 2: Metamorphosis Stage Sub-filter
+    function filterMetaStage(stage, btnEl) {
+      document.querySelectorAll('.meta-stage-btn').forEach(b => b.classList.toggle('active', b === btnEl));
+      document.querySelectorAll('#metaTimelineGrid .idea-card').forEach(card => {
+        const cardStage = card.getAttribute('data-meta-stage');
+        if (stage === 'all' || cardStage === stage) {
+          card.classList.remove('hidden-by-filter');
+        } else {
+          card.classList.add('hidden-by-filter');
+        }
+      });
+    }
+
+    // Technique 4: Head, Heart, Hands Interactive Triad Preview
+    function switchTriad(mode, btnEl) {
+      document.querySelectorAll('.triad-btn').forEach(b => b.classList.toggle('active', b === btnEl));
+      const box = document.getElementById('triadPreviewBox');
+      const readout = document.getElementById('triadReadout');
+      if (mode === 'head') {
+        box.style.background = 'rgba(167, 192, 190, 0.25)';
+        box.style.borderColor = '#A7C0BE';
+        readout.innerHTML = 'Currently previewing <strong>Head (Clarity)</strong> &mdash; Muted Blue (#A7C0BE) subtle accent shift on /waldorf-education/.';
+      } else if (mode === 'heart') {
+        box.style.background = 'rgba(183, 111, 88, 0.16)';
+        box.style.borderColor = '#B76F58';
+        readout.innerHTML = 'Currently previewing <strong>Heart (Empathy)</strong> &mdash; Terracotta (#B76F58) warmth accent shift on /waldorf-education/.';
+      } else {
+        box.style.background = 'rgba(132, 148, 119, 0.22)';
+        box.style.borderColor = '#849477';
+        readout.innerHTML = 'Currently previewing <strong>Hands (Making)</strong> &mdash; Sage (#849477) living craft accent shift on /waldorf-education/.';
+      }
+    }
+
+    // Technique 6: Role Playing Persona Sub-filter
+    function filterPersona(persona, btnEl) {
+      document.querySelectorAll('.persona-chip').forEach(b => b.classList.toggle('active', b === btnEl));
+      document.querySelectorAll('#personaGrid .idea-card').forEach(card => {
+        const p = card.getAttribute('data-persona');
+        if (persona === 'all' || p === persona) {
+          card.classList.remove('hidden-by-filter');
+        } else {
+          card.classList.add('hidden-by-filter');
+        }
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+{
+  "schema_version": "1.0",
+  "source": "Amanda (School Director, RISE Waldorf School)",
+  "pillars": {
+    "waldorf_approach": {
+      "target_pages": ["home", "waldorf-education"],
+      "en": {
+        "title": "The Waldorf approach: Educating the whole human being",
+        "body": "Waldorf education is deeply rooted in the social and relational aspects of learning. At RISE, we look beyond academics to nurture the whole child: their thinking, feeling, and willing (doing). We provide a strong academic foundation in reading, writing, spelling, and mathematics, while integrating storytelling, imagination, handwork, movement, music, gardening, and Spanish. We believe academic learning and the development of the whole human being go hand in hand."
+      },
+      "es": {
+        "title": "El enfoque Waldorf: Educar al ser humano completo",
+        "body": "La educación Waldorf está profundamente enraizada en los aspectos sociales y relacionales del aprendizaje. En RISE miramos más allá de lo académico para nutrir al niño completo: su pensar, sentir y querer (hacer). Brindamos una sólida base académica en lectura, escritura, ortografía y matemáticas, integrando narración, imaginación, labores manuales, movimiento, música, huerta y español. Creemos que el aprendizaje académico y el desarrollo del ser humano completo van de la mano."
+      }
+    },
+    "daily_rhythm": {
+      "target_pages": ["home", "programs"],
+      "en": {
+        "title": "The rhythm of the day and the experience of being at RISE",
+        "body": "Our morning Main Lesson is a central part of the day, providing an immersive experience in Waldorf curriculum through story, imagination, artistic work, and academic learning. Children delightfully play, run barefoot, interact, support one another, explore, and stay curious about the world. They work in the garden, water plants, harvest and eat what they have grown, and participate in singing, playing recorders, watercolor painting, baking, outdoor play, and practical daily living experiences."
+      },
+      "es": {
+        "title": "El ritmo del día y la experiencia de estar en RISE",
+        "body": "Nuestra Clase Principal matutina es una parte central del día y ofrece una experiencia inmersiva en el currículo Waldorf a través del relato, la imaginación, el trabajo artístico y el aprendizaje académico. Los niños juegan con alegría, corren descalzos, interactúan, se apoyan mutuamente, exploran y sienten curiosidad por el mundo. Trabajan en la huerta, riegan las plantas, cosechan y comen lo que han cultivado, y participan en canto, flauta dulce, pintura en acuarela, horneado, juego al aire libre y experiencias prácticas de la vida diaria."
+      }
+    },
+    "thriving_community": {
+      "target_pages": ["home", "rise-community", "admissions-tuition"],
+      "en": {
+        "title": "A thriving, engaged community",
+        "festivals": ["Enchanted Forest", "Nativity Play", "Maypole Dance", "Musical Celebrations", "Advent Spiral"],
+        "body": "RISE is a community-supported school, and parent involvement is an essential part of who we are. Parents participate in daily school life by reading to classes, volunteering, supporting teachers, and helping bring our festivals and celebrations to life—including Enchanted Forest, the Nativity Play, the Maypole Dance, musical celebrations, and the Advent Spiral."
+      },
+      "es": {
+        "title": "Una comunidad viva y participativa",
+        "festivals": ["Bosque Encantado", "Pastorela de Navidad", "Danza del Palo de Mayo", "Celebraciones Musicales", "Espiral de Adviento"],
+        "body": "RISE es una escuela sostenida por su comunidad, y la participación de las familias es parte esencial de quiénes somos. Los padres participan en la vida escolar diaria leyendo en las aulas, haciendo voluntariado, apoyando a los maestros y dando vida a nuestros festivales y celebraciones, incluidos el Bosque Encantado, la Pastorela, la Danza del Palo de Mayo, las celebraciones musicales y la Espiral de Adviento."
+      }
+    },
+    "healthy_relationships": {
+      "target_pages": ["home", "our-teachers", "rise-community"],
+      "en": {
+        "title": "Healthy relationships and authentic communication",
+        "body": "Relationships are at the heart of our educational philosophy. We value healthy, authentic communication between teachers, parents, and children. Supporting children means supporting the adults around them through parent education and opportunities for parents to learn, grow, and build relationships with one another."
+      },
+      "es": {
+        "title": "Vínculos sanos y comunicación auténtica",
+        "body": "Las relaciones están en el corazón de nuestra filosofía educativa. Valoramos la comunicación sana y auténtica entre maestros, padres y niños. Apoyar a los niños significa también apoyar a los adultos que los rodean mediante escuela para padres y espacios para aprender, crecer y tejer vínculos entre familias."
+      }
+    },
+    "teacher_mentorship_and_local_roots": {
+      "target_pages": ["home", "our-teachers", "work-with-us"],
+      "en": {
+        "title": "Teacher development, mentorship, and local community connection",
+        "body": "As a growing school, we develop Waldorf educators within our teaching community through mentorship, training, and ongoing support. Our commitment to community extends beyond the school itself: we intentionally hire local teachers and value the opportunity to support and develop the people within our surrounding community."
+      },
+      "es": {
+        "title": "Desarrollo docente, mentoría y conexión con la comunidad local",
+        "body": "Como escuela en crecimiento, formamos educadores Waldorf dentro de nuestra comunidad docente mediante mentoría, capacitación y acompañamiento continuo. Nuestro compromiso se extiende más allá de la escuela: contratamos intencionalmente a maestros locales y valoramos la oportunidad de apoyar y desarrollar a las personas de nuestra comunidad."
+      }
+    }
+  },
+  "faqs": [
+    {
+      "id": "faq-accreditation",
+      "target_pages": ["admissions-tuition", "waldorf-education"],
+      "en": {
+        "question": "Is RISE an accredited school?",
+        "answer": "RISE is not currently accredited by an outside educational organization. We operate as a learning center, which reflects our philosophy of creating a place where the whole family can participate in learning, growth, and community."
+      },
+      "es": {
+        "question": "¿Es RISE una escuela acreditada?",
+        "answer": "Actualmente RISE no cuenta con acreditación de una organización educativa externa. Operamos como un centro de aprendizaje, lo cual refleja nuestra filosofía de crear un espacio donde toda la familia pueda participar en el aprendizaje, el crecimiento y la comunidad."
+      }
+    },
+    {
+      "id": "faq-academics",
+      "target_pages": ["waldorf-education"],
+      "en": {
+        "question": "How does Waldorf education prepare children academically?",
+        "answer": "We provide a comprehensive academic foundation through a Waldorf-inspired language arts and mathematics curriculum. Beginning in first and second grade, children develop phonemic awareness, learn sounds and letters, and build their reading and writing skills. Our approach combines foundational academic skills with storytelling, imagination, artistic experiences, and practical problem-solving."
+      },
+      "es": {
+        "question": "¿Cómo prepara académicamente la educación Waldorf a los niños?",
+        "answer": "Brindamos una base académica integral mediante un currículo de lengua y matemáticas de inspiración Waldorf. A partir de primero y segundo grado, los niños desarrollan conciencia fonémica, aprenden sonidos y letras, y construyen sus habilidades de lectura y escritura, combinando destrezas académicas fundamentales con narración, imaginación, experiencias artísticas y resolución práctica de problemas."
+      }
+    },
+    {
+      "id": "faq-assessment",
+      "target_pages": ["waldorf-education"],
+      "en": {
+        "question": "How do you assess children’s academic progress?",
+        "answer": "We use reading, spelling, and mathematics assessments as tools to help teachers understand each child and their learning needs. These are not used to rank children or for external reporting, but to help teachers identify where a child is developmentally and how best to support their continued growth."
+      },
+      "es": {
+        "question": "¿Cómo evalúan el progreso académico de los niños?",
+        "answer": "Utilizamos evaluaciones de lectura, ortografía y matemáticas como herramientas para que los maestros comprendan a cada niño y sus necesidades de aprendizaje. No se usan para clasificar a los niños ni para informes externos, sino para identificar en qué momento evolutivo se encuentra cada estudiante y cómo acompañar mejor su crecimiento continuo."
+      }
+    },
+    {
+      "id": "faq-typical-day",
+      "target_pages": ["programs", "waldorf-education"],
+      "en": {
+        "question": "What does a typical school day look like?",
+        "answer": "Our school day runs from 8:00 a.m. to 2:00 p.m. The day includes Morning Circle, Main Lesson, snack, recess, subject classes, lunch, and additional learning opportunities. Subject classes include music, movement, Spanish, gardening, and handwork, alongside additional language arts and mathematics instruction. Kindergarten has a play-based rhythm with plenty of outdoor time, singing, baking, watercolor, gardening, and meaningful daily living experiences."
+      },
+      "es": {
+        "question": "¿Cómo es un día escolar típico en RISE?",
+        "answer": "Nuestra jornada escolar es de 8:00 a. m. a 2:00 p. m. El día incluye Ronda Matutina, Clase Principal, merienda, recreo, materias especiales, almuerzo y oportunidades adicionales de aprendizaje. Las materias especiales incluyen música, movimiento, español, huerta y labores manuales, junto con instrucción adicional en lengua y matemáticas. El Kínder sigue un ritmo basado en el juego con abundante tiempo al aire libre, canto, horneado, acuarela, huerta y experiencias significativas de la vida diaria."
+      }
+    },
+    {
+      "id": "faq-discipline",
+      "target_pages": ["waldorf-education", "rise-community"],
+      "en": {
+        "question": "How do you handle discipline and behavioral challenges?",
+        "answer": "Our approach is rooted in respect for ourselves and one another. We hold high expectations for how we treat one another while recognizing that mistakes are an essential part of learning. When conflicts arise, we prioritize conversation, understanding, and repair, and we work closely with parents to maintain healthy communication between home and school."
+      },
+      "es": {
+        "question": "¿Cómo abordan la disciplina y los desafíos de convivencia?",
+        "answer": "Nuestro enfoque se basa en el respeto por nosotros mismos y por los demás. Mantenemos altas expectativas sobre cómo nos tratamos mutuamente, reconociendo al mismo tiempo que los errores son parte esencial del aprendizaje. Cuando surgen conflictos, priorizamos la conversación, la comprensión y la reparación del vínculo, trabajando en estrecha colaboración con las familias."
+      }
+    },
+    {
+      "id": "faq-class-sizes",
+      "target_pages": ["admissions-tuition", "programs"],
+      "en": {
+        "question": "What are the class sizes?",
+        "answer": "Kindergarten has approximately 14 children with two teachers. Grades 1–6 generally have between 4 and 10 children."
+      },
+      "es": {
+        "question": "¿De qué tamaño son los grupos?",
+        "answer": "El grupo de Kínder tiene aproximadamente 14 niños con dos maestras. Los grados de 1.º a 6.º suelen tener entre 4 y 10 niños."
+      }
+    },
+    {
+      "id": "faq-parent-role",
+      "target_pages": ["admissions-tuition", "rise-community"],
+      "en": {
+        "question": "What is the role of parents in the school?",
+        "answer": "Parents are essential members of the RISE community. They participate in festivals, classroom reading, field trips, classroom preparation, faculty meals, parent education, and supporting teachers and faculty. We see parents as learners and active participants in the life of the school."
+      },
+      "es": {
+        "question": "¿Cuál es el rol de los padres en la escuela?",
+        "answer": "Los padres son miembros esenciales de la comunidad de RISE. Participan en festivales, lectura en el aula, excursiones, preparación de aulas, comidas para docentes, escuela para padres y apoyo al equipo docente. Vemos a las familias como aprendices y participantes activos en la vida escolar."
+      }
+    },
+    {
+      "id": "faq-transition",
+      "target_pages": ["waldorf-education", "admissions-tuition"],
+      "en": {
+        "question": "Will my child be prepared to transition into a traditional school?",
+        "answer": "Our educational model is not designed around preparing children to fit into conventional school systems; we believe children deserve an education that honors their developmental needs and nurtures the whole human being. Through rich experiences in imagination, creativity, practical skills, and relationships, children develop resilience, confidence, curiosity, and a strong sense of themselves as learners. We support families through annual parent-teacher conferences and comprehensive end-of-year developmental reports written collaboratively by the teachers who work with each child."
+      },
+      "es": {
+        "question": "¿Estará preparado mi hijo para hacer la transición a una escuela tradicional?",
+        "answer": "Nuestro modelo educativo no está diseñado en función de moldear a los niños para sistemas escolares convencionales; creemos que merecen una educación que honre sus necesidades evolutivas y nutra al ser humano completo. Los niños desarrollan resiliencia, confianza, curiosidad y un fuerte sentido de sí mismos como aprendices. Acompañamos a las familias con conferencias anuales e informes evolutivos integrales de fin de año redactados colaborativamente por los maestros de cada niño."
+      }
+    },
+    {
+      "id": "faq-learning-styles",
+      "target_pages": ["waldorf-education"],
+      "en": {
+        "question": "How do you support children with different learning styles and academic abilities?",
+        "answer": "We recognize that every child learns differently and approach differentiated learning as a natural part of education. Our classrooms offer hands-on and creative learning resources, and children are encouraged to recognize their needs, ask for help, work through challenges, and support one another—knowing everyone needs assistance at different times and everyone has something to contribute."
+      },
+      "es": {
+        "question": "¿Cómo apoyan a los niños con diferentes estilos de aprendizaje y habilidades?",
+        "answer": "Reconocemos que cada niño aprende de manera distinta y abordamos el aprendizaje diferenciado como parte natural de la educación. Nuestras aulas ofrecen recursos prácticos y creativos, y alentamos a los niños a reconocer sus necesidades, pedir ayuda, superar desafíos y apoyarse mutuamente, sabiendo que todos necesitamos ayuda en distintos momentos y todos tenemos algo que aportar."
+      }
+    },
+    {
+      "id": "faq-supporting-families",
+      "target_pages": ["waldorf-education", "rise-community"],
+      "en": {
+        "question": "How does RISE support families in understanding Waldorf education?",
+        "answer": "Through parent education, conferences, authentic communication with teachers, and opportunities to participate in daily school life, we encourage parents to become learners themselves. When parents and teachers grow together and work in partnership, children benefit."
+      },
+      "es": {
+        "question": "¿Cómo apoya RISE a las familias para comprender la educación Waldorf?",
+        "answer": "A través de la escuela para padres, conferencias, comunicación auténtica con los maestros y oportunidades para participar en la vida escolar, invitamos a las familias a ser también aprendices. Cuando padres y maestros crecen juntos y trabajan en alianza, los niños florecen."
+      }
+    },
+    {
+      "id": "faq-lot-walk-to-school",
+      "target_pages": ["home", "rise-community", "admissions-tuition", "visit"],
+      "en": {
+        "question": "Can our family buy a lot and live within walking distance of RISE Waldorf School?",
+        "answer": "Yes. RISE Waldorf School is located at the heart of the RISE community in Santa Elena de General Viejo, Pérez Zeledón, Costa Rica. Families can purchase residential lots and build homes inside the community so their children can walk to school along safe, nature-immersed trails surrounded by neighbor families who share their values."
+      },
+      "es": {
+        "question": "¿Puede nuestra familia comprar un lote y vivir a distancia caminable de RISE Waldorf School?",
+        "answer": "Sí. RISE Waldorf School se encuentra en el corazón de la comunidad RISE en Santa Elena de General Viejo, Pérez Zeledón, Costa Rica. Las familias pueden adquirir lotes residenciales y construir su hogar dentro de la comunidad para que sus hijos caminen a la escuela por senderos seguros rodeados de familias vecinas que comparten sus valores."
+      }
+    },
+    {
+      "id": "faq-local-enrollment-without-lot",
+      "target_pages": ["home", "admissions-tuition"],
+      "en": {
+        "question": "Do we have to buy a lot at RISE to enroll our children in the school?",
+        "answer": "No. RISE Waldorf School welcomes both families living inside the RISE residential community and families living across Santa Elena, General Viejo, San Isidro de El General, and the wider Pérez Zeledón valley. This blend of relocating and local families enriches the whole school community."
+      },
+      "es": {
+        "question": "¿Debemos comprar un lote en RISE para matricular a nuestros hijos en la escuela?",
+        "answer": "No. RISE Waldorf School recibe tanto a familias que viven dentro de la comunidad residencial de RISE como a familias de Santa Elena, General Viejo, San Isidro de El General y todo el valle de Pérez Zeledón. Esta unión de familias locales y familias que se mudan a la zona enriquece a toda la comunidad escolar."
+      }
+    },
+    {
+      "id": "faq-combined-school-lot-tour",
+      "target_pages": ["home", "rise-community", "admissions-tuition", "visit"],
+      "en": {
+        "question": "Can we tour both RISE Waldorf School and the available community lots during one visit?",
+        "answer": "Yes. When you submit a request on /visit/, simply select 'School + RISE Community & Lot Tour.' Our team coordinates a personal morning visit where you can experience the 8:00 a.m. – 2:00 p.m. school rhythm, meet Director Amanda and our teachers, and walk the surrounding RISE community and available residential lots."
+      },
+      "es": {
+        "question": "¿Podemos conocer tanto la escuela como los lotes disponibles de la comunidad en una misma visita?",
+        "answer": "Sí. Al solicitar una visita en /es/visit/, simplemente seleccione 'Visita a la Escuela + Comunidad RISE y Lotes.' Coordinamos una visita personal por la mañana donde podrá vivir el ritmo escolar de 8:00 a. m. a 2:00 p. m., conversar con nuestra directora Amanda y recorrer la comunidad RISE y los lotes residenciales disponibles."
+      }
+    },
+    {
+      "id": "faq-walkable-waldorf-childhood",
+      "target_pages": ["programs", "rise-community"],
+      "en": {
+        "question": "What is it like for children to grow up in a walkable Waldorf community in Costa Rica?",
+        "answer": "Children experience rare freedom and belonging: walking to Morning Circle with friends, running barefoot on grass, tending and harvesting food from the school garden, celebrating seasonal festivals (Enchanted Forest, Maypole Dance, Nativity Play, Advent Spiral), and spending afternoons outdoors with neighborhood peers rather than isolated in traffic or behind screens."
+      },
+      "es": {
+        "question": "¿Cómo es para los niños crecer en una comunidad Waldorf caminable en Costa Rica?",
+        "answer": "Los niños viven una libertad y pertenencia únicas: caminan a la Ronda Matutina con sus amigos, corren descalzos sobre la hierba, cuidan y cosechan alimentos de la huerta escolar, celebran festivales estacionales (Bosque Encantado, Danza del Palo de Mayo, Pastorela, Espiral de Adviento) y comparten las tardes al aire libre con amigos vecinos."
+      }
+    },
+    {
+      "id": "faq-why-santa-elena-perez-zeledon",
+      "target_pages": ["rise-community", "admissions-tuition", "visit"],
+      "en": {
+        "question": "Why do families choose Santa Elena & Pérez Zeledón over Costa Rica’s coastal beach towns?",
+        "answer": "Located in the mountain valley foothills near Mount Chirripó (~700–900m elevation), Santa Elena offers a fresh year-round spring climate, abundant clean mountain water, fertile soil for gardening, deeply rooted Costa Rican agricultural culture, full hospital and city services 15–20 minutes away in San Isidro de El General, and Pacific beaches (Dominical and Uvita) roughly 45–50 minutes over the ridge."
+      },
+      "es": {
+        "question": "¿Por qué las familias eligen Santa Elena y Pérez Zeledón frente a los pueblos costeros de Costa Rica?",
+        "answer": "Ubicada en el valle de montaña cerca del Cerro Chirripó (~700–900 m de altitud), Santa Elena ofrece un clima fresco de eterna primavera todo el año, abundante agua limpia de montaña, tierra fértil para sembrar, cultura agrícola costarricense auténtica, todos los servicios médicos y urbanos a 15–20 minutos en San Isidro de El General, y las playas del Pacífico (Dominical y Uvita) a unos 45–50 minutos."
+      }
+    }
+  ]
+}

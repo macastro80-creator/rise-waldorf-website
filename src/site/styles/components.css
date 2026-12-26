@@ -1,0 +1,2160 @@
+/**
+ * RISE Waldorf School (crwaldorf.org) — Reusable Component Library (components.css)
+ * Implements all 14 shared components required by FR-1, FR-2, FR-4..FR-22, UX-DR1..UX-DR12.
+ */
+
+/* ==========================================================================
+   1. BUTTONS & INTERACTIVE PILLS (>= 48x48px touch targets per FR-2)
+   ========================================================================== */
+.rws-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
+  padding: 0.7rem 1.45rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+
+.rws-btn--primary {
+  background-color: var(--color-forest);
+  color: var(--color-warm-paper);
+  border-color: var(--color-forest);
+}
+
+.rws-btn--primary:hover {
+  background-color: var(--color-forest-dark);
+  border-color: var(--color-forest-dark);
+  color: var(--color-warm-paper);
+}
+
+.rws-btn--secondary {
+  background-color: transparent;
+  color: var(--color-forest-dark);
+  border-color: var(--color-forest);
+}
+
+.rws-btn--secondary:hover {
+  background-color: var(--color-sage-tint);
+  color: var(--color-forest-dark);
+}
+
+.rws-btn--light {
+  background-color: var(--color-warm-paper);
+  color: var(--color-forest-dark);
+  border-color: var(--color-warm-paper);
+}
+
+.rws-btn--light:hover {
+  background-color: var(--color-warm-paper-elevated);
+  color: var(--color-forest-dark);
+}
+
+/* Eyebrow & Grades Currently Offered Badges */
+.rws-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--color-terracotta);
+  margin-bottom: var(--space-sm);
+}
+
+.rws-grades-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--color-warm-paper-elevated);
+  border: 1.5px solid var(--color-sage);
+  border-left: 5px solid var(--color-forest);
+  color: var(--color-forest-dark);
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  margin-block: var(--space-sm);
+}
+
+/* ==========================================================================
+   2. GLOBAL HEADER, NAVIGATION & LANGUAGE SWITCHER (FR-2, FR-3)
+   ========================================================================== */
+.rws-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: rgba(244, 239, 228, 0.97);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-warm-paper-border);
+}
+
+.rws-header__inner {
+  max-width: 1380px;
+  margin-inline: auto;
+  padding: 0.7rem 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: nowrap;
+}
+
+.rws-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--color-forest-dark);
+  min-height: var(--touch-target-min);
+  flex-shrink: 0;
+}
+
+.rws-brand__mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--color-forest);
+  color: var(--color-warm-paper);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.rws-brand__name {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.05;
+  display: block;
+}
+
+.rws-brand__location {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--color-ink-muted);
+  display: block;
+}
+
+.rws-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.rws-nav__list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  list-style: none;
+  flex-wrap: nowrap;
+  margin: 0;
+  padding: 0;
+}
+
+.rws-nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0.35rem 0.55rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #364439;
+  text-decoration: none;
+  white-space: nowrap;
+  background: transparent;
+  transition: color 0.2s ease;
+}
+
+.rws-nav__link:hover,
+.rws-nav__link[aria-current="page"] {
+  background-color: transparent;
+  color: #1E2920;
+  font-weight: 600;
+}
+
+.rws-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  flex-shrink: 0;
+}
+
+.rws-header__cta-desktop {
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-height: 38px;
+  padding: 0.5rem 1.1rem;
+  border-radius: 6px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* Editorial Language Switcher (EN / ES — FR-3) */
+.rws-lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding-left: 0.85rem;
+  border-left: 1px solid rgba(54, 68, 57, 0.2);
+  flex-shrink: 0;
+}
+
+.rws-lang-switch__sep {
+  font-size: 0.78rem;
+  color: rgba(54, 68, 57, 0.38);
+  user-select: none;
+}
+
+.rws-lang-switch__link {
+  min-height: 32px;
+  padding: 0.2rem 0.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #6E7B70;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.rws-lang-switch__link:hover {
+  color: var(--color-forest-dark);
+}
+
+.rws-lang-switch__link[aria-current="true"] {
+  color: #1E2920;
+  font-weight: 700;
+}
+
+.rws-lang-switch__link[aria-current="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  right: 0.2rem;
+  bottom: 0.22rem;
+  height: 1.5px;
+  background-color: var(--color-forest);
+  border-radius: 1px;
+}
+
+/* Mobile Menu Button */
+.rws-menu-toggle {
+  display: none;
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-forest);
+  background: var(--color-warm-paper-elevated);
+  color: var(--color-forest-dark);
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+@media (max-width: 1040px) {
+  .rws-menu-toggle {
+    display: inline-flex;
+  }
+
+  .rws-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--color-warm-paper-elevated);
+    border-bottom: 2px solid var(--color-forest);
+    padding: var(--space-md) var(--space-lg) var(--space-lg);
+    box-shadow: var(--shadow-elevated);
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .rws-nav.is-open {
+    display: flex;
+  }
+
+  .rws-nav__list {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .rws-nav__link {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 1.05rem;
+    border-bottom: 1px solid var(--color-warm-paper-border);
+  }
+
+  .rws-header__cta-desktop {
+    display: none;
+  }
+}
+
+.rws-nav__mobile-cta {
+  display: none;
+  margin-top: var(--space-md);
+}
+
+@media (max-width: 1040px) {
+  .rws-nav__mobile-cta {
+    display: flex;
+  }
+}
+
+/* ==========================================================================
+   3. WATERCOLOR SECTION DIVIDERS (Strictly at section edges, never behind text)
+   ========================================================================== */
+.rws-watercolor-divider {
+  width: 100%;
+  height: 22px;
+  overflow: hidden;
+  line-height: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.rws-watercolor-divider svg {
+  width: 100%;
+  height: 100%;
+  preserveAspectRatio: none;
+}
+
+/* ==========================================================================
+   4. HERO & POSTER-FIRST OPTIONAL VIDEO PLAYER (FR-4, UX-DR5)
+   ========================================================================== */
+.rws-hero {
+  padding-block: var(--space-2xl) var(--space-3xl);
+  position: relative;
+}
+
+.rws-hero__grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: var(--space-2xl);
+  align-items: center;
+}
+
+.rws-hero__lead {
+  font-size: var(--text-lg);
+  color: var(--color-ink-muted);
+  margin-bottom: var(--space-lg);
+}
+
+.rws-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: center;
+  margin-top: var(--space-lg);
+}
+
+.rws-poster-stage {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: var(--color-warm-paper-deep);
+  border: 2px solid var(--color-dusty-rose);
+  box-shadow: var(--shadow-elevated);
+  aspect-ratio: 4 / 3;
+}
+
+.rws-poster-stage img,
+.rws-poster-stage video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rws-video-trigger {
+  position: absolute;
+  bottom: var(--space-md);
+  left: var(--space-md);
+  right: var(--space-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  background: rgba(35, 48, 38, 0.88);
+  color: var(--color-warm-paper);
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(244, 239, 228, 0.28);
+  cursor: pointer;
+  min-height: var(--touch-target-min);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.rws-video-trigger:hover {
+  background: rgba(44, 61, 49, 0.96);
+}
+
+.rws-video-trigger__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-ochre);
+  color: var(--color-forest-dark);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .rws-hero__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+}
+
+/* ==========================================================================
+   5. STORY BLOCK & DIMENSION CARDS (Head, Heart, Hands — FR-1, FR-4, FR-5)
+   ========================================================================== */
+.rws-story-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2xl);
+  align-items: center;
+}
+
+.rws-story-block--reverse .rws-story-block__media {
+  order: -1;
+}
+
+.rws-story-block__media {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-warm-paper-border);
+  box-shadow: var(--shadow-card);
+  background: var(--color-warm-paper-deep);
+}
+
+.rws-story-block__caption {
+  padding: 0.65rem 1rem;
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+  background: var(--color-warm-paper-elevated);
+  border-top: 1px solid var(--color-warm-paper-border);
+}
+
+@media (max-width: 860px) {
+  .rws-story-block {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+  .rws-story-block--reverse .rws-story-block__media {
+    order: 0;
+  }
+}
+
+/* Image-Card Grid & Triad Cards */
+.rws-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-xl);
+}
+
+.rws-card {
+  background: var(--color-warm-paper-elevated);
+  border: 1px solid var(--color-warm-paper-border);
+  border-top: 5px solid var(--color-sage);
+  border-radius: var(--radius-md);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.rws-card--head { border-top-color: var(--color-muted-blue); }
+.rws-card--heart { border-top-color: var(--color-terracotta); }
+.rws-card--hands { border-top-color: var(--color-sage); }
+.rws-card--ochre { border-top-color: var(--color-ochre); }
+
+.rws-card__media {
+  margin: calc(var(--space-xl) * -1) calc(var(--space-xl) * -1) var(--space-md);
+  border-bottom: 1px solid var(--color-warm-paper-border);
+  overflow: hidden;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  aspect-ratio: 16 / 10;
+  background: var(--color-warm-paper-deep);
+}
+
+.rws-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   6. TEACHER CARDS (Canonical Teacher Profile Record — FR-7)
+   ========================================================================== */
+.rws-teacher-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-xl);
+  margin-top: var(--space-xl);
+}
+
+.rws-teacher-card {
+  background: var(--color-warm-paper-elevated);
+  border: 1px solid var(--color-warm-paper-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+}
+
+.rws-teacher-card__photo {
+  aspect-ratio: 4 / 3;
+  background: var(--color-warm-paper-deep);
+  border-bottom: 3px solid var(--color-ochre);
+  overflow: hidden;
+}
+
+.rws-teacher-card__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rws-teacher-card__body {
+  padding: var(--space-lg) var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  flex: 1;
+}
+
+.rws-teacher-card__role {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-terracotta);
+}
+
+.rws-teacher-card__quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.35;
+  color: var(--color-forest-dark);
+  padding-left: var(--space-md);
+  border-left: 3px solid var(--color-sage);
+  margin-block: var(--space-xs);
+}
+
+/* ==========================================================================
+   7. ACCESSIBLE ACCORDION (FAQs & Inline Job/News Expansion — FR-5, FR-10, FR-11)
+   ========================================================================== */
+.rws-accordion {
+  display: grid;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+
+.rws-accordion__item {
+  background: var(--color-warm-paper-elevated);
+  border: 1px solid var(--color-warm-paper-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.rws-accordion__trigger {
+  width: 100%;
+  min-height: var(--touch-target-min);
+  padding: var(--space-md) var(--space-lg);
+  background: transparent;
+  border: none;
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--color-forest-dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  cursor: pointer;
+}
+
+.rws-accordion__trigger:hover {
+  background-color: var(--color-sage-tint);
+}
+
+.rws-accordion__icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-forest);
+  display: inline-grid;
+  place-items: center;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.rws-accordion__trigger[aria-expanded="true"] .rws-accordion__icon {
+  transform: rotate(45deg);
+  background: var(--color-forest);
+  color: var(--color-warm-paper);
+}
+
+.rws-accordion__panel {
+  padding: 0 var(--space-lg) var(--space-lg);
+  border-top: 1px solid var(--color-warm-paper-border);
+  padding-top: var(--space-md);
+}
+
+.rws-accordion__panel[hidden] {
+  display: none;
+}
+
+/* ==========================================================================
+   8. CALL-TO-ACTION BAND (FR-1, FR-2, FR-4)
+   ========================================================================== */
+.rws-cta-band {
+  background-color: var(--color-forest);
+  color: var(--color-warm-paper);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2xl) var(--space-xl);
+  box-shadow: var(--shadow-elevated);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  flex-wrap: wrap;
+}
+
+.rws-cta-band h2,
+.rws-cta-band h3 {
+  color: var(--color-warm-paper);
+  margin-bottom: var(--space-xs);
+}
+
+.rws-cta-band p {
+  color: rgba(244, 239, 228, 0.9);
+}
+
+/* ==========================================================================
+   9. FORMS & 4 SHARED SCREEN STATES (FR-16, FR-18, UX-DR8)
+   ========================================================================== */
+.rws-form-card {
+  background: var(--color-warm-paper-elevated);
+  border: 1.5px solid var(--color-warm-paper-border);
+  border-top: 6px solid var(--color-forest);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-card);
+}
+
+.rws-field {
+  margin-bottom: var(--space-lg);
+}
+
+.rws-label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--color-forest-dark);
+  margin-bottom: 0.35rem;
+}
+
+.rws-label__optional {
+  font-weight: 400;
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+}
+
+.rws-input,
+.rws-textarea,
+.rws-select {
+  width: 100%;
+  min-height: var(--touch-target-min);
+  padding: 0.7rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid rgba(64, 87, 71, 0.38);
+  background-color: #FFFFFF;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.rws-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.rws-input[aria-invalid="true"],
+.rws-textarea[aria-invalid="true"] {
+  border-color: var(--color-status-error);
+  border-width: 2px;
+  background-color: var(--color-status-error-bg);
+}
+
+.rws-field-error {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+  color: var(--color-status-error);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.rws-field-error[hidden] {
+  display: none;
+}
+
+.rws-checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+}
+
+.rws-checkbox-row input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  margin-top: 0.2rem;
+  accent-color: var(--color-forest);
+  flex-shrink: 0;
+}
+
+/* Status Banner for Shared Form States & Hub Lock Banner */
+.rws-status-banner {
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+  border: 1.5px solid var(--color-forest);
+  background: var(--color-status-success-bg);
+  color: var(--color-forest-dark);
+}
+
+.rws-status-banner--error {
+  border-color: var(--color-status-error);
+  background: var(--color-status-error-bg);
+  color: var(--color-status-error);
+}
+
+.rws-status-banner[hidden] {
+  display: none;
+}
+
+/* ==========================================================================
+   10. HUB COMPONENTS (Resource Cards, Grade Tabs, Document Row, Password Panel)
+   ========================================================================== */
+.rws-grade-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  border-bottom: 2px solid var(--color-warm-paper-border);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.rws-grade-tab {
+  min-height: var(--touch-target-min);
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--color-forest);
+  background: transparent;
+  color: var(--color-forest-dark);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rws-grade-tab[aria-selected="true"] {
+  background: var(--color-forest);
+  color: var(--color-warm-paper);
+}
+
+.rws-doc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-warm-paper-elevated);
+  border: 1px solid var(--color-warm-paper-border);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-xs);
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   11. GLOBAL FOOTER (FR-2)
+   ========================================================================== */
+.rws-footer {
+  background-color: var(--color-forest-dark);
+  color: var(--color-warm-paper);
+  padding-block: var(--space-3xl) var(--space-xl);
+  margin-top: var(--space-3xl);
+}
+
+.rws-footer__grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+  gap: var(--space-xl);
+  padding-bottom: var(--space-2xl);
+  border-bottom: 1px solid rgba(244, 239, 228, 0.18);
+}
+
+.rws-footer h3,
+.rws-footer h4 {
+  color: var(--color-warm-paper);
+  font-size: 1.25rem;
+  margin-bottom: var(--space-sm);
+}
+
+.rws-footer p {
+  color: rgba(244, 239, 228, 0.84);
+  font-size: var(--text-sm);
+}
+
+.rws-footer__list {
+  list-style: none;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.rws-footer__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: rgba(244, 239, 228, 0.9);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.rws-footer__link:hover {
+  color: var(--color-ochre);
+  text-decoration: underline;
+}
+
+.rws-footer__bottom {
+  padding-top: var(--space-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  font-size: var(--text-xs);
+  color: rgba(244, 239, 228, 0.75);
+}
+
+@media (max-width: 900px) {
+  .rws-footer__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .rws-footer__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   12. MOCKUP-FAITHFUL HOME PAGE SECTIONS (Page Concept 1 — Exact Fidelity)
+   ========================================================================== */
+
+/* Official RISE Logo Wordmark */
+.rws-wordmark {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--color-forest-dark);
+  line-height: 1;
+  padding: 0.15rem 0;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.rws-wordmark:hover {
+  opacity: 0.88;
+}
+
+.rws-wordmark__logo {
+  height: 42px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.rws-header__tagline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.rws-header__leaf {
+  width: 36px;
+  height: auto;
+  display: block;
+  flex-shrink: 0;
+}
+
+.rws-header__script {
+  font-family: var(--font-script);
+  font-size: 0.92rem;
+  line-height: 1.05;
+  color: #5C6B5E;
+  white-space: nowrap;
+}
+
+@media (max-width: 1260px) {
+  .rws-header__tagline {
+    display: none;
+  }
+}
+
+/* Full-Bleed Scenic Hero Banner (Childhood, fully lived.) */
+.rws-scenic-hero {
+  position: relative;
+  width: 100%;
+  min-height: 540px;
+  background-color: #364838;
+  background-size: cover;
+  background-position: center center;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.rws-scenic-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(24, 36, 26, 0.52) 0%,
+    rgba(24, 36, 26, 0.28) 44%,
+    rgba(24, 36, 26, 0.02) 70%
+  );
+  pointer-events: none;
+}
+
+.rws-scenic-hero__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: 4.5rem var(--space-lg);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.rws-scenic-hero__content {
+  max-width: 500px;
+  color: #FAF7F0;
+}
+
+.rws-scenic-hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 6vw, 4.9rem);
+  font-weight: 500;
+  line-height: 0.96;
+  color: #FAF7F0;
+  margin-bottom: 1.15rem;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.28);
+}
+
+.rws-scenic-hero__subtitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: rgba(250, 247, 240, 0.96);
+  margin-bottom: 1.75rem;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.28);
+}
+
+.rws-scenic-hero__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.rws-btn--hero-primary {
+  background-color: rgba(45, 68, 52, 0.92);
+  color: #FAF7F0;
+  border: 1.5px solid rgba(250, 247, 240, 0.55);
+  border-radius: 8px;
+  padding: 0.65rem 1.35rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.rws-btn--hero-primary:hover {
+  background-color: var(--color-forest-dark);
+  color: #FAF7F0;
+  border-color: #FAF7F0;
+}
+
+.rws-btn--hero-outline {
+  background-color: rgba(25, 36, 28, 0.25);
+  backdrop-filter: blur(4px);
+  color: #FAF7F0;
+  border: 1.5px solid rgba(250, 247, 240, 0.78);
+  border-radius: 8px;
+  padding: 0.65rem 1.35rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.rws-btn--hero-outline:hover {
+  background-color: rgba(250, 247, 240, 0.2);
+  color: #FAF7F0;
+}
+
+.rws-scenic-hero__FloatingNote {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1.65;
+  text-transform: uppercase;
+  color: #36453B;
+  text-align: left;
+  padding-top: 0.25rem;
+}
+
+.rws-scenic-hero__FloatingNote::after {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 1px;
+  background-color: #36453B;
+  margin-top: 0.45rem;
+}
+
+/* Section 2: "A school rooted in life." with Botanical Accents */
+.rws-rooted-intro {
+  position: relative;
+  padding: 3.25rem 0 2.5rem;
+  overflow: hidden;
+}
+
+.rws-rooted-intro__leaf-left {
+  position: absolute;
+  left: 0;
+  top: 0.25rem;
+  width: 145px;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.rws-rooted-intro__grid {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-lg);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2.5rem;
+  padding-left: 11rem;
+}
+
+.rws-rooted-intro__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 3.5vw, 2.9rem);
+  font-weight: 500;
+  color: #2B392E;
+  margin-bottom: 0.65rem;
+}
+
+.rws-rooted-intro__text {
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: #3E4C41;
+  max-width: 58ch;
+}
+
+.rws-rooted-intro__aside {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.rws-rooted-intro__sprig {
+  width: 120px;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+
+.rws-caps-note {
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.75;
+  text-transform: uppercase;
+  color: #4A5A4E;
+}
+
+.rws-caps-note::after {
+  content: "";
+  display: block;
+  width: 26px;
+  height: 1px;
+  background: #4A5A4E;
+  margin-top: 0.45rem;
+}
+
+/* Section 3: 3-Column Image Overlay Cards (Head, Heart, Hands) */
+.rws-triad-photos {
+  padding-block: 0.5rem 2.75rem;
+}
+
+.rws-triad-photos__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.15rem;
+}
+
+.rws-photo-card {
+  position: relative;
+  border-radius: 3px;
+  overflow: hidden;
+  aspect-ratio: 311 / 200;
+  background-color: #3A342B;
+  text-decoration: none;
+  display: block;
+}
+
+.rws-photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.rws-photo-card:hover img {
+  transform: scale(1.03);
+}
+
+.rws-photo-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 18, 15, 0.0) 38%,
+    rgba(20, 18, 15, 0.68) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.35rem 1.4rem;
+  color: #FAF7F0;
+}
+
+.rws-photo-card__title {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 500;
+  line-height: 1.05;
+  color: #FAF7F0;
+  margin-bottom: 0.25rem;
+}
+
+.rws-photo-card__sub {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.45;
+  text-transform: uppercase;
+  color: rgba(250, 247, 240, 0.92);
+}
+
+/* Section 4: "The classroom has no walls." */
+.rws-no-walls {
+  padding-block: 1.25rem 2.75rem;
+}
+
+.rws-no-walls__grid {
+  display: grid;
+  grid-template-columns: 0.34fr 0.66fr;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+.rws-editorial-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.1vw, 2.65rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: #2B392E;
+  margin-bottom: 1rem;
+}
+
+.rws-editorial-rule {
+  width: 34px;
+  height: 1.5px;
+  background-color: #405747;
+  border: none;
+  margin-bottom: 1.1rem;
+}
+
+.rws-editorial-copy {
+  font-size: 1rem;
+  line-height: 1.62;
+  color: #3E4C41;
+}
+
+.rws-no-walls__media img,
+.rws-relationship__media img {
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+  object-fit: cover;
+}
+
+/* Section 5: "Learning begins with relationship." */
+.rws-relationship {
+  position: relative;
+  padding-block: 1rem 2.75rem;
+  overflow: hidden;
+}
+
+.rws-relationship__grid {
+  display: grid;
+  grid-template-columns: 0.47fr 0.53fr;
+  gap: 2.75rem;
+  align-items: center;
+}
+
+.rws-relationship__content {
+  padding-right: 7rem;
+}
+
+.rws-relationship__leaf-right {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  width: 155px;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* Section 6: 6-Tile Horizontal Community & Nature Strip */
+.rws-mosaic-strip {
+  padding-block: 0.5rem 1.5rem;
+}
+
+.rws-mosaic-strip__grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.65rem;
+  align-items: stretch;
+}
+
+.rws-mosaic-tile {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 2px;
+  position: relative;
+  background-color: #9BA892;
+}
+
+.rws-mosaic-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rws-mosaic-tile--quote {
+  background: linear-gradient(135deg, #AAB6A2 0%, #8E9D86 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.15rem 1.25rem;
+  color: #364439;
+}
+
+.rws-mosaic-tile__script {
+  font-family: var(--font-script);
+  font-size: 1.35rem;
+  line-height: 1.22;
+  color: #334136;
+}
+
+.rws-mosaic-tile__script::after {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: #334136;
+  margin-top: 0.55rem;
+}
+
+/* Section 7: Dusty Rose Watercolor Banner ("Come experience RISE.") */
+.rws-experience-banner {
+  position: relative;
+  background: linear-gradient(90deg, #DFB3A7 0%, #E7C2B7 50%, #D9ACA0 100%);
+  padding: 3.1rem 1.5rem;
+  margin-top: 0.75rem;
+  overflow: hidden;
+  text-align: center;
+}
+
+.rws-experience-banner__hibiscus {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 100%;
+  width: auto;
+  max-width: 240px;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.rws-experience-banner__mountains {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  width: auto;
+  max-width: 340px;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.rws-experience-banner__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.rws-experience-banner__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 3.5vw, 2.85rem);
+  font-weight: 500;
+  color: #2B2623;
+  margin-bottom: 0.35rem;
+}
+
+.rws-experience-banner__sub {
+  font-size: 1.02rem;
+  color: #3D3531;
+  margin-inline: auto;
+  margin-bottom: 1.4rem;
+}
+
+.rws-experience-banner__actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.35rem;
+  flex-wrap: wrap;
+}
+
+.rws-glimpse-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: transparent;
+  border: none;
+  color: #2B2623;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  min-height: var(--touch-target-min);
+  padding: 0.35rem 0.5rem;
+}
+
+.rws-glimpse-btn__circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid #3D3531;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 960px) {
+  .rws-rooted-intro__grid {
+    grid-template-columns: 1fr;
+    padding-left: var(--space-lg);
+  }
+  .rws-rooted-intro__leaf-left,
+  .rws-relationship__leaf-right,
+  .rws-experience-banner__hibiscus,
+  .rws-experience-banner__mountains {
+    opacity: 0.22;
+  }
+  .rws-triad-photos__grid {
+    grid-template-columns: 1fr;
+  }
+  .rws-no-walls__grid,
+  .rws-relationship__grid {
+    grid-template-columns: 1fr;
+  }
+  .rws-relationship__content {
+    padding-right: 0;
+  }
+  .rws-mosaic-strip__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ==========================================================================
+   13. LIVING MICRO-INTERACTIONS, ROLLOVERS, SCROLL REVEAL & LIGHTBOX
+   (Automatically disabled when prefers-reduced-motion: reduce is active)
+   ========================================================================== */
+
+/* Keyframes */
+@keyframes rwsHeroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rwsBreezeSway {
+  0%, 100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  50% {
+    transform: rotate(2.2deg) translateY(-4px);
+  }
+}
+
+@keyframes rwsPulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(64, 87, 71, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(64, 87, 71, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(64, 87, 71, 0);
+  }
+}
+
+/* 1. Scroll Reveal Animation Classes (Triggered by IntersectionObserver in main.js) */
+.rws-reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.rws-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.rws-reveal-delay-1 { transition-delay: 0.1s; }
+.rws-reveal-delay-2 { transition-delay: 0.2s; }
+.rws-reveal-delay-3 { transition-delay: 0.3s; }
+
+/* Animated Editorial Divider Line */
+.rws-editorial-rule {
+  width: 34px;
+  height: 2px;
+  background-color: #405747;
+  border: none;
+  margin-bottom: 1.1rem;
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+}
+
+.rws-no-walls:hover .rws-editorial-rule,
+.rws-relationship:hover .rws-editorial-rule {
+  width: 68px;
+  background-color: var(--color-terracotta);
+}
+
+/* 2. Navigation Underline Slide & Button Arrow Glide */
+.rws-nav__link {
+  position: relative;
+}
+
+.rws-nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0.55rem;
+  right: 0.55rem;
+  bottom: 0.32rem;
+  height: 1.5px;
+  background-color: var(--color-forest);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rws-nav__link:hover::after,
+.rws-nav__link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.rws-btn {
+  transition: background-color 0.24s ease,
+              color 0.24s ease,
+              border-color 0.24s ease,
+              transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.24s ease;
+}
+
+.rws-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(35, 48, 38, 0.18);
+}
+
+.rws-btn [aria-hidden="true"] {
+  display: inline-block;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rws-btn:hover [aria-hidden="true"] {
+  transform: translateX(4px);
+}
+
+/* 3. Scenic Hero Staggered Entrance & Subtle Background Drift */
+.rws-scenic-hero__title {
+  animation: rwsHeroEnter 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.rws-scenic-hero__subtitle {
+  animation: rwsHeroEnter 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+.rws-scenic-hero__buttons {
+  animation: rwsHeroEnter 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+/* Botanical Leaf Gentle Breeze Sway */
+.rws-rooted-intro__leaf-left,
+.rws-rooted-intro__sprig,
+.rws-relationship__leaf-right,
+.rws-header__leaf {
+  animation: rwsBreezeSway 7s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.rws-rooted-intro__sprig {
+  animation-delay: -2.5s;
+}
+
+.rws-relationship__leaf-right {
+  animation-delay: -4s;
+}
+
+/* 4. Enhanced Rollover on Head, Heart, Hands Cards */
+.rws-photo-card {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  aspect-ratio: 311 / 205;
+  background-color: #3A342B;
+  text-decoration: none;
+  display: block;
+  box-shadow: 0 8px 24px rgba(35, 48, 38, 0.1);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rws-photo-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  z-index: 3;
+  background-color: var(--color-ochre);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rws-photo-card--head::before { background-color: var(--color-muted-blue); }
+.rws-photo-card--heart::before { background-color: var(--color-terracotta); }
+.rws-photo-card--hands::before { background-color: var(--color-sage); }
+
+.rws-photo-card:hover,
+.rws-photo-card:focus-visible {
+  transform: translateY(-7px);
+  box-shadow: 0 20px 38px rgba(35, 48, 38, 0.22);
+}
+
+.rws-photo-card:hover::before,
+.rws-photo-card:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.rws-photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.45s ease;
+}
+
+.rws-photo-card:hover img,
+.rws-photo-card:focus-visible img {
+  transform: scale(1.07);
+  filter: brightness(0.92);
+}
+
+.rws-photo-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 18, 15, 0.0) 25%,
+    rgba(20, 18, 15, 0.55) 68%,
+    rgba(20, 18, 15, 0.86) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.35rem 1.4rem;
+  color: #FAF7F0;
+  transition: background 0.38s ease;
+}
+
+.rws-photo-card__more {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: rgba(250, 247, 240, 0.94);
+  margin-top: 0;
+  transition: max-height 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.32s ease,
+              margin-top 0.32s ease;
+}
+
+.rws-photo-card:hover .rws-photo-card__more,
+.rws-photo-card:focus-visible .rws-photo-card__more {
+  max-height: 125px;
+  opacity: 1;
+  margin-top: 0.55rem;
+}
+
+.rws-photo-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ochre);
+  margin-top: 0.4rem;
+}
+
+/* 5. Interactive Editorial Photo Frames (No Walls & Relationship) */
+.rws-interactive-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 10px 28px rgba(35, 48, 38, 0.1);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.4s ease;
+}
+
+.rws-interactive-frame:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 38px rgba(35, 48, 38, 0.18);
+}
+
+.rws-interactive-frame img {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rws-interactive-frame:hover img {
+  transform: scale(1.045);
+}
+
+.rws-interactive-frame__badge {
+  position: absolute;
+  bottom: 0.85rem;
+  right: 0.85rem;
+  background: rgba(244, 239, 228, 0.94);
+  backdrop-filter: blur(6px);
+  color: var(--color-forest-dark);
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+
+.rws-interactive-frame:hover .rws-interactive-frame__badge {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 6. 6-Tile Mosaic Strip Hover Lift, Caption & Lightbox Trigger */
+.rws-mosaic-tile {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.32s ease;
+  cursor: pointer;
+}
+
+.rws-mosaic-tile:hover,
+.rws-mosaic-tile:focus-visible {
+  transform: translateY(-5px) scale(1.025);
+  z-index: 4;
+  box-shadow: 0 14px 28px rgba(35, 48, 38, 0.22);
+}
+
+.rws-mosaic-tile img {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rws-mosaic-tile:hover img {
+  transform: scale(1.08);
+}
+
+.rws-mosaic-tile__label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.45rem 0.65rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(24, 36, 26, 0.84) 100%);
+  color: #FAF7F0;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.rws-mosaic-tile:hover .rws-mosaic-tile__label,
+.rws-mosaic-tile:focus-visible .rws-mosaic-tile__label {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.rws-mosaic-tile--quote {
+  cursor: default;
+}
+
+.rws-mosaic-tile--quote:hover .rws-mosaic-tile__script {
+  transform: scale(1.04) rotate(-1deg);
+  transition: transform 0.3s ease;
+}
+
+/* 7. Dusty Rose Banner Play Button Pulse & Hover */
+.rws-glimpse-btn__circle {
+  animation: rwsPulseRing 2.4s infinite;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.rws-glimpse-btn:hover .rws-glimpse-btn__circle {
+  background-color: var(--color-forest);
+  border-color: var(--color-forest);
+  color: var(--color-warm-paper);
+  transform: scale(1.1);
+}
+
+/* 4-Step Conversion Journey Nav Step Number & Guided Journey Bridge */
+.rws-nav__step {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--color-terracotta);
+  margin-right: 0.35rem;
+  opacity: 0.9;
+}
+
+.rws-journey-bridge {
+  background-color: var(--color-warm-paper-elevated);
+  border-top: 1px solid var(--color-warm-paper-border);
+  border-bottom: 1px solid var(--color-warm-paper-border);
+  padding: 2.25rem 1.5rem;
+}
+
+.rws-journey-bridge__inner {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.rws-journey-bridge__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.rws-journey-bridge__steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.85rem;
+}
+
+.rws-journey-step {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.1rem 1.2rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-warm-paper);
+  border: 1.5px solid var(--color-warm-paper-border);
+  text-decoration: none;
+  color: var(--color-ink);
+  min-height: 112px;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.rws-journey-step:hover,
+.rws-journey-step:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--color-forest);
+  box-shadow: var(--shadow-soft);
+}
+
+.rws-journey-step.is-active {
+  border-color: var(--color-forest);
+  border-left: 5px solid var(--color-forest);
+  background-color: #FAF6EC;
+}
+
+.rws-journey-step.is-next {
+  border-color: var(--color-terracotta);
+  border-left: 5px solid var(--color-terracotta);
+  background-color: #FAF6EC;
+}
+
+.rws-journey-step__num {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-terracotta);
+  margin-bottom: 0.25rem;
+}
+
+.rws-journey-step__title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--color-forest-dark);
+  line-height: 1.15;
+}
+
+.rws-journey-step__meta {
+  font-size: 0.82rem;
+  color: var(--color-ink-muted);
+  margin-top: 0.35rem;
+}
+
+.rws-inline-fact-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-warm-paper-elevated);
+  border-left: 3.5px solid var(--color-sage);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--color-forest-dark);
+}
+
+.rws-photo-card.is-expanded .rws-photo-card__more {
+  max-height: 125px;
+  opacity: 1;
+  margin-top: 0.55rem;
+}
+
+/* Step 3 Sub-Navigation Pills (Community & Festivals <-> Our Teachers) */
+.rws-subnav-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.35rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-warm-paper-elevated);
+  border: 1.5px solid var(--color-warm-paper-border);
+  margin-block: var(--space-md);
+}
+
+.rws-subnav-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.45rem 1.2rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--color-forest-dark);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.rws-subnav-pill[aria-current="page"] {
+  background-color: var(--color-forest);
+  color: var(--color-warm-paper);
+}
+
+/* 8-Year Waldorf Progression Grid (Step 01: /waldorf-education/) */
+.rws-progression-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.rws-progression-card {
+  background: var(--color-warm-paper-elevated);
+  border: 1.5px solid var(--color-warm-paper-border);
+  border-top: 5px solid var(--color-forest);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.rws-progression-card--future {
+  border-top-color: var(--color-muted-blue);
+  background: rgba(250, 246, 236, 0.72);
+  border-style: dashed;
+  border-top-style: solid;
+}
+
+/* 5-Part Vertical Day Narrative (Step 02: /programs/) */
+.rws-rhythm-steps {
+  display: grid;
+  gap: var(--space-2xl);
+  margin-top: var(--space-xl);
+}
+
+.rws-rhythm-step {
+  display: grid;
+  grid-template-columns: 90px 1fr 0.85fr;
+  gap: var(--space-xl);
+  align-items: center;
+  padding: var(--space-xl);
+  background: var(--color-warm-paper-elevated);
+  border: 1px solid var(--color-warm-paper-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.rws-rhythm-step__num {
+  font-family: var(--font-display);
+  font-size: 3.25rem;
+  font-weight: 700;
+  color: var(--color-terracotta);
+  line-height: 1;
+}
+
+/* Mobile-Readable Tuition Tables & Cards (Step 04: /admissions-tuition/) */
+.rws-tuition-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+.rws-tuition-card {
+  background: var(--color-warm-paper-elevated);
+  border: 1.5px solid var(--color-warm-paper-border);
+  border-top: 5px solid var(--color-forest);
+  border-radius: var(--radius-md);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-card);
+}
+
+.rws-tuition-amount {
+  font-family: var(--font-display);
+  font-size: 2.35rem;
+  font-weight: 700;
+  color: var(--color-forest-dark);
+  line-height: 1.1;
+  margin-block: 0.35rem;
+}
+
+/* Protected Hubs Layout & Topbar (/parents-hub/ & /teachers-hub/) */
+.rws-hub-topbar {
+  background-color: var(--color-forest-dark);
+  color: var(--color-warm-paper);
+  padding: 0.65rem 1.5rem;
+  border-bottom: 2px solid var(--color-ochre);
+}
+
+.rws-hub-topbar__inner {
+  max-width: 1380px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.rws-hub-layout {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: var(--space-2xl);
+  align-items: start;
+  margin-top: var(--space-xl);
+}
+
+.rws-hub-sidebar {
+  position: sticky;
+  top: 5.5rem;
+  background: var(--color-warm-paper-elevated);
+  border: 1px solid var(--color-warm-paper-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+}
+
+.rws-hub-sidebar__list {
+  list-style: none;
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+}
+
+.rws-hub-sidebar__link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-sm);
+  color: var(--color-forest-dark);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.rws-hub-sidebar__link:hover {
+  background-color: var(--color-sage-tint);
+}
+
+@media (max-width: 960px) {
+  .rws-progression-grid {
+    grid-template-columns: 1fr;
+  }
+  .rws-rhythm-step {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+  .rws-hub-layout {
+    grid-template-columns: 1fr;
+  }
+  .rws-hub-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 960px) {
+  .rws-journey-bridge__steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 540px) {
+  .rws-journey-bridge__steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 8. Photo Lightbox Modal (For inspecting community tiles up close) */
+.rws-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(24, 34, 26, 0.86);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: var(--space-lg);
+}
+
+.rws-lightbox[hidden] {
+  display: none;
+}
+
+.rws-lightbox__dialog {
+  background: var(--color-warm-paper-elevated);
+  border-radius: var(--radius-md);
+  max-width: 720px;
+  width: 100%;
+  overflow: hidden;
+  box-shadow: var(--shadow-elevated);
+  border: 2px solid var(--color-ochre);
+}
+
+.rws-lightbox__dialog img {
+  width: 100%;
+  max-height: 70vh;
+  object-fit: cover;
+}
+
+.rws-lightbox__footer {
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+

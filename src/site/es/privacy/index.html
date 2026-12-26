@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es" data-page-key="privacy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad — Cuidado de Datos Familiares | RISE Waldorf School</title>
+  <meta name="description" content="Política de privacidad en lenguaje claro de RISE Waldorf School (crwaldorf.org): manejo de solicitudes de visita, telemetría sin cookies ni datos personales y almacenamiento propio en PostgreSQL." />
+  <link rel="canonical" href="https://crwaldorf.org/es/privacy/" />
+  <link rel="alternate" hreflang="en" href="https://crwaldorf.org/privacy/" />
+  <link rel="alternate" hreflang="es" href="https://crwaldorf.org/es/privacy/" />
+  <link rel="alternate" hreflang="x-default" href="https://crwaldorf.org/privacy/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles/tokens.css" />
+  <link rel="stylesheet" href="/styles/base.css" />
+  <link rel="stylesheet" href="/styles/components.css" />
+</head>
+<body>
+  <a href="#main-content" class="rws-skip-link">Saltar al contenido principal</a>
+
+  <header class="rws-header">
+    <div class="rws-header__inner">
+      <a href="/es/" class="rws-wordmark" aria-label="RISE Waldorf School — Inicio">
+        <img src="/assets/images/home/LogoRISE.png" width="90" height="50" alt="RISE Waldorf School" class="rws-wordmark__logo" />
+      </a>
+
+      <nav class="rws-nav" id="rws-primary-nav" aria-label="Navegación principal del recorrido de 4 pasos">
+        <ul class="rws-nav__list">
+          <li><a href="/es/" class="rws-nav__link">Inicio</a></li>
+          <li><a href="/es/waldorf-education/" class="rws-nav__link"><span class="rws-nav__step">01</span>Nuestro Enfoque</a></li>
+          <li><a href="/es/programs/" class="rws-nav__link"><span class="rws-nav__step">02</span>Un Día en RISE</a></li>
+          <li><a href="/es/rise-community/" class="rws-nav__link"><span class="rws-nav__step">03</span>Comunidad y Maestros</a></li>
+          <li><a href="/es/admissions-tuition/" class="rws-nav__link"><span class="rws-nav__step">04</span>Admisiones y Colegiatura</a></li>
+        </ul>
+        <div class="rws-nav__mobile-cta">
+          <a href="/es/visit/" class="rws-btn rws-btn--primary" style="width:100%;">Visitar la Escuela</a>
+        </div>
+      </nav>
+
+      <div class="rws-header__actions">
+        <a href="/es/visit/" class="rws-btn rws-btn--primary rws-header__cta-desktop">Visitar la Escuela</a>
+
+        <div class="rws-header__tagline" aria-hidden="true">
+          <img src="/assets/images/home/leaf-header-clean.png" width="36" height="42" alt="" class="rws-header__leaf" />
+          <div class="rws-header__script">
+            Niños<br />Comunidad<br />Un Mundo Más Hermoso
+          </div>
+        </div>
+
+        <div class="rws-lang-switch" role="group" aria-label="Selector de idioma">
+          <a href="/privacy/" class="rws-lang-switch__link" lang="en" data-lang-switch>EN</a>
+          <span class="rws-lang-switch__sep" aria-hidden="true">/</span>
+          <a href="/es/privacy/" class="rws-lang-switch__link" aria-current="true" lang="es" data-lang-switch>ES</a>
+        </div>
+
+        <button type="button" class="rws-menu-toggle" data-nav-toggle aria-expanded="false" aria-controls="rws-primary-nav">
+          <span>Menú</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="rws-section">
+      <div class="rws-container rws-container--narrow">
+        <span class="rws-eyebrow">Protección de Datos en Lenguaje Claro · Vigente 2026</span>
+        <h1>Política de Privacidad</h1>
+        <p class="rws-hero__lead">
+          Así como cuidamos el desarrollo sereno de los niños en el aula, RISE Waldorf School (<code>crwaldorf.org</code>) protege la privacidad digital de su familia sin rastreadores publicitarios, sin venta de datos y con almacenamiento propio en infraestructura de la escuela.
+        </p>
+
+        <div class="rws-card" style="margin-top: var(--space-xl);">
+          <div>
+            <h2>1. Datos que Recopilamos al Solicitar una Visita</h2>
+            <p>
+              Cuando usted envía nuestro formulario de Visitar la Escuela / Consulta (<code>/es/visit/</code> o una página de campaña), recopilamos únicamente los datos que usted ingresa para coordinar su visita al campus:
+            </p>
+            <ul style="margin: 0.75rem 0 1rem 1.25rem; display: grid; gap: 0.35rem;">
+              <li><strong>Campos obligatorios:</strong> Nombre de madre, padre o encargado, correo electrónico y fechas o época preferida de visita.</li>
+              <li><strong>Campos opcionales:</strong> Edad o grado aproximado de su hijo/a, preguntas o comentarios para nuestro círculo de admisiones y una casilla de consentimiento explícito si desea recibir boletines estacionales.</li>
+              <li><strong>Atribución de primer contacto:</strong> Si llegó mediante un enlace de difusión escolar, nuestro navegador guarda temporalmente en <code>sessionStorage</code> los parámetros de campaña (<code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>) y la primera página visitada para saber qué canales comunitarios ayudan a las familias a encontrarnos.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rws-card" style="margin-top: var(--space-lg);">
+          <div>
+            <h2>2. Telemetría Sin Cookies y Cero Datos Personales (Zero-PII)</h2>
+            <p>
+              Nuestro sitio público no instala píxeles publicitarios de terceros, cookies de perfilamiento conductual ni rastreadores entre sitios. Por ello, su lectura nunca será interrumpida por avisos invasivos de cookies comerciales.
+            </p>
+            <p>
+              La medición agregada del recorrido web opera sin cookies y sin información personal identificable (Zero-PII): no almacenamos direcciones IP completas ni huellas digitales del dispositivo. Las únicas cookies técnicas de <code>crwaldorf.org</code> son cookies de sesión <code>HttpOnly; Secure; SameSite=Lax</code> que se activan únicamente cuando una familia o docente actual desbloquea el <strong>Parents Hub</strong> o el <strong>Teachers Hub</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="rws-card" style="margin-top: var(--space-lg);">
+          <div>
+            <h2>3. Almacenamiento en PostgreSQL Propio (Coolify) y Retención</h2>
+            <p>
+              Todas las solicitudes de visita y comentarios de los portales comunitarios se guardan primero en nuestra base de datos <strong>PostgreSQL</strong> administrada por la escuela en nuestra infraestructura dedicada de <strong>Coolify</strong> antes de enviar cualquier notificación por correo.
+            </p>
+            <ul style="margin: 0.75rem 0 1rem 1.25rem; display: grid; gap: 0.35rem;">
+              <li><strong>Plazo de conservación:</strong> Conservamos los registros de consultas de admisión hasta por <strong>24 meses</strong> para acompañar los ciclos anuales de matrícula, salvo que usted solicite su eliminación anticipada.</li>
+              <li><strong>Cero venta o cesión a terceros:</strong> Jamás vendemos, alquilamos ni intercambiamos datos de contacto familiar con terceros.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rws-card" style="margin-top: var(--space-lg);">
+          <div>
+            <h2>4. Sus Derechos y Contacto Directo</h2>
+            <p>
+              En cualquier momento puede solicitar una copia de los datos que haya compartido con RISE Waldorf School, actualizar su información, cancelar su suscripción a boletines opcionales o pedir la eliminación definitiva de su registro.
+            </p>
+            <p>
+              <strong>Contacto de Privacidad y Protección de Datos:</strong> <a href="mailto:privacy@crwaldorf.org"><strong>privacy@crwaldorf.org</strong></a> (o escriba a admisiones en <a href="mailto:admissions@crwaldorf.org">admissions@crwaldorf.org</a> · Santa Elena de General Viejo, Pérez Zeledón, Costa Rica).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rws-footer" style="margin-top: 0;">
+    <div class="rws-container">
+      <div class="rws-footer__grid">
+        <div>
+          <h3 data-slot="site_config.school_name">RISE Waldorf School</h3>
+          <p data-slot="site_config.location">Santa Elena de General Viejo, Pérez Zeledón, Costa Rica</p>
+          <p style="margin-top: var(--space-xs); color: rgba(244,239,228,0.75);">
+            Centro de Aprendizaje Sostenido por la Comunidad · Primera Infancia (Kínder) y Grados 1–6 · Progresión Waldorf de 8 Años
+          </p>
+        </div>
+
+        <div>
+          <h4>Recorrido de 4 Pasos</h4>
+          <ul class="rws-footer__list">
+            <li><a href="/es/waldorf-education/" class="rws-footer__link">01 · Nuestro Enfoque (Waldorf)</a></li>
+            <li><a href="/es/programs/" class="rws-footer__link">02 · Un Día en RISE (Programas)</a></li>
+            <li><a href="/es/rise-community/" class="rws-footer__link">03 · Comunidad y Festivales</a></li>
+            <li><a href="/es/our-teachers/" class="rws-footer__link">03b · Nuestros Maestros</a></li>
+            <li><a href="/es/admissions-tuition/" class="rws-footer__link">04 · Admisiones y Colegiatura</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Comunidad y Portales</h4>
+          <ul class="rws-footer__list">
+            <li><a href="/es/visit/" class="rws-footer__link"><strong>Visitar la Escuela</strong></a></li>
+            <li><a href="/es/news/" class="rws-footer__link">Noticias y Eventos</a></li>
+            <li><a href="/es/work-with-us/" class="rws-footer__link">Trabaje con Nosotros</a></li>
+            <li><a href="/es/parents-hub/" class="rws-footer__link">Parents Hub</a></li>
+            <li><a href="/es/teachers-hub/" class="rws-footer__link">Teachers Hub</a></li>
+            <li><a href="/es/privacy/" class="rws-footer__link" aria-current="page">Privacidad</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contacto y Horario</h4>
+          <p><a href="mailto:admissions@crwaldorf.org" class="rws-footer__link">admissions@crwaldorf.org</a></p>
+          <p>Lunes a viernes, 8:00 a. m. – 2:00 p. m.</p>
+          <p>Santa Elena, Pérez Zeledón, Costa Rica</p>
+          <div style="margin-top: var(--space-sm);">
+            <a href="/es/visit/" class="rws-btn rws-btn--light" style="border-radius: 8px; padding: 0.5rem 1.1rem; font-size: 0.9rem;">Visitar la Escuela &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="rws-footer__bottom">
+        <span>&copy; 2026 RISE Waldorf School (crwaldorf.org). Todos los derechos reservados.</span>
+        <span>Idioma: <a href="/privacy/" class="rws-footer__link" style="min-height:auto;">English</a> · <a href="/es/privacy/" class="rws-footer__link" style="min-height:auto;">Español</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/scripts/main.js" defer></script>
+</body>
+</html>

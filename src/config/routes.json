@@ -1,0 +1,117 @@
+{
+  "locales": ["en", "es"],
+  "default_locale": "en",
+  "conversion_journey": [
+    {
+      "step": 1,
+      "page_key": "waldorf-education",
+      "label": { "en": "Our Approach", "es": "Nuestro Enfoque" },
+      "sub": { "en": "Head, Heart & Hands · 8-Year Arc", "es": "Cabeza, Corazón y Manos · 8 Años" }
+    },
+    {
+      "step": 2,
+      "page_key": "programs",
+      "label": { "en": "A Day at RISE", "es": "Un Día en RISE" },
+      "sub": { "en": "8:00 a.m. – 2:00 p.m. Daily Rhythm", "es": "Ritmo Diario 8:00 a. m. – 2:00 p. m." }
+    },
+    {
+      "step": 3,
+      "page_key": "rise-community",
+      "companion_page_key": "our-teachers",
+      "label": { "en": "Community & Teachers", "es": "Comunidad y Maestros" },
+      "sub": { "en": "Festivals, Families & Local Mentors", "es": "Festivales, Familias y Maestros" }
+    },
+    {
+      "step": 4,
+      "page_key": "admissions-tuition",
+      "label": { "en": "Admissions & Tuition", "es": "Admisiones y Colegiatura" },
+      "sub": { "en": "3-Step Process, Tuition & FAQs", "es": "Proceso de 3 Pasos, Costos y Preguntas" }
+    }
+  ],
+  "pages": {
+    "home": {
+      "en": "/",
+      "es": "/es/",
+      "nav_group": "header_logo",
+      "indexable": true
+    },
+    "waldorf-education": {
+      "en": "/waldorf-education/",
+      "es": "/es/waldorf-education/",
+      "nav_group": "header",
+      "indexable": true
+    },
+    "programs": {
+      "en": "/programs/",
+      "es": "/es/programs/",
+      "nav_group": "header",
+      "indexable": true
+    },
+    "our-teachers": {
+      "en": "/our-teachers/",
+      "es": "/es/our-teachers/",
+      "nav_group": "header",
+      "indexable": true
+    },
+    "rise-community": {
+      "en": "/rise-community/",
+      "es": "/es/rise-community/",
+      "nav_group": "header",
+      "indexable": true
+    },
+    "admissions-tuition": {
+      "en": "/admissions-tuition/",
+      "es": "/es/admissions-tuition/",
+      "nav_group": "header",
+      "indexable": true
+    },
+    "news": {
+      "en": "/news/",
+      "es": "/es/news/",
+      "nav_group": "header",
+      "indexable": true
+    },
+    "visit": {
+      "en": "/visit/",
+      "es": "/es/visit/",
+      "nav_group": "header_cta",
+      "indexable": true
+    },
+    "work-with-us": {
+      "en": "/work-with-us/",
+      "es": "/es/work-with-us/",
+      "nav_group": "footer",
+      "indexable": true
+    },
+    "parents-hub": {
+      "en": "/parents-hub/",
+      "es": "/es/parents-hub/",
+      "nav_group": "footer",
+      "indexable": false
+    },
+    "teachers-hub": {
+      "en": "/teachers-hub/",
+      "es": "/es/teachers-hub/",
+      "nav_group": "footer",
+      "indexable": false
+    },
+    "privacy": {
+      "en": "/privacy/",
+      "es": "/es/privacy/",
+      "nav_group": "footer",
+      "indexable": true
+    },
+    "404": {
+      "en": "/404/",
+      "es": "/es/404/",
+      "nav_group": "shared",
+      "indexable": false
+    }
+  },
+  "legacy_redirects": [
+    { "source": "/about/", "target": "/#story", "status": 301 },
+    { "source": "/about-us/", "target": "/#story", "status": 301 },
+    { "source": "/lets-connect/", "target": "/visit/", "status": 301 },
+    { "source": "/our-school-2/", "target": "/", "status": 301 }
+  ]
+}

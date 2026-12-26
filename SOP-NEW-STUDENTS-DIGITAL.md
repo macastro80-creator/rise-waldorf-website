@@ -1,0 +1,176 @@
+# STANDARD OPERATING PROCEDURE
+
+**Incoming Student Applications, Campus Visits & Two-Day Trials**  
+*(Digital Admin Hub Process — RISE Waldorf School / `crwaldorf.org`)*
+
+| Field | Detail |
+| --- | --- |
+| **Document Version** | `v1.0 — Planning Baseline` |
+| **Last Updated** | `2026-12-26` |
+| **Status** | Aligned with Planning — Automatically updated as features are built |
+| **Source Baseline** | [SOP NEW STUDENTS.pdf](SOP%20NEW%20STUDENTS.pdf) (Director Amanda Easton) |
+| **Website / Admin Hub** | `https://crwaldorf.org` · Admin Hub: `/admin-hub/` |
+| **Director Calendly (45 min)** | `https://calendly.com/director-crwaldorf/45min` |
+| **Coordinator Contact** | Jakelin "Jaky" Jiron Arias · `jakelinj@crwaldorf.org` · `(506) 7011 7892` |
+
+> **Living Document Notice:** This SOP is the team-facing English reference for how incoming student inquiries, exploratory visits, and Two-Day Trials run inside the new **Admin Hub (`/admin-hub/`)**. As each feature is implemented, this document and the Change Log at the bottom are updated automatically.
+
+---
+
+## Purpose
+
+To ensure every incoming student inquiry, campus visit, and Two-Day Trial at RISE Waldorf School is handled consistently, communicated clearly, and prepared for by the appropriate staff—without relying on scattered spreadsheets, duplicate lists, or manual email reminders.
+
+---
+
+## Team Roles & Who Uses What
+
+| Team Member | Role | Access | Main Responsibilities in the New Process |
+| --- | --- | --- | --- |
+| **Amanda Easton** | Director | **Admin Hub (`/admin-hub/`)** | Reviews applications, conducts the 45-minute Calendly interview, approves visits & sets **Student Placement (grade)**, reads both Teacher Observation and Family Feedback, and makes 1-click post-visit / post-trial decisions. |
+| **Jakelin "Jaky" Jiron Arias** | School Coordinator | **Admin Hub (`/admin-hub/`)** | Coordinates Two-Day Trial dates (with automatic holiday & field-trip clash checks), oversees the **Pre-Trial & Day-of Visit Checklist**, reviews the Thursday Faculty Agenda digest, follows up with families if an invoice is unpaid, and confirms Kitchen & classroom readiness. |
+| **Anastasia** | Administration & Billing | **Admin Hub (`/admin-hub/`)** | Receives automated visit-approval alerts, sends the student visit/trial fee invoice, marks **`[ Invoice Sent ]`** in Admin Hub, and is automatically CC'd on Trial Confirmation and Post-Trial Family Feedback emails. |
+| **Justin** | Finance | **Admin Hub (`/admin-hub/`)** | Checks **`[ Payment Confirmed ]`** on the family's card in Admin Hub once the invoice is paid, so Jaky and Amanda see real-time payment status without chasing emails. |
+| **Classroom Teacher & Subject Teachers** | Faculty | **Automated Email / Tokenized Link** *(no Admin Hub login needed)* | Receive advance notice of the visiting student with a link to the student's profile summary, review the child's file before arrival, and complete the native **Teacher Observation Form** (`/trial/observation/?token=...`) on the day of the trial. |
+| **Kitchen Staff** | Meals & Hospitality | **Automated Alert / Coordinator Confirm** *(no Admin Hub login needed)* | Receive notice of the visiting student's dates with **allergies & dietary restrictions** clearly highlighted so snacks and lunches are prepared safely. |
+
+---
+
+## Two Supported Entry Paths
+
+Both entry paths are supported on `crwaldorf.org` (in **English** and **Spanish**) and feed directly into **Admin Hub → Section 1 (*Families & Children in Process*)**:
+
+- **Path A — Exploratory Campus Visit / RISE Community Lots (`/visit/` and `/es/visit/`):**
+  - Designed for local families or relocating families exploring RISE and the **15 remaining community lots** who want to start gently.
+  - Captures parent names, email, WhatsApp/phone, repeatable children (name + exact birth date), tentative visit date, and intentions (`Visit the school`, `Two-Day Trial`, `Explore RISE community lots`).
+  - Automatically calculates each child's age and estimated grade (or flags them as *Future Grade / Age Waitlist*), sends the **Immediate Welcome Email** (including the 4 steps & Amanda's Calendly link), and—if *Community Lots* is selected—routes the lead to `sales@risecostarica.com` in under 60 seconds.
+- **Path B — Direct Two-Day Trial Application (`/application/` and `/es/application/`):**
+  - Replaces the previous external application form and serves families ready to apply directly for the **Two-Day Trial (Experience Day Registration)**.
+  - Captures full pre-trial student details—including **allergies / dietary restrictions** and student background notes for teacher review—and saves directly into **Admin Hub → Section 1**.
+
+---
+
+## Standard First Contact Message (Automated Welcome Email)
+
+When a family submits `/visit/` or `/application/`, the system automatically sends the bilingual Welcome Email (replacing the manual First Contact template previously sent by Jaky):
+
+> Hello `NAME`,
+>
+> Thank you for reaching out and for your interest in Rise Waldorf School. You can learn more about our programs and philosophy on our website at `crwaldorf.org`.
+>
+> Below are the steps for our admissions process:
+> 1. **Online Application:** Complete the Experience Day / Trial Registration form at `crwaldorf.org/application/` *(if you haven't already)*.
+> 2. **Interview with Director Amanda Easton:** Schedule your 45-minute call using Amanda's Calendly link: `https://calendly.com/director-crwaldorf/45min`.
+> 3. **Two-Day Trial:** Once the interview is complete, you will receive an email with all the details to coordinate the two-day trial visit (snack and lunch are provided by the school).
+> 4. **Enrollment Process:** After the trial days, we will guide you through the final enrollment steps and documentation.
+>
+> Please let us know if you have any questions as you get started. We look forward to connecting with you!
+>
+> Best regards,  
+> **Jakelin Jiron Arias**  
+> Rise School Coordinator  
+> `jakelinj@crwaldorf.org` · `(506) 7011 7892`
+
+*(If the family checked "Explore RISE community lots", the Welcome Email and confirmation page also include a direct link to `www.risecostarica.com`.)*
+
+---
+
+## Step-by-Step Procedure (End-to-End)
+
+### Step 1 — Application / Inquiry Received *(Automated)*
+1. A family submits either **`/visit/`** (Path A) or **`/application/`** (Path B).
+2. The system creates the family record and child record(s) directly inside **Admin Hub → Section 1 (*Families & Children in Process*)**—replacing the *Potential Students* Google Sheet tab.
+3. Each child's age and estimated grade are calculated automatically against the school's configurable `Age Cutoff Date`.
+4. **Amanda** and **Jaky** receive an automated notification summarizing the family, child(ren), birth dates, intentions, and any allergies/background notes.
+
+### Step 2 — Director Review, Calendly Interview & Student Placement *(Amanda)*
+1. Amanda reviews the application summary in **Admin Hub → Section 1**.
+2. Parents book their 45-minute placement interview using Amanda's Calendly link: `https://calendly.com/director-crwaldorf/45min`.
+3. During/after the call, Amanda records inside the child's card in Admin Hub:
+   - **`[ Interview Completed ]`**
+   - **Student Placement** (approved grade / combined group, e.g., Kindergarten, Grades 1–2, Grades 3–4, Grades 5–6)
+   - **`[ Visit Approved ]`** *(or declines the visit, halting further reminders)*
+
+### Step 3 — Trial Date Selection, Field-Trip Check & Billing *(Jaky, Anastasia & Justin)*
+1. **Jaky** selects the Two-Day Trial dates (`trial_start_date` and `trial_end_date`) in Admin Hub.
+   - **Automatic Conflict Check:** Admin Hub checks those dates against **Section 5 (*School Calendar*)** and warns immediately if they overlap with a **holiday/recess** or a **field trip**.
+2. Once the visit is marked **`[ Visit Approved ]`**, **Anastasia** receives an automated alert to send the invoice for the student visit/application fee.
+   - After sending the invoice, Anastasia toggles **`[ Invoice Sent ]`** in Admin Hub.
+3. Once payment is received, **Justin** toggles **`[ Payment Confirmed ]`** in Admin Hub. *(Amanda, Jaky, and Anastasia all see the live paid badge immediately.)*
+
+### Step 4 — Pre-Trial Notifications & Family Trial Confirmation Email *(Automated + Jaky)*
+Once the interview is complete, grade is assigned, and trial dates are confirmed:
+1. **Admin Hub Calendar & Visiting Student List:** The visiting student is automatically listed on the **School Calendar** and inside the **Visiting Students view** in Admin Hub Section 1 (no separate office list needed).
+2. **Teacher Notifications:** The system notifies the **Classroom Teacher** and **Subject Teachers** with a direct link to the student's profile summary so they can review the child's file before the visit.
+3. **Family Trial Confirmation Email** *(automatically CC'd to **Anastasia**)* includes:
+   - Confirmation that RISE looks forward to welcoming the family and student.
+   - Amanda's Calendly link (if the appointment has not yet been scheduled).
+   - Classroom visit details, grade, arrival/departure times (`8:00 a.m. – 2:00 p.m.`), and dates.
+   - Reminder to bring a **water bottle**, **change of clothes**, etc.
+   - Information that **the school provides snack and lunch**.
+   - Reminder to double-check that any **allergies or dietary restrictions** are clearly listed.
+
+### Step 5 — Thursday Before the Visit *(Automated Digest + Jaky)*
+Every **Thursday** before a scheduled visit/trial:
+1. The system sends an automated **Thursday Faculty Agenda Digest** to **Jaky** and **Amanda** listing every visiting student scheduled for the following week: **student name, grade/classroom, visit dates, and confirmed no field-trip crossover**.
+2. The digest flags any visiting student whose **`[ Payment Confirmed ]`** toggle has **not** yet been checked by **Justin**.
+3. If payment has not yet been received, **Jaky** follows up with the family as needed.
+4. Jaky shares/posts the visiting student details onto the weekly Faculty Agenda so all teachers have advance notice.
+
+### Step 6 — Day Before the Visit *(Automated)*
+- The day before the scheduled visit/trial, the system automatically sends a warm **Reminder Email** to the family confirming RISE looks forward to seeing them on the scheduled date (with arrival time and water bottle / change of clothes reminder).
+
+### Step 7 — Day-of Visit Preparation Checklist & Kitchen Prep *(Inside `/admin-hub/`)*
+Before the student arrives, **Jaky** reviews the live **9-item Day-of Visit Preparation Checklist** on the student's card in Admin Hub:
+- [ ] Student is on the school calendar *(auto-checked when dates are set)*
+- [ ] Classroom teacher has reviewed the student's file
+- [ ] Student is on the office Visiting Student list *(auto-checked inside Admin Hub)*
+- [ ] Payment has been received *(synced live with Justin's `[ Payment Confirmed ]` toggle)*
+- [ ] Family has received the visit confirmation information *(auto-checked when sent)*
+- [ ] Amanda's interview/appointment with the family has been scheduled *(synced with interview check)*
+- [ ] **Kitchen has been notified** about the visiting student
+- [ ] **Allergies / dietary restrictions confirmed** *(highlighted directly on the card for Kitchen safety)*
+- [ ] Classroom materials needed for the student are ready
+
+On the day of the trial, the system automatically emails the **native Teacher Observation Form** link (`/trial/observation/?token=...`) to the classroom teacher. Responses save directly inside the child's card in Admin Hub.
+
+### Step 8 — Day After Visit Completion & Amanda's 1-Click Decision *(Automated + Amanda)*
+1. The day after the visit/trial finishes, the system automatically sends the **native Family Feedback Form** link (`/visit/feedback/?token=...`) to the family (**CC: Anastasia and Amanda**).
+   - Feedback saves directly inside the family/child card in Admin Hub (**Section 1** drawer and **Section 4** Feedback Inbox).
+   - If the family had *Community Lots* selected (or newly checks lot interest), `sales@risecostarica.com` is automatically notified.
+2. After **2:00 p.m.** (`14:15 America/Costa_Rica`, respecting the sacred `8:00 a.m. – 2:00 p.m.` teaching window), **Amanda** receives a proactive **1-click Post-Trial Decision Alert** by email (and pinned at the top of Admin Hub) with **both the Teacher Observation and Family Feedback** attached:
+   - **`[ ✅ Enroll ]`** — Moves the child into **Admin Hub → Section 2 (*Families & Children in School by Grade*)**.
+   - **`[ ⏳ Still in Conversation ]`** — Opens a single calendar date picker to schedule the next follow-up alert.
+   - **`[ 🚫 Family Declined ]`** or **`[ 🛑 School Declined ]`** — Archives the record with that reason, stops all future admissions alerts/letters, and notifies `sales@risecostarica.com` if lot interest was selected.
+
+*(Note: For Path A exploratory campus visits that happen before a Two-Day Trial, Amanda receives an equivalent post-2:00 p.m. 1-click visit confirmation alert: `[ Yes, they visited ]`, `[ Not yet / Rescheduled ]`, or `[ No-show ]`, which automatically sends the post-visit email with Family Feedback and invites them to schedule their Two-Day Trial.)*
+
+### Step 9 — Enrollment Process *(v1 Scope — Pending Final Documentation)*
+- In **v1**, clicking **`[ ✅ Enroll ]`** transitions the family and child cleanly into **Admin Hub → Section 2 (*Families & Children in School by Grade*)**, assigning the child to their active grade/combined group.
+- Final enrollment paperwork, contracts, and documentation checklists *(marked `"Enrollment process ?"` in the original SOP)* will be added to this section once Amanda and the team finalize those requirements.
+
+---
+
+## Before vs. After Tooling Summary
+
+| Original Manual Step / Tool | New Digital Process |
+| --- | --- |
+| Manual First Contact email (`Jaky`) | **Automated Welcome Email** sent upon `/visit/` or `/application/` submit |
+| External `crwaldorf.org/application/` | **Native bilingual `/application/`** (`/es/application/`) saving directly to Admin Hub |
+| Amanda's 45-min Calendly call | **Kept as-is:** `https://calendly.com/director-crwaldorf/45min` |
+| Google Sheet *Potential Students* & *Trial students* tabs | **Replaced by Admin Hub Section 1** (`Families & Children in Process`) |
+| Separate office *Visiting Student list* | **Replaced by Admin Hub Section 1** Visiting Students view |
+| Manual invoice/payment email checks (`Anastasia` & `Justin`) | **Admin Hub toggles:** `[ Invoice Sent ]` (Anastasia) & `[ Payment Confirmed ]` (Justin) |
+| Manual field-trip crossover check | **Automatic School Calendar clash check** (`holiday_break` & `field_trip`) |
+| Manual Trial Confirmation, Thursday check & Day-Before reminder | **Automated bilingual emails & Thursday Faculty Agenda digest** |
+| External Teacher Observation Google Form | **Native tokenized `/trial/observation/?token=...`** saved onto child's card |
+| External Family Feedback Google Form | **Native tokenized `/visit/feedback/?token=...`** saved onto family's card |
+
+---
+
+## Automated Change Log
+
+| Date | Version | Change Summary |
+| --- | --- | --- |
+| `2026-12-26` | `v1.0 — Planning Baseline` | Created living English SOP integrating [SOP NEW STUDENTS.pdf](SOP%20NEW%20STUDENTS.pdf) with the RISE Waldorf Digital Book & Admin Hub plan (dual entry paths `/visit/` & `/application/`, native Teacher Observation & Family Feedback forms, Pre-Trial & Day-of Visit Checklists, field-trip clash detection, Thursday digest, Day-Before reminder, team Admin Hub accounts for Amanda, Jaky, Anastasia & Justin, and deferred final enrollment paperwork note). |
+| `2026-12-26` | `v1.1 — Work Plan Added` | Added explicit backlog Stories **2.4** (Native `/application/`, allergies/dietary capture & Amanda Calendly handoff) and **3.5** (Team Admin Hub accounts, Pre-Trial & Day-of Checklists, `field_trip` clash warnings, automated Trial emails & native `/trial/observation/` Teacher Observation Form) to `sprint-status.yaml`, `epics.md`, `epic-1-context.md`, and `EXPERIENCE.md`. |

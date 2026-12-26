@@ -1,0 +1,14 @@
+{
+  "name": "rise-waldorf-website",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RISE Waldorf School (crwaldorf.org) — Bilingual Public Website (Static-First HTML5/CSS3/JS + Locked Blueprint Spine)",
+  "scripts": {
+    "dev": "node scripts/dev-server.js",
+    "start": "node scripts/dev-server.js",
+    "validate": "node scripts/validate-blueprints.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

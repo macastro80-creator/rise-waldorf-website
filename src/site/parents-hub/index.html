@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en" data-page-key="parents-hub">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Parents Hub — Calendars, Weekly Menu &amp; Classroom Updates | RISE Waldorf School</title>
+  <meta name="description" content="Protected Parents Hub for current RISE Waldorf School families: school calendar, weekly menu, class schedules, waivers, grade updates, and festival volunteer sign-ups." />
+  <link rel="canonical" href="https://crwaldorf.org/parents-hub/" />
+  <link rel="alternate" hreflang="en" href="https://crwaldorf.org/parents-hub/" />
+  <link rel="alternate" hreflang="es" href="https://crwaldorf.org/es/parents-hub/" />
+  <link rel="alternate" hreflang="x-default" href="https://crwaldorf.org/parents-hub/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles/tokens.css" />
+  <link rel="stylesheet" href="/styles/base.css" />
+  <link rel="stylesheet" href="/styles/components.css" />
+</head>
+<body>
+  <a href="#main-content" class="rws-skip-link">Skip to main content</a>
+
+  <!-- Top Bar (.rws-hub-topbar per Page Concept 6, FR-19, UX-DR9) -->
+  <div class="rws-hub-topbar no-print">
+    <div class="rws-hub-topbar__inner">
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <a href="/" class="rws-footer__link" style="min-height: 40px; font-weight: 600;">&larr; Back to website</a>
+        <span style="opacity: 0.45;" aria-hidden="true">|</span>
+        <span style="font-size: var(--text-sm);">Parents Hub · Session Active (8:00 a.m. – 2:00 p.m. Daily Rhythm)</span>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 0.85rem;">
+        <div class="rws-lang-switch" role="group" aria-label="Language selector" style="border-left: none;">
+          <a href="/parents-hub/" class="rws-lang-switch__link" aria-current="true" lang="en" data-lang-switch style="color: #FAF7F0;">EN</a>
+          <span class="rws-lang-switch__sep" aria-hidden="true" style="color: rgba(250,247,240,0.5);">/</span>
+          <a href="/es/parents-hub/" class="rws-lang-switch__link" lang="es" data-lang-switch style="color: rgba(250,247,240,0.8);">ES</a>
+        </div>
+
+        <form action="/api/hub-lock" method="POST" style="display:inline;">
+          <input type="hidden" name="hub_scope" value="parent" />
+          <button type="submit" class="rws-btn rws-btn--light" style="min-height:40px; padding:0.4rem 1rem;">Lock hub</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <div class="rws-container" style="padding-block: var(--space-xl) var(--space-3xl);">
+      <div class="rws-hub-layout">
+        <!-- Left Sidebar Navigation (Page Concept 6) -->
+        <aside class="rws-hub-sidebar no-print" aria-label="Parents Hub section navigation">
+          <div style="padding: 0.35rem 0.75rem 0.65rem; border-bottom: 1px solid var(--color-warm-paper-border); margin-bottom: 0.45rem;">
+            <strong style="font-family: var(--font-display); font-size: 1.25rem; color: var(--color-forest-dark);">Parents Hub</strong>
+            <span style="display: block; font-size: 0.78rem; color: var(--color-ink-muted);">Santa Elena · Family Portal</span>
+          </div>
+          <ul class="rws-hub-sidebar__list">
+            <li><a href="#overview" class="rws-hub-sidebar__link">Quick Actions (Top 4)</a></li>
+            <li><a href="#look-ahead" class="rws-hub-sidebar__link">This Week — A Look Ahead</a></li>
+            <li><a href="#classroom-updates" class="rws-hub-sidebar__link">Classroom Updates</a></li>
+            <li><a href="#family-resources" class="rws-hub-sidebar__link">Family Resources &amp; Festivals</a></li>
+            <li><a href="#feedback" class="rws-hub-sidebar__link">Send Feedback</a></li>
+          </ul>
+        </aside>
+
+        <!-- Main Hub Workspace -->
+        <div>
+          <!-- 1. OVERVIEW & TOP 4 PRIMARY QUICK-ACTION CARDS -->
+          <section id="overview" aria-labelledby="hub-welcome-heading">
+            <span class="rws-eyebrow">Page Concept 6 · Parents &amp; Families</span>
+            <h1 id="hub-welcome-heading" style="margin-bottom: 0.35rem;">Welcome to the Parents Hub</h1>
+            <p style="color: var(--color-ink-muted);">
+              Everything your family needs for our 8:00 a.m. – 2:00 p.m. school week—menus, class schedules, waivers, classroom dispatches, and community festival sign-ups.
+            </p>
+
+            <div class="rws-card-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: var(--space-lg);">
+              <article class="rws-card rws-card--head" style="padding: var(--space-lg);">
+                <div>
+                  <span class="rws-eyebrow" style="margin-bottom: 0.25rem;">01 · Essential</span>
+                  <h2 style="font-size: 1.45rem; margin-bottom: 0.35rem;">School calendar</h2>
+                  <p style="font-size: var(--text-sm);">Full academic year dates, holidays, parent-teacher conferences, and seasonal festivals.</p>
+                </div>
+                <a href="https://calendar.google.com/calendar/u/0/r?cid=calendar@crwaldorf.org" target="_blank" rel="noopener" class="rws-btn rws-btn--primary" style="width: 100%; font-size: 0.9rem;">
+                  <span>Open School Calendar</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </article>
+
+              <article class="rws-card rws-card--hands" style="padding: var(--space-lg);">
+                <div>
+                  <span class="rws-eyebrow" style="margin-bottom: 0.25rem;">02 · Daily Kitchen</span>
+                  <h2 style="font-size: 1.45rem; margin-bottom: 0.35rem;">Weekly menu</h2>
+                  <p style="font-size: var(--text-sm);">Wholesome morning snacks, garden harvest additions, and daily warm lunch menu.</p>
+                </div>
+                <a href="https://docs.google.com/document/d/rws-weekly-menu-2026/view" target="_blank" rel="noopener" class="rws-btn rws-btn--secondary" style="width: 100%; font-size: 0.9rem;">
+                  <span>View Weekly Menu</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </article>
+
+              <article class="rws-card rws-card--ochre" style="padding: var(--space-lg);">
+                <div>
+                  <span class="rws-eyebrow" style="margin-bottom: 0.25rem;">03 · 8 a.m. – 2 p.m.</span>
+                  <h2 style="font-size: 1.45rem; margin-bottom: 0.35rem;">Class schedules</h2>
+                  <p style="font-size: var(--text-sm);">Morning Circle, Main Lesson blocks, and subject times for Kindergarten &amp; Grades 1–6.</p>
+                </div>
+                <a href="https://drive.google.com/drive/folders/rws-class-schedules-2026" target="_blank" rel="noopener" class="rws-btn rws-btn--secondary" style="width: 100%; font-size: 0.9rem;">
+                  <span>View Class Schedules</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </article>
+
+              <article class="rws-card rws-card--heart" style="padding: var(--space-lg);">
+                <div>
+                  <span class="rws-eyebrow" style="margin-bottom: 0.25rem;">04 · Permissions</span>
+                  <h2 style="font-size: 1.45rem; margin-bottom: 0.35rem;">Waivers</h2>
+                  <p style="font-size: var(--text-sm);">Forest walk permissions, field trip consent forms, and annual family emergency updates.</p>
+                </div>
+                <a href="https://forms.gle/rws-family-waivers-2026" target="_blank" rel="noopener" class="rws-btn rws-btn--secondary" style="width: 100%; font-size: 0.9rem;">
+                  <span>Complete Waivers</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </article>
+            </div>
+          </section>
+
+          <!-- 2. "THIS WEEK — A LOOK AHEAD" SCHEDULE LIST VIEW -->
+          <section id="look-ahead" style="margin-top: var(--space-2xl);" aria-labelledby="look-ahead-heading">
+            <div style="display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: var(--space-md);">
+              <div>
+                <span class="rws-eyebrow" style="margin-bottom: 0.2rem;">Readable Schedule View · UX-DR10</span>
+                <h2 id="look-ahead-heading" style="margin: 0;">This week — A look ahead</h2>
+              </div>
+              <button type="button" class="rws-btn rws-btn--secondary no-print" onclick="window.print()" style="min-height: 40px; padding: 0.4rem 1rem; font-size: 0.88rem;">
+                Print Weekly Sheet
+              </button>
+            </div>
+
+            <div class="rws-doc-row">
+              <div>
+                <strong>Monday · 8:00 a.m. – 2:00 p.m.</strong>
+                <p style="margin: 0; font-size: var(--text-sm); color: var(--color-ink-muted);">
+                  Morning Circle &amp; New Main Lesson Block Opening · Kindergarten Bread Baking &amp; Garden Watering · Grades 1–6 Recorder &amp; Spanish
+                </p>
+              </div>
+              <span class="rws-grades-badge" style="margin: 0;">All Classes</span>
+            </div>
+
+            <div class="rws-doc-row">
+              <div>
+                <strong>Wednesday · 8:30 a.m. – 10:00 a.m.</strong>
+                <p style="margin: 0; font-size: var(--text-sm); color: var(--color-ink-muted);">
+                  Parent Classroom Reading &amp; Garden Harvest Morning — Volunteers welcome in Kindergarten and Grades 1–4
+                </p>
+              </div>
+              <span class="rws-grades-badge" style="margin: 0;">Parent Volunteers</span>
+            </div>
+
+            <div class="rws-doc-row">
+              <div>
+                <strong>Thursday · 3:30 p.m. – 5:00 p.m.</strong>
+                <p style="margin: 0; font-size: var(--text-sm); color: var(--color-ink-muted);">
+                  Parent Education Circle with Amanda: <em>Supporting Healthy Rhythm, Storytelling &amp; Conflict Repair at Home</em>
+                </p>
+              </div>
+              <span class="rws-grades-badge" style="margin: 0;">Parent Education</span>
+            </div>
+
+            <div class="rws-doc-row">
+              <div>
+                <strong>Friday · 12:30 p.m. – 2:00 p.m.</strong>
+                <p style="margin: 0; font-size: var(--text-sm); color: var(--color-ink-muted);">
+                  Community Faculty Meal &amp; Festival Craft Preparation (Beeswax candles &amp; seasonal song rehearsal)
+                </p>
+              </div>
+              <span class="rws-grades-badge" style="margin: 0;">Community Friday</span>
+            </div>
+          </section>
+
+          <!-- 3. GRADE-TABBED CLASSROOM UPDATES (localStorage persisted per FR-21) -->
+          <section id="classroom-updates" style="margin-top: var(--space-2xl);" aria-labelledby="updates-heading">
+            <span class="rws-eyebrow">Remembered Tab Selection</span>
+            <h2 id="updates-heading">Classroom updates</h2>
+
+            <div class="rws-grade-tabs no-print" role="tablist" aria-label="Classroom update tabs by grade" data-grade-tabs="rws_parent_grade_tab">
+              <button type="button" role="tab" class="rws-grade-tab" data-grade-key="kindergarten" aria-selected="true">
+                Kindergarten (~14 Children · 2 Teachers)
+              </button>
+              <button type="button" role="tab" class="rws-grade-tab" data-grade-key="grades_1_2" aria-selected="false">
+                Grades 1–2
+              </button>
+              <button type="button" role="tab" class="rws-grade-tab" data-grade-key="grades_3_4" aria-selected="false">
+                Grades 3–4
+              </button>
+              <button type="button" role="tab" class="rws-grade-tab" data-grade-key="grades_5_6" aria-selected="false">
+                Grades 5–6
+              </button>
+            </div>
+
+            <!-- Panel: Kindergarten -->
+            <div class="rws-card" data-grade-panel="kindergarten">
+              <div>
+                <h3>Kindergarten — Play-Based Rhythm &amp; Garden Harvest</h3>
+                <p>
+                  This week our ~14 Kindergarteners and two teachers are tending the herb and greens beds, harvesting what we have grown for our shared midday soup, and practicing wet-on-wet watercolor painting. Please pack an extra pair of dry socks for morning trail walks after tropical rain showers.
+                </p>
+                <p style="font-size: var(--text-sm); color: var(--color-ink-muted);">
+                  <strong>Upcoming Parent Support:</strong> Two parent readers needed for Wednesday morning story time.
+                </p>
+              </div>
+            </div>
+
+            <!-- Panel: Grades 1-2 -->
+            <div class="rws-card" data-grade-panel="grades_1_2" hidden>
+              <div>
+                <h3>Grades 1–2 — Phonemic Awareness, Letters &amp; Quality of Numbers</h3>
+                <p>
+                  In morning Main Lesson, children are stepping into consonants and vowels through living fairy-tale imagery, drawing letter forms in their main lesson books, and practicing rhythmic counting, mental math, and pentatonic recorder melodies.
+                </p>
+                <p style="font-size: var(--text-sm); color: var(--color-ink-muted);">
+                  <strong>Handwork &amp; Spanish:</strong> Knitting with natural wool yarn and learning garden songs in Spanish.
+                </p>
+              </div>
+            </div>
+
+            <!-- Panel: Grades 3-4 -->
+            <div class="rws-card" data-grade-panel="grades_3_4" hidden>
+              <div>
+                <h3>Grades 3–4 — Practical Building, Measurement &amp; Local Geography</h3>
+                <p>
+                  Students are applying multiplication, measurement, fractions, and independent reading and spelling to hands-on gardening and shelter-building projects in Santa Elena, alongside four-part singing and crochet/embroidery in handwork.
+                </p>
+                <p style="font-size: var(--text-sm); color: var(--color-ink-muted);">
+                  <strong>Field Walk:</strong> Friday morning watershed observation walk (bring sun hats and water bottles).
+                </p>
+              </div>
+            </div>
+
+            <!-- Panel: Grades 5-6 -->
+            <div class="rws-card" data-grade-panel="grades_5_6" hidden>
+              <div>
+                <h3>Grades 5–6 — Botany, Geometry &amp; Collaborative Leadership</h3>
+                <p>
+                  Our older elementary class (4–10 students) is studying tropical botany through direct observation and botanical sketching, constructing geometric forms with compass and straightedge, and mentoring younger students during Friday festival preparations.
+                </p>
+                <p style="font-size: var(--text-sm); color: var(--color-ink-muted);">
+                  <strong>Conferences:</strong> Annual parent-teacher conference sign-up slots open next Monday.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. PRESERVED FAMILY RESOURCES & FESTIVAL SIGN-UPS -->
+          <section id="family-resources" style="margin-top: var(--space-2xl);" aria-labelledby="resources-heading">
+            <span class="rws-eyebrow">Community-Supported School Life</span>
+            <h2 id="resources-heading">Family resources &amp; festival participation</h2>
+            <p>
+              Parents are active learners and essential partners in daily life at RISE. Access all family sign-ups, directories, and policies below:
+            </p>
+
+            <div style="margin-top: var(--space-md);">
+              <div class="rws-doc-row">
+                <div>
+                  <strong>Parent gatherings &amp; education</strong>
+                  <p style="margin: 0; font-size: var(--text-sm); color: var(--color-ink-muted);">Study readings, conference preparation guides, and dates for evening parent circles.</p>
+                </div>
+                <a href="https://drive.google.com/drive/folders/rws-parent-education" target="_blank" rel="noopener" class="rws-btn rws-btn--secondary" style="min-height: 40px; padding: 0.4rem 1rem; font-size: 0.88rem;">Open Folder &rarr;</a>
+              </div>
+
+              <div class="rws-doc-row">
+                <div>
+                  <strong>Festival sign-ups (Enchanted Forest, Nativity Play, Maypole, Advent Spiral)</strong>
+                  <p style="margin: 0; font-size: var(--text-sm); color: var(--color-ink-muted);">Volunteer for greenery preparation, music, costume sewing, and shared festival meals.</p>
+                </div>
+                <a href="https://docs.google.com/spreadsheets/d/rws-festival-signups/edit" target="_blank" rel="noopener" class="rws-btn rws-btn--secondary" style="min-height: 40px; padding: 0.4rem 1rem; font-size: 0.88rem;">Sign Up &rarr;</a>
+              </div>
+
+              <div class="rws-doc-row">
+                <div>
+                  <strong>Classroom reading &amp; faculty meals</strong>
+                  <p style="margin: 0; font-size: var(--text-sm); color: var(--color-ink-muted);">Sign up to read aloud in your child’s class or contribute to weekly faculty lunches.</p>
+                </div>
+                <a href="https://docs.google.com/spreadsheets/d/rws-reading-and-faculty-meals/edit" target="_blank" rel="noopener" class="rws-btn rws-btn--secondary" style="min-height: 40px; padding: 0.4rem 1rem; font-size: 0.88rem;">Volunteer Sheet &rarr;</a>
+              </div>
+
+              <div class="rws-doc-row">
+                <div>
+                  <strong>Photo albums</strong>
+                  <p style="margin: 0; font-size: var(--text-sm); color: var(--color-ink-muted);">Private seasonal galleries from Main Lesson projects, garden harvests, and musical celebrations.</p>
+                </div>
+                <a href="https://drive.google.com/drive/folders/rws-family-photo-albums" target="_blank" rel="noopener" class="rws-btn rws-btn--secondary" style="min-height: 40px; padding: 0.4rem 1rem; font-size: 0.88rem;">View Albums &rarr;</a>
+              </div>
+
+              <div class="rws-doc-row">
+                <div>
+                  <strong>Newsletters</strong>
+                  <p style="margin: 0; font-size: var(--text-sm); color: var(--color-ink-muted);">Archive of director dispatches and seasonal pedagogical letters from Amanda and the faculty.</p>
+                </div>
+                <a href="https://drive.google.com/drive/folders/rws-newsletters-archive" target="_blank" rel="noopener" class="rws-btn rws-btn--secondary" style="min-height: 40px; padding: 0.4rem 1rem; font-size: 0.88rem;">Read Archive &rarr;</a>
+              </div>
+
+              <div class="rws-doc-row">
+                <div>
+                  <strong>Teachers &amp; staff directory</strong>
+                  <p style="margin: 0; font-size: var(--text-sm); color: var(--color-ink-muted);">Contact details and office hours for Kindergarten, Grades 1–6, and Subject Teachers.</p>
+                </div>
+                <a href="https://docs.google.com/document/d/rws-faculty-directory/view" target="_blank" rel="noopener" class="rws-btn rws-btn--secondary" style="min-height: 40px; padding: 0.4rem 1rem; font-size: 0.88rem;">View Directory &rarr;</a>
+              </div>
+
+              <div class="rws-doc-row">
+                <div>
+                  <strong>Illness policy</strong>
+                  <p style="margin: 0; font-size: var(--text-sm); color: var(--color-ink-muted);">Guidelines on rest, fever-free return to campus, and communicating absences before 8:00 a.m.</p>
+                </div>
+                <a href="https://docs.google.com/document/d/rws-illness-policy/view" target="_blank" rel="noopener" class="rws-btn rws-btn--secondary" style="min-height: 40px; padding: 0.4rem 1rem; font-size: 0.88rem;">Read Policy &rarr;</a>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. 4-STATE "SEND FEEDBACK" FORM -->
+          <section id="feedback" class="no-print" style="margin-top: var(--space-2xl);" aria-labelledby="feedback-heading">
+            <span class="rws-eyebrow">Authentic Communication</span>
+            <h2 id="feedback-heading">Send feedback</h2>
+            <p>
+              Share a reflection, volunteer idea, or question directly with Amanda and the school circle. All feedback is stored first in our school PostgreSQL database before notifying the office.
+            </p>
+
+            <div data-form-state="success" class="rws-status-banner" tabindex="-1" role="status" hidden>
+              <h3>Thank You — Your Family Feedback Is Saved</h3>
+              <p>
+                Your message has been logged in our community feedback ledger under reference code <strong data-receipt-code>RWS-2026-0001</strong>.
+              </p>
+            </div>
+
+            <form class="rws-form-card" action="/api/hub-feedback" method="POST" data-rws-form novalidate style="margin-top: var(--space-md);">
+              <div data-form-state="validation" class="rws-status-banner rws-status-banner--error" tabindex="-1" role="alert" hidden>
+                <strong>Please complete the highlighted fields:</strong> Your name, email, and feedback message are required.
+              </div>
+
+              <div data-form-state="sending" class="rws-status-banner" role="status" hidden>
+                <strong>Saving your feedback…</strong> Please wait a moment.
+              </div>
+
+              <div data-form-state="error" class="rws-status-banner rws-status-banner--error" tabindex="-1" role="alert" hidden>
+                <strong>We could not save your feedback right now.</strong> Your draft is preserved—please try submitting again.
+              </div>
+
+              <input type="hidden" name="idempotency_key" value="" />
+              <div class="sr-only" aria-hidden="true">
+                <label for="hub-website-url">Leave empty</label>
+                <input type="text" id="hub-website-url" name="website_url" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <div class="rws-field">
+                <label class="rws-label" for="fb-parent-name">Parent Name *</label>
+                <input class="rws-input" type="text" id="fb-parent-name" name="parent_name" data-required="true" required />
+                <div id="fb-parent-name-error" class="rws-field-error" hidden>
+                  <span aria-hidden="true">&#9888;</span>
+                  <span>Please enter your name.</span>
+                </div>
+              </div>
+
+              <div class="rws-field">
+                <label class="rws-label" for="fb-email">Email Address *</label>
+                <input class="rws-input" type="email" id="fb-email" name="email" data-required="true" required />
+                <div id="fb-email-error" class="rws-field-error" hidden>
+                  <span aria-hidden="true">&#9888;</span>
+                  <span>Please enter a valid email address.</span>
+                </div>
+              </div>
+
+              <div class="rws-field">
+                <label class="rws-label" for="fb-question">Feedback, Idea, or Question *</label>
+                <textarea class="rws-textarea" id="fb-question" name="question" data-required="true" required></textarea>
+                <div id="fb-question-error" class="rws-field-error" hidden>
+                  <span aria-hidden="true">&#9888;</span>
+                  <span>Please enter your feedback message.</span>
+                </div>
+              </div>
+
+              <button type="submit" class="rws-btn rws-btn--primary" data-form-submit>
+                <span>Send feedback</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/scripts/main.js" defer></script>
+  <script src="/scripts/forms.js" defer></script>
+</body>
+</html>

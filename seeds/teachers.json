@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "teachers": [
+    {
+      "id": "t-01",
+      "slug": "elena-mora",
+      "name": "Elena Mora",
+      "photo_asset_id": "media-teacher-elena",
+      "photo_url": "/assets/images/teacher-elena.svg",
+      "review_date": "2027-02-15",
+      "is_active": true,
+      "featured_on_home": true,
+      "translations": {
+        "en": {
+          "role": "Early Childhood & Kindergarten Lead Teacher",
+          "bio": "Trained in Waldorf Early Childhood pedagogy with over twelve years guiding rhythm-based kindergarten classrooms in Costa Rica and Colombia.",
+          "voice_quote": "When children bake bread, tend the garden, and sing together each morning, they build a quiet confidence that carries into every future study.",
+          "photo_alt": "Teacher Elena kneeling beside kindergarten children planting seeds in the school garden"
+        },
+        "es": {
+          "role": "Maestra Guía de Primera Infancia y Kínder",
+          "bio": "Formada en pedagogía Waldorf de Primera Infancia con más de doce años acompañando aulas de kínder basadas en el ritmo vivo en Costa Rica y Colombia.",
+          "voice_quote": "Cuando los niños amasan el pan, cuidan la huerta y cantan juntos cada mañana, cultivan una confianza serena que sostiene todo su aprendizaje futuro.",
+          "photo_alt": "La maestra Elena junto a niños de kínder sembrando semillas en la huerta escolar"
+        }
+      }
+    },
+    {
+      "id": "t-02",
+      "slug": "marco-villalobos",
+      "name": "Marco Villalobos",
+      "photo_asset_id": "media-teacher-marco",
+      "photo_url": "/assets/images/teacher-marco.svg",
+      "review_date": "2027-02-15",
+      "is_active": true,
+      "featured_on_home": true,
+      "translations": {
+        "en": {
+          "role": "Grades 1–2 Class Teacher",
+          "bio": "Educator and naturalist born in Pérez Zeledón who integrates main-lesson storytelling, form drawing, and outdoor observation across the lower grades.",
+          "voice_quote": "A child who first learns geometry by walking spirals on the grass and drawing forms with beeswax crayons understands mathematics with their whole body.",
+          "photo_alt": "Teacher Marco illustrating a main lesson chalkboard story in the Grades 1–2 classroom"
+        },
+        "es": {
+          "role": "Maestro de Clase — Grados 1–2",
+          "bio": "Educador y naturalista originario de Pérez Zeledón que integra la narración de la clase principal, el dibujo de formas y la observación de la naturaleza.",
+          "voice_quote": "Un niño que descubre la geometría caminando espirales sobre la hierba y trazando formas con crayones de cera comprende las matemáticas con todo su cuerpo.",
+          "photo_alt": "El maestro Marco ilustrando un relato de clase principal en la pizarra de Grados 1–2"
+        }
+      }
+    },
+    {
+      "id": "t-03",
+      "slug": "clara-stein",
+      "name": "Clara Stein",
+      "photo_asset_id": "media-teacher-clara",
+      "photo_url": "/assets/images/teacher-clara.svg",
+      "review_date": "2027-02-15",
+      "is_active": true,
+      "featured_on_home": true,
+      "translations": {
+        "en": {
+          "role": "Grades 3–4 Class Teacher & Handwork Specialist",
+          "bio": "Brings fifteen years of Waldorf class teaching, fiber arts, and practical building blocks—connecting shelter-building and farming directly to the Costa Rican mountain landscape.",
+          "voice_quote": "In third and fourth grade, measuring timber, weaving wool, and harvesting yuca turn abstract numbers into real stewardship.",
+          "photo_alt": "Teacher Clara guiding students in outdoor woodworking and handwork under the leaf-shaped roof"
+        },
+        "es": {
+          "role": "Maestra de Clase Grados 3–4 y Especialista en Labores",
+          "bio": "Aporta quince años de docencia Waldorf, artes textiles y bloques prácticos de construcción y agricultura conectados con las montañas de Costa Rica.",
+          "voice_quote": "En tercer y cuarto grado, medir madera, tejer lana y cosechar yuca transforman los números abstractos en un cuidado real de la tierra.",
+          "photo_alt": "La maestra Clara guiando a estudiantes en carpintería y labores bajo el techo con forma de hoja"
+        }
+      }
+    },
+    {
+      "id": "t-04",
+      "slug": "diego-solis",
+      "name": "Diego Solís",
+      "photo_asset_id": "media-teacher-diego",
+      "photo_url": "/assets/images/teacher-diego.svg",
+      "review_date": "2027-02-15",
+      "is_active": true,
+      "featured_on_home": false,
+      "translations": {
+        "en": {
+          "role": "Grades 5–6 Class Teacher & Music / Movement Educator",
+          "bio": "Specializes in upper-elementary botany, ancient history, choral music, and parkour/movement across the terraced grounds of Santa Elena.",
+          "voice_quote": "As students enter fifth and sixth grade, rigorous observation of plants, physics, and music awakens genuine independent thinking.",
+          "photo_alt": "Teacher Diego observing botanical specimens with Grades 5–6 students on campus"
+        },
+        "es": {
+          "role": "Maestro de Clase Grados 5–6, Música y Movimiento",
+          "bio": "Especialista en botánica de primaria alta, historia antigua, música coral y movimiento en los senderos y terrazas de Santa Elena.",
+          "voice_quote": "Al llegar a quinto y sexto grado, la observación rigurosa de las plantas, la física y la música despierta un pensamiento independiente y vivo.",
+          "photo_alt": "El maestro Diego observando especies botánicas con estudiantes de Grados 5–6 en el campus"
+        }
+      }
+    }
+  ]
+}

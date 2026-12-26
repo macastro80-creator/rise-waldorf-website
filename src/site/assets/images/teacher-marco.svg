@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Teacher Marco in the Grades 1-2 classroom">
+  <rect width="800" height="600" fill="#EAE1D0"/>
+  <circle cx="400" cy="240" r="88" fill="#C89B58"/>
+  <path d="M260 470 Q400 340 540 470 Z" fill="#405747"/>
+  <rect x="0" y="470" width="800" height="130" fill="#405747"/>
+  <text x="400" y="545" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#F4EFE4">Marco Villalobos · Grades 1–2</text>
+</svg>

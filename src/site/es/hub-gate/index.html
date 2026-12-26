@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es" data-page-key="hub-gate">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Acceso a Portales Comunitarios — Padres y Docentes | RISE Waldorf School</title>
+  <meta name="description" content="Portal protegido con contraseña para el Parents Hub y el Teachers Hub de RISE Waldorf School." />
+  <link rel="canonical" href="https://crwaldorf.org/es/hub-gate/" />
+  <link rel="alternate" hreflang="en" href="https://crwaldorf.org/hub-gate/" />
+  <link rel="alternate" hreflang="es" href="https://crwaldorf.org/es/hub-gate/" />
+  <link rel="alternate" hreflang="x-default" href="https://crwaldorf.org/hub-gate/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles/tokens.css" />
+  <link rel="stylesheet" href="/styles/base.css" />
+  <link rel="stylesheet" href="/styles/components.css" />
+</head>
+<body>
+  <a href="#main-content" class="rws-skip-link">Saltar al contenido principal</a>
+
+  <div class="rws-hub-topbar">
+    <div class="rws-hub-topbar__inner">
+      <a href="/es/" class="rws-footer__link" style="min-height: 40px; font-weight: 600;">
+        &larr; Volver al sitio web
+      </a>
+      <div class="rws-lang-switch" role="group" aria-label="Selector de idioma" style="border-left: none;">
+        <a href="/hub-gate/" class="rws-lang-switch__link" lang="en" data-lang-switch style="color: rgba(250,247,240,0.8);">EN</a>
+        <span class="rws-lang-switch__sep" aria-hidden="true" style="color: rgba(250,247,240,0.5);">/</span>
+        <a href="/es/hub-gate/" class="rws-lang-switch__link" aria-current="true" lang="es" data-lang-switch style="color: #FAF7F0;">ES</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section class="rws-section">
+      <div class="rws-container" style="max-width: 560px;">
+        <div class="rws-form-card">
+          <span class="rws-eyebrow">Portal Comunitario Protegido · Sesión Validada en Servidor</span>
+          <h1 style="font-size: 2.15rem; margin-bottom: 0.5rem;">Desbloquear Portal Comunitario</h1>
+          <p style="font-size: var(--text-sm); color: var(--color-ink-muted); margin-bottom: var(--space-lg);">
+            Ingrese la clave estacional compartida por la dirección de la escuela. Al desbloquear, se activa una cookie de sesión <code>HttpOnly; Secure; SameSite=Lax</code> exclusivamente para el portal seleccionado.
+          </p>
+
+          <!-- Banner de Error Localizado -->
+          <div id="hub-gate-error" class="rws-status-banner rws-status-banner--error" role="alert" hidden>
+            <span aria-hidden="true">&#9888;</span>
+            <strong>Contraseña incorrecta.</strong> Por favor verifique si está ingresando al <strong>Parents Hub</strong> o al <strong>Teachers Hub</strong> e intente de nuevo, o escriba a <a href="mailto:admissions@crwaldorf.org">admissions@crwaldorf.org</a>.
+          </div>
+
+          <form action="/api/hub-unlock" method="POST">
+            <input type="hidden" name="return_to" value="/es/parents-hub/" />
+            <input type="hidden" name="locale" value="es" />
+
+            <div class="rws-field">
+              <label class="rws-label" for="hub-scope">Seleccionar Portal</label>
+              <select class="rws-select" id="hub-scope" name="hub_scope">
+                <option value="parent">Parents Hub — Calendario, Menú Semanal, Horarios y Avisos de Aula</option>
+                <option value="teacher">Teachers Hub — Aulas, Carpetas Curriculares y Solicitud de Materiales</option>
+              </select>
+            </div>
+
+            <div class="rws-field">
+              <label class="rws-label" for="hub-password">Contraseña de Acceso *</label>
+              <div style="display: flex; gap: 0.5rem; align-items: center;">
+                <input class="rws-input"
+                       type="password"
+                       id="hub-password"
+                       name="password"
+                       autocomplete="current-password"
+                       required />
+                <button type="button"
+                        class="rws-btn rws-btn--secondary"
+                        data-password-toggle
+                        aria-controls="hub-password"
+                        aria-pressed="false"
+                        data-label-show="Show"
+                        data-label-hide="Hide"
+                        style="flex-shrink: 0; padding: 0.65rem 1.1rem;">
+                  Show
+                </button>
+              </div>
+            </div>
+
+            <div style="margin-top: var(--space-lg);">
+              <button type="submit" class="rws-btn rws-btn--primary" style="width: 100%;">
+                <span>Desbloquear Portal</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </form>
+
+          <hr style="border: none; border-top: 1px solid var(--color-warm-paper-border); margin: var(--space-xl) 0 var(--space-md);" />
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; font-size: var(--text-sm);">
+            <a href="/es/">&larr; Volver al sitio web</a>
+            <span>
+              Vista previa:
+              <a href="/es/parents-hub/">Parents Hub</a> ·
+              <a href="/es/teachers-hub/">Teachers Hub</a>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/scripts/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "school_name": "RISE Waldorf School",
+  "school_short_name": "RISE Waldorf",
+  "domain": "https://crwaldorf.org",
+  "location": {
+    "en": "Santa Elena de General Viejo, Pérez Zeledón, Costa Rica",
+    "es": "Santa Elena de General Viejo, Pérez Zeledón, Costa Rica"
+  },
+  "grades_currently_offered": {
+    "en": "Currently Offering: Early Childhood (Kindergarten) & Grades 1–6",
+    "es": "Grados Actuales: Primera Infancia (Kínder) y Grados 1–6"
+  },
+  "waldorf_full_progression": {
+    "en": "Full Waldorf Developmental Journey: Early Childhood through Grade 8",
+    "es": "Camino Evolutivo Waldorf Completo: Primera Infancia hasta 8.º Grado"
+  },
+  "contact": {
+    "coordinator_name": "Jakelin Jiron Arias",
+    "email": "jakelinj@crwaldorf.org",
+    "admissions_email": "admissions@crwaldorf.org",
+    "privacy_email": "privacy@crwaldorf.org",
+    "phone_display": "+506 7011 7892",
+    "whatsapp_url": "https://wa.me/50670117892",
+    "hours": {
+      "en": "Monday – Friday, 8:00 AM – 2:00 PM",
+      "es": "Lunes a viernes, 8:00 a. m. – 2:00 p. m."
+    }
+  },
+  "school_model": {
+    "en": "Community-Supported Waldorf Learning Center",
+    "es": "Centro de Aprendizaje Waldorf Sostenido por la Comunidad"
+  },
+  "class_sizes": {
+    "en": "Kindergarten: ~14 children with 2 teachers · Grades 1–6: 4–10 children",
+    "es": "Kínder: ~14 niños con 2 maestras · Grados 1–6: 4–10 niños"
+  },
+  "daily_rhythm": {
+    "en": "8:00 AM – 2:00 PM · Morning Circle, Main Lesson, Snack, Recess, Subject Classes (Music, Movement, Spanish, Gardening, Handwork) & Lunch",
+    "es": "8:00 a. m. – 2:00 p. m. · Ronda Matutina, Clase Principal, Merienda, Recreo, Materias Especiales (Música, Movimiento, Español, Huerta, Labores) y Almuerzo"
+  },
+  "external_links": {
+    "director_calendly_url": "https://calendly.com/director-crwaldorf/45min",
+    "trial_application_path": "/application/",
+    "application_jotform_path": "/application/",
+    "application_jotform_target": "/application/"
+  },
+  "admissions_sla_hours": 48
+}

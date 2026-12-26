@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Design System Specimen (`/_specimen/`) — RISE Waldorf School</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles/tokens.css" />
+  <link rel="stylesheet" href="/styles/base.css" />
+  <link rel="stylesheet" href="/styles/components.css" />
+</head>
+<body>
+  <a href="#main-content" class="rws-skip-link">Skip to main content</a>
+
+  <header class="rws-header">
+    <div class="rws-header__inner">
+      <a href="/" class="rws-brand">
+        <span class="rws-brand__mark" aria-hidden="true">R</span>
+        <span>
+          <span class="rws-brand__name">RISE Waldorf School</span>
+          <span class="rws-brand__location">Living Token &amp; Component Specimen (`/_specimen/`)</span>
+        </span>
+      </a>
+      <div class="rws-header__actions">
+        <a href="/" class="rws-btn rws-btn--secondary">View Live Home (EN)</a>
+        <a href="/es/" class="rws-btn rws-btn--primary">Ver Home (ES)</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="rws-section">
+      <div class="rws-container">
+        <span class="rws-eyebrow">Story 1.1 · Living Design System QA (`FR-1`, `FR-24`, `UX-DR1`–`UX-DR4`)</span>
+        <h1>RISE Waldorf Visual System &amp; Reusable Component Library</h1>
+        <p class="rws-hero__lead">
+          Every page on <code>crwaldorf.org</code> inherits its palette, typography, focus outlines, and components from <code>/styles/tokens.css</code>, <code>/styles/base.css</code>, and <code>/styles/components.css</code>. Updating a token here updates the entire website.
+        </p>
+
+        <div class="rws-card-grid">
+          <div class="rws-card" style="border-top-color: var(--color-forest);">
+            <h4>Warm Paper (`#F4EFE4`) &amp; Forest (`#405747`)</h4>
+            <p>Primary canvas and high-contrast literary text/CTA buttons. Exceeds WCAG AA across all body and heading sizes.</p>
+          </div>
+          <div class="rws-card rws-card--head">
+            <h4>Muted Blue (`#A7C0BE`) · Thinking / Head</h4>
+            <p>Used for intellectual clarity and upper-elementary progression accents on Waldorf Education.</p>
+          </div>
+          <div class="rws-card rws-card--heart">
+            <h4>Terracotta (`#B76F58`) · Feeling / Heart</h4>
+            <p>Warm artistic and festival accents, eyebrows, and teacher role labels.</p>
+          </div>
+          <div class="rws-card rws-card--hands">
+            <h4>Sage (`#849477`) &amp; Ochre (`#C89B58`) · Willing / Hands</h4>
+            <p>Organic nature, gardening, and handwork accents. Dusty Rose (`#BD9490`) is restricted strictly to non-text borders.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="rws-watercolor-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 11 Q360 2 720 12 T1440 9" stroke="#849477" stroke-width="5" stroke-linecap="round" opacity="0.45"/>
+        <path d="M0 16 Q420 22 840 10 T1440 15" stroke="#C89B58" stroke-width="3" stroke-linecap="round" opacity="0.38"/>
+      </svg>
+    </div>
+
+    <section class="rws-section rws-section--alt">
+      <div class="rws-container">
+        <span class="rws-eyebrow">Typography &amp; Marginalia (`UX-DR2`)</span>
+        <h2>Cormorant Garamond Display + Inter (`18px+`) Body Copy</h2>
+        <p>
+          Body copy starts at <code>18px</code> (<code>1.125rem</code>) with a comfortable <code>1.65</code> line-height and <code>65ch</code> measure so parents reading on a phone or desktop never strain their eyes.
+        </p>
+        <p class="rws-marginalia" aria-hidden="true">
+          “Handwritten script marginalia is used sparingly and hidden from screen readers.”
+        </p>
+
+        <div style="margin-top: var(--space-xl);">
+          <h3>Interactive FAQ Accordion Component (`FR-5`, `FR-9`)</h3>
+          <div class="rws-accordion">
+            <div class="rws-accordion__item">
+              <button type="button" class="rws-accordion__trigger" aria-expanded="false" aria-controls="spec-faq-1">
+                <span>Does this accordion work with keyboard navigation and 200% zoom?</span>
+                <span class="rws-accordion__icon" aria-hidden="true">+</span>
+              </button>
+              <div id="spec-faq-1" class="rws-accordion__panel" hidden>
+                <p>Yes. Every trigger has a minimum <code>48x48px</code> touch target, a <code>3px</code> solid Forest focus outline, and toggles cleanly with Enter or Space.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/scripts/main.js" defer></script>
+</body>
+</html>

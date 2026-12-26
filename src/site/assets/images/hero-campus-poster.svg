@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="Children exploring the nature-immersed RISE Waldorf campus in Santa Elena de General Viejo">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EAE1D0"/>
+      <stop offset="55%" stop-color="#F4EFE4"/>
+      <stop offset="100%" stop-color="#D7E0D3"/>
+    </linearGradient>
+    <linearGradient id="hills" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#849477"/>
+      <stop offset="100%" stop-color="#405747"/>
+    </linearGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#C89B58"/>
+      <stop offset="100%" stop-color="#B76F58"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#sky)"/>
+  <!-- Warm mountain sun -->
+  <circle cx="920" cy="210" r="95" fill="#C89B58" opacity="0.28"/>
+  <!-- Talamanca mountain ridge -->
+  <path d="M0 540 Q260 360 560 470 T1200 410 L1200 900 L0 900 Z" fill="#A7C0BE" opacity="0.45"/>
+  <path d="M0 610 Q340 450 720 560 T1200 500 L1200 900 L0 900 Z" fill="url(#hills)" opacity="0.85"/>
+  <!-- Organic Leaf-Inspired Timber Pavilion -->
+  <path d="M230 580 Q480 410 760 555 Q520 520 230 580 Z" fill="url(#roof)"/>
+  <path d="M270 570 L270 690 M490 525 L490 690 M710 555 L710 690" stroke="#405747" stroke-width="10" stroke-linecap="round"/>
+  <!-- Foreground meadow & garden path -->
+  <path d="M0 690 Q600 640 1200 710 L1200 900 L0 900 Z" fill="#405747"/>
+  <path d="M460 690 Q540 780 410 900 L640 900 Q650 780 540 690 Z" fill="#C89B58" opacity="0.55"/>
+  <text x="60" y="840" font-family="Georgia, serif" font-size="26" fill="#F4EFE4" opacity="0.9">Santa Elena de General Viejo · Pérez Zeledón, Costa Rica</text>
+</svg>
