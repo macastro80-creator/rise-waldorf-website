@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RISE Waldorf School — La Infancia, Plenamente Vivida | Costa Rica</title>
-  <meta name="description" content="En RISE Waldorf School en Costa Rica miramos más allá de lo académico para nutrir al ser humano completo —pensar, sentir y hacer—, uniendo una sólida base en lectura, escritura y matemáticas con narración, música, labores, huerta y comunidad." />
+  <meta name="description" content="En RISE Waldorf School en Costa Rica miramos más allá de lo académico para nutrir al ser humano completo (pensar, sentir y hacer), uniendo una sólida base en lectura, escritura y matemáticas con narración, música, labores, huerta y comunidad." />
   <link rel="canonical" href="https://crwaldorf.org/es/" />
   <link rel="alternate" hreflang="en" href="https://crwaldorf.org/" />
   <link rel="alternate" hreflang="es" href="https://crwaldorf.org/es/" />
@@ -44,6 +44,17 @@
 
   <!-- Encabezado Global del Libro Digital de 5 Capítulos -->
   <header class="rws-header">
+    <div class="rws-utility-bar">
+      <div class="rws-utility-bar__inner">
+        <a href="/es/parents-hub/" class="rws-utility-bar__link"><svg class="rws-utility-bar__lock" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Parents Hub</span></a>
+        <span class="rws-utility-bar__sep" aria-hidden="true"></span>
+        <div class="rws-lang-switch" role="group" aria-label="Selector de idioma">
+          <a href="/" class="rws-lang-switch__link" lang="en" data-lang-switch>EN</a>
+          <a href="/es/" class="rws-lang-switch__link" aria-current="true" lang="es" data-lang-switch>ES</a>
+        </div>
+      </div>
+    </div>
+
     <div class="rws-header__inner">
       <a href="/es/" class="rws-wordmark" aria-label="RISE Waldorf School — Portada">
         <img src="/assets/images/home/LogoRISE.png" width="90" height="50" alt="RISE Waldorf School" class="rws-wordmark__logo" />
@@ -51,13 +62,12 @@
 
       <nav class="rws-nav" id="rws-primary-nav" aria-label="Navegación del Libro Digital de 5 Capítulos">
         <ul class="rws-nav__list">
-          <li><a href="/es/waldorf-education/" class="rws-nav__link"><span class="rws-nav__step">01</span>Nuestro Enfoque</a></li>
-          <li><a href="/es/programs/" class="rws-nav__link"><span class="rws-nav__step">02</span>Un Día en RISE</a></li>
-          <li><a href="/es/our-teachers/" class="rws-nav__link"><span class="rws-nav__step">03</span>Maestros</a></li>
-          <li><a href="/es/rise-community/" class="rws-nav__link"><span class="rws-nav__step">04</span>Comunidad</a></li>
-          <li><a href="/es/admissions-tuition/" class="rws-nav__link"><span class="rws-nav__step">05</span>Admisiones</a></li>
+          <li><a href="/es/waldorf-education/" class="rws-nav__link"><span class="rws-nav__step" aria-hidden="true"></span>Nuestro Enfoque</a></li>
+          <li><a href="/es/programs/" class="rws-nav__link"><span class="rws-nav__step" aria-hidden="true"></span>Un Día en RISE</a></li>
+          <li><a href="/es/our-teachers/" class="rws-nav__link"><span class="rws-nav__step" aria-hidden="true"></span>Maestros</a></li>
+          <li><a href="/es/rise-community/" class="rws-nav__link"><span class="rws-nav__step" aria-hidden="true"></span>Comunidad</a></li>
+          <li><a href="/es/admissions-tuition/" class="rws-nav__link"><span class="rws-nav__step" aria-hidden="true"></span>Admisiones</a></li>
           <li><a href="/es/faq/" class="rws-nav__link">FAQ</a></li>
-          <li><a href="/es/parents-hub/" class="rws-nav__link rws-nav__link--portal"><svg class="rws-nav__lock" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Parents Hub</span></a></li>
         </ul>
         <div class="rws-nav__mobile-cta">
           <a href="/es/visit/" class="rws-btn rws-btn--primary" style="width:100%;">Visitar la Escuela</a>
@@ -66,18 +76,6 @@
 
       <div class="rws-header__actions">
         <a href="/es/visit/" class="rws-btn rws-btn--primary rws-header__cta-desktop" data-slot="header.primary_cta">Visitar</a>
-
-        <div class="rws-header__tagline" aria-hidden="true">
-          <img src="/assets/images/home/leaf-header-clean.png" width="36" height="42" alt="" class="rws-header__leaf" />
-          <div class="rws-header__script">
-            Mente<br />Corazón<br />Manos
-          </div>
-        </div>
-
-        <div class="rws-lang-switch" role="group" aria-label="Selector de idioma">
-          <a href="/" class="rws-lang-switch__link" lang="en" data-lang-switch>EN</a>
-          <a href="/es/" class="rws-lang-switch__link" aria-current="true" lang="es" data-lang-switch>ES</a>
-        </div>
 
         <button type="button" class="rws-menu-toggle" data-nav-toggle aria-expanded="false" aria-controls="rws-primary-nav">
           <span>Menú</span>
@@ -90,7 +88,7 @@
     <!-- Banner de cierre de sesión del Admin Hub (?hub_locked=1) -->
     <div class="rws-container" style="padding-top: 0;">
       <div id="rws-hub-locked-banner" class="rws-status-banner" tabindex="-1" role="status" style="margin-top: var(--space-md);" hidden>
-        <strong>Admin Hub bloqueado — su sesión se ha cerrado en este dispositivo.</strong> El botón Atrás del navegador ya no mostrará registros administrativos.
+        <strong>Admin Hub bloqueado. Su sesión se ha cerrado en este dispositivo.</strong> El botón Atrás del navegador ya no mostrará registros administrativos.
       </div>
     </div>
 
@@ -127,7 +125,7 @@
             Una escuela enraizada en la vida.
           </h2>
           <p class="rws-rooted-intro__text" data-slot="school_story.body">
-            En RISE Waldorf School miramos más allá de lo puramente académico para nutrir al ser humano completo —su pensar, sentir y hacer— mediante una educación holística y relacional en el corazón de Costa Rica. Aquí, una sólida base en lectura, escritura, ortografía y matemáticas va de la mano con la narración, la música, las labores manuales, el movimiento, la huerta y el español.
+            En RISE Waldorf School miramos más allá de lo puramente académico para nutrir al ser humano completo (su pensar, sentir y hacer) mediante una educación holística y relacional en el corazón de Costa Rica. Aquí, una sólida base en lectura, escritura, ortografía y matemáticas va de la mano con la narración, la música, las labores manuales, el movimiento, la huerta y el español.
           </p>
         </div>
 
@@ -192,7 +190,7 @@
                 OFICIOS CON PROPÓSITO<br />PARA EL MAÑANA
               </span>
               <div class="rws-photo-card__more">
-                Labores manuales, horneado, movimiento y trabajo diario en la huerta —desde regar hasta cosechar— transforman la curiosidad en acción capaz.
+                Labores manuales, horneado, movimiento y trabajo diario en la huerta, desde regar hasta cosechar, transforman la curiosidad en acción capaz.
               </div>
             </div>
           </article>
@@ -334,30 +332,46 @@
           Ya sea que su familia viva en el valle de Pérez Zeledón o que esté planeando mudarse a Costa Rica en busca de una comunidad caminable donde sus hijos vayan a pie a la escuela rodeados de familias afines, su camino comienza leyendo nuestra historia con calma y coordinando una visita personal.
         </p>
 
-        <div class="rws-card-grid">
-          <article class="rws-card rws-card--hands">
-            <div>
-              <span class="rws-eyebrow" style="margin-bottom:0.35rem;">Para Familias Locales y de la Zona</span>
-              <h3>1. Vivir en la Zona y Matricular</h3>
-              <p>
-                Las familias que viven o se mudan a Santa Elena, General Viejo, San Isidro de El General y todo el valle de Pérez Zeledón se integran a nuestro ritmo diario de 8:00 a. m. a 2:00 p. m. (Kínder y Grados 1–6) y participan activamente en nuestros festivales, escuela para padres y vida comunitaria.
-              </p>
+        <div class="rws-reveal-grid rws-reveal-grid--2">
+          <article class="rws-reveal-card" tabindex="0" role="button" aria-expanded="false" data-reveal-card>
+            <img src="/assets/images/home/learning-relationship.jpg"
+                 width="620"
+                 height="400"
+                 loading="lazy"
+                 alt="Maestra de RISE compartiendo con estudiantes al aire libre en Pérez Zeledón" />
+            <div class="rws-reveal-card__top">
+              <span class="rws-reveal-card__badge">Familias Locales</span>
+              <span class="rws-reveal-card__plus" aria-hidden="true">+</span>
             </div>
-            <div class="rws-inline-fact-pill">
-              Kínder (~14 Niños, 2 Maestras) · Grados 1–6 (4–10 Niños)
+            <div class="rws-reveal-card__overlay">
+              <span class="rws-reveal-card__eyebrow">Camino 01</span>
+              <h3 class="rws-reveal-card__title">Vivir en la Zona y Matricular</h3>
+              <span class="rws-reveal-card__cue">Santa Elena · General Viejo · San Isidro</span>
+              <div class="rws-reveal-card__details">
+                Las familias que viven o se mudan a Santa Elena, General Viejo, San Isidro de El General y todo el valle de Pérez Zeledón se integran a nuestro ritmo diario de 8:00 a. m. a 2:00 p. m. (Kínder y Grados 1–6) y participan activamente en nuestros festivales, escuela para padres y vida comunitaria.
+                <span class="rws-reveal-card__meta">Kínder (~14 Niños, 2 Maestras) · Grados 1–6 (4–10 Niños)</span>
+              </div>
             </div>
           </article>
 
-          <article class="rws-card rws-card--ochre">
-            <div>
-              <span class="rws-eyebrow" style="margin-bottom:0.35rem;">Para Familias que se Mudan a RISE · 15 Lotes Residenciales</span>
-              <h3>2. Vivir en RISE, Comprar Uno de los 15 Lotes y Caminar al Aula</h3>
-              <p>
-                Las familias que se trasladan a Costa Rica pueden adquirir uno de los <strong>15 lotes residenciales</strong> en la comunidad caminable RISE en Santa Elena, brindando a sus hijos la libertad de caminar cada mañana a la Ronda Matutina por senderos seguros rodeados de familias vecinas que comparten sus valores.
-              </p>
+          <article class="rws-reveal-card" tabindex="0" role="button" aria-expanded="false" data-reveal-card>
+            <img src="/assets/images/home/strip-2-forest-walk.jpg"
+                 width="640"
+                 height="400"
+                 loading="lazy"
+                 alt="Niños caminando juntos por un sendero verde dentro de la comunidad RISE" />
+            <div class="rws-reveal-card__top">
+              <span class="rws-reveal-card__badge">15 Lotes Residenciales</span>
+              <span class="rws-reveal-card__plus" aria-hidden="true">+</span>
             </div>
-            <div class="rws-inline-fact-pill">
-              Visitas Combinadas de Escuela + Comunidad y 15 Lotes en /es/visit/
+            <div class="rws-reveal-card__overlay">
+              <span class="rws-reveal-card__eyebrow">Camino 02 · Familias que se Mudan</span>
+              <h3 class="rws-reveal-card__title">Vivir en RISE y Caminar al Aula</h3>
+              <span class="rws-reveal-card__cue">Adquiera uno de los 15 lotes caminables en Santa Elena</span>
+              <div class="rws-reveal-card__details">
+                Las familias que se trasladan a Costa Rica pueden adquirir uno de los <strong>15 lotes residenciales</strong> en la comunidad caminable RISE en Santa Elena, brindando a sus hijos la libertad de caminar cada mañana a la Ronda Matutina por senderos seguros rodeados de familias vecinas que comparten sus valores.
+                <span class="rws-reveal-card__meta">Visitas Combinadas de Escuela + Comunidad y 15 Lotes en /es/visit/</span>
+              </div>
             </div>
           </article>
         </div>

@@ -20,6 +20,18 @@
   <a href="#main-content" class="rws-skip-link">Saltar al contenido principal</a>
 
   <header class="rws-header">
+    <div class="rws-utility-bar">
+      <div class="rws-utility-bar__inner">
+        <a href="/es/parents-hub/" class="rws-utility-bar__link"><svg class="rws-utility-bar__lock" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Parents Hub</span></a>
+        <span class="rws-utility-bar__sep" aria-hidden="true"></span>
+        <div class="rws-lang-switch" role="group" aria-label="Selector de idioma">
+          <a href="/work-with-us/" class="rws-lang-switch__link" lang="en" data-lang-switch>EN</a>
+          <span class="rws-lang-switch__sep" aria-hidden="true">/</span>
+          <a href="/es/work-with-us/" class="rws-lang-switch__link" aria-current="true" lang="es" data-lang-switch>ES</a>
+        </div>
+      </div>
+    </div>
+
     <div class="rws-header__inner">
       <a href="/es/" class="rws-wordmark" aria-label="RISE Waldorf School — Inicio">
         <img src="/assets/images/home/LogoRISE.png" width="90" height="50" alt="RISE Waldorf School" class="rws-wordmark__logo" />
@@ -28,11 +40,10 @@
       <nav class="rws-nav" id="rws-primary-nav" aria-label="Navegación principal del recorrido de 4 pasos">
         <ul class="rws-nav__list">
           <li><a href="/es/" class="rws-nav__link">Inicio</a></li>
-          <li><a href="/es/waldorf-education/" class="rws-nav__link"><span class="rws-nav__step">01</span>Nuestro Enfoque</a></li>
-          <li><a href="/es/programs/" class="rws-nav__link"><span class="rws-nav__step">02</span>Un Día en RISE</a></li>
-          <li><a href="/es/rise-community/" class="rws-nav__link"><span class="rws-nav__step">03</span>Comunidad y Maestros</a></li>
-          <li><a href="/es/admissions-tuition/" class="rws-nav__link"><span class="rws-nav__step">04</span>Admisiones y Colegiatura</a></li>
-          <li><a href="/es/parents-hub/" class="rws-nav__link rws-nav__link--portal"><svg class="rws-nav__lock" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Parents Hub</span></a></li>
+          <li><a href="/es/waldorf-education/" class="rws-nav__link"><span class="rws-nav__step" aria-hidden="true"></span>Nuestro Enfoque</a></li>
+          <li><a href="/es/programs/" class="rws-nav__link"><span class="rws-nav__step" aria-hidden="true"></span>Un Día en RISE</a></li>
+          <li><a href="/es/rise-community/" class="rws-nav__link"><span class="rws-nav__step" aria-hidden="true"></span>Comunidad y Maestros</a></li>
+          <li><a href="/es/admissions-tuition/" class="rws-nav__link"><span class="rws-nav__step" aria-hidden="true"></span>Admisiones y Colegiatura</a></li>
         </ul>
         <div class="rws-nav__mobile-cta">
           <a href="/es/visit/" class="rws-btn rws-btn--primary" style="width:100%;">Visitar la Escuela</a>
@@ -41,19 +52,6 @@
 
       <div class="rws-header__actions">
         <a href="/es/visit/" class="rws-btn rws-btn--primary rws-header__cta-desktop">Visitar la Escuela</a>
-
-        <div class="rws-header__tagline" aria-hidden="true">
-          <img src="/assets/images/home/leaf-header-clean.png" width="36" height="42" alt="" class="rws-header__leaf" />
-          <div class="rws-header__script">
-            Mente<br />Corazón<br />Manos
-          </div>
-        </div>
-
-        <div class="rws-lang-switch" role="group" aria-label="Selector de idioma">
-          <a href="/work-with-us/" class="rws-lang-switch__link" lang="en" data-lang-switch>EN</a>
-          <span class="rws-lang-switch__sep" aria-hidden="true">/</span>
-          <a href="/es/work-with-us/" class="rws-lang-switch__link" aria-current="true" lang="es" data-lang-switch>ES</a>
-        </div>
 
         <button type="button" class="rws-menu-toggle" data-nav-toggle aria-expanded="false" aria-controls="rws-primary-nav">
           <span>Menú</span>
@@ -95,35 +93,62 @@
       <div class="rws-container">
         <span class="rws-eyebrow">Nuestra Cultura Docente</span>
         <h2 id="pillars-heading">¿Por qué enseñar en RISE Waldorf School?</h2>
-        <div class="rws-card-grid">
-          <article class="rws-card rws-card--head">
-            <div>
-              <h3>Contratación Local Intencional</h3>
-              <p>
+        <div class="rws-reveal-grid rws-reveal-grid--3">
+          <article class="rws-reveal-card" tabindex="0" role="button" aria-expanded="false" data-reveal-card>
+            <img src="/assets/images/home/learning-relationship.jpg"
+                 width="620"
+                 height="400"
+                 loading="lazy"
+                 alt="Maestra de RISE acompañando de cerca a estudiantes en Pérez Zeledón" />
+            <div class="rws-reveal-card__top">
+              <span class="rws-reveal-card__badge">Pérez Zeledón</span>
+              <span class="rws-reveal-card__plus" aria-hidden="true">+</span>
+            </div>
+            <div class="rws-reveal-card__overlay">
+              <h3 class="rws-reveal-card__title">Contratación Local Intencional</h3>
+              <span class="rws-reveal-card__cue">Enraizados en Pérez Zeledón</span>
+              <div class="rws-reveal-card__details">
                 Priorizamos la contratación de educadores de Santa Elena, General Viejo y el valle de Pérez Zeledón, fortaleciendo el tejido humano y cultural entre nuestras aulas y nuestra comunidad vecina.
-              </p>
+              </div>
             </div>
-            <span class="rws-marginalia">Enraizados en Pérez Zeledón</span>
           </article>
 
-          <article class="rws-card rws-card--heart">
-            <div>
-              <h3>Mentoría Waldorf en la Escuela</h3>
-              <p>
+          <article class="rws-reveal-card" tabindex="0" role="button" aria-expanded="false" data-reveal-card>
+            <img src="/assets/images/home/classroom-no-walls.jpg"
+                 width="620"
+                 height="400"
+                 loading="lazy"
+                 alt="Pabellón escolar abierto de madera en RISE Waldorf School" />
+            <div class="rws-reveal-card__top">
+              <span class="rws-reveal-card__badge">Estudio Semanal</span>
+              <span class="rws-reveal-card__plus" aria-hidden="true">+</span>
+            </div>
+            <div class="rws-reveal-card__overlay">
+              <h3 class="rws-reveal-card__title">Mentoría Waldorf en la Escuela</h3>
+              <span class="rws-reveal-card__cue">Aprender juntos como adultos</span>
+              <div class="rws-reveal-card__details">
                 La certificación Waldorf previa es bienvenida, pero no indispensable para comenzar. Nuestra Directora y el cuerpo docente brindan estudio pedagógico semanal, observación en aula y formación artística.
-              </p>
+              </div>
             </div>
-            <span class="rws-marginalia">Aprender juntos como adultos</span>
           </article>
 
-          <article class="rws-card rws-card--hands">
-            <div>
-              <h3>Grupos Pequeños y Alianza Familiar</h3>
-              <p>
-                Con 4–10 estudiantes en Grados 1–6 y dos maestras para ~14 niños en Kínder, el equipo docente cuenta con el respaldo activo de las familias en comidas para maestros, lectura y festivales.
-              </p>
+          <article class="rws-reveal-card" tabindex="0" role="button" aria-expanded="false" data-reveal-card>
+            <img src="/assets/images/home/strip-5-meal.jpg"
+                 width="620"
+                 height="400"
+                 loading="lazy"
+                 alt="Comida comunitaria compartida entre maestros, familias y niños" />
+            <div class="rws-reveal-card__top">
+              <span class="rws-reveal-card__badge">4–10 por Grupo</span>
+              <span class="rws-reveal-card__plus" aria-hidden="true">+</span>
             </div>
-            <span class="rws-marginalia">Comunicación sana y auténtica</span>
+            <div class="rws-reveal-card__overlay">
+              <h3 class="rws-reveal-card__title">Grupos Pequeños y Alianza Familiar</h3>
+              <span class="rws-reveal-card__cue">Comunicación sana y auténtica</span>
+              <div class="rws-reveal-card__details">
+                Con 4–10 estudiantes en Grados 1–6 y dos maestras para ~14 niños en Kínder, el equipo docente cuenta con el respaldo activo de las familias en comidas para maestros, lectura y festivales.
+              </div>
+            </div>
           </article>
         </div>
       </div>
@@ -146,7 +171,7 @@
                     class="rws-accordion__trigger"
                     aria-expanded="false"
                     aria-controls="panel-lower-grades-class-teacher">
-              <span>Maestro/a de Grado de Primaria (Grados 1–6) — Jornada Completa</span>
+              <span>Maestro/a de Grado de Primaria (Grados 1–6) · Jornada Completa</span>
               <span class="rws-accordion__icon" aria-hidden="true">+</span>
             </button>
             <div id="panel-lower-grades-class-teacher" class="rws-accordion__panel" hidden>
@@ -175,7 +200,7 @@
                     class="rws-accordion__trigger"
                     aria-expanded="false"
                     aria-controls="panel-early-childhood-assistant">
-              <span>Co-Maestra / Asistente de Primera Infancia (Kínder) — Ruta de Mentoría</span>
+              <span>Co-Maestra / Asistente de Primera Infancia (Kínder) · Ruta de Mentoría</span>
               <span class="rws-accordion__icon" aria-hidden="true">+</span>
             </button>
             <div id="panel-early-childhood-assistant" class="rws-accordion__panel" hidden>
@@ -203,7 +228,7 @@
                     class="rws-accordion__trigger"
                     aria-expanded="false"
                     aria-controls="panel-spanish-garden-specialist">
-              <span>Especialista en Español, Huerta y Labores Manuales — Medio Tiempo</span>
+              <span>Especialista en Español, Huerta y Labores Manuales · Medio Tiempo</span>
               <span class="rws-accordion__icon" aria-hidden="true">+</span>
             </button>
             <div id="panel-spanish-garden-specialist" class="rws-accordion__panel" hidden>

@@ -170,12 +170,12 @@
       var data = (resp.json && resp.json.data) || { pending_count: 0, alerts: [] };
       if (!data.alerts || data.alerts.length === 0) {
         banner.className = 'rws-alert-banner rws-alert-banner--clear';
-        banner.innerHTML = '<span>✓ Todo al día — no hay confirmaciones de visita ni de Trial pendientes.</span>';
+        banner.innerHTML = '<span>✓ Todo al día: no hay confirmaciones de visita ni de Trial pendientes.</span>';
         return;
       }
 
       banner.className = 'rws-alert-banner';
-      var html = '<div><strong>Alertas Pendientes (' + data.alerts.length + ')</strong> — Actualización en 1 clic</div>';
+      var html = '<div><strong>Alertas Pendientes (' + data.alerts.length + ')</strong> · Actualización en 1 clic</div>';
       data.alerts.forEach(function (alert) {
         var obs = (alert.teacher_observations || [])[0];
         var fb = (alert.visit_feedbacks || [])[0];
@@ -727,7 +727,7 @@
         okEl,
         isActive
           ? '✓ Perfil publicado inmediatamente en /our-teachers/ y /es/our-teachers/.'
-          : '✓ Borrador guardado (Inactivo — oculto del sitio público).'
+          : '✓ Borrador guardado (Inactivo, oculto del sitio público).'
       );
       loadTeachers();
     });
@@ -902,7 +902,7 @@
       box.textContent =
         'Destinatarios elegibles: ' + d.recipient_count +
         ' (EN: ' + d.locale_breakdown.en + ' · ES: ' + d.locale_breakdown.es + ')' +
-        ' — Excluidos por baja o descarte: ' + d.excluded_count + '.';
+        ' · Excluidos por baja o descarte: ' + d.excluded_count + '.';
       box.hidden = false;
     });
   }

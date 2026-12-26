@@ -582,7 +582,7 @@ function executeAlertAction(store, params = {}) {
       subject:
         locale === 'es'
           ? '¡Te extrañamos hoy en RISE Waldorf School! Reprogramemos tu visita'
-          : 'We missed you at RISE Waldorf School — let us reschedule your visit',
+          : 'We missed you at RISE Waldorf School: let us reschedule your visit',
       familyId: family.id,
       deliverAfter: deliverAfterIso,
       payload: {

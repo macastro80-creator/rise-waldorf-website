@@ -10,12 +10,12 @@
       "visibility": "public",
       "translations_jsonb": {
         "en": {
-          "title": "First Term — Active Class Weeks",
+          "title": "First Term: Active Class Weeks",
           "description": "Regular Monday–Friday 8:00 a.m. – 2:00 p.m. school rhythm. Morning visits and Two-Day Trials may be scheduled during active weeks.",
           "location_label": "RISE Campus, Santa Elena"
         },
         "es": {
-          "title": "Primer Período — Semanas de Clases Activas",
+          "title": "Primer Período: Semanas de Clases Activas",
           "description": "Ritmo escolar regular de lunes a viernes, 8:00 a. m. – 2:00 p. m. Las visitas matutinas y los Trials de dos días pueden agendarse en semanas activas.",
           "location_label": "Campus RISE, Santa Elena"
         }
@@ -124,12 +124,12 @@
       "visibility": "public",
       "translations_jsonb": {
         "en": {
-          "title": "Second Term — Active Class Weeks",
+          "title": "Second Term: Active Class Weeks",
           "description": "Full Monday–Friday 8:00 a.m. – 2:00 p.m. schedule across Kindergarten and Grades 1–6. Campus visits and Two-Day Trials open.",
           "location_label": "RISE Campus, Santa Elena"
         },
         "es": {
-          "title": "Segundo Período — Semanas de Clases Activas",
+          "title": "Segundo Período: Semanas de Clases Activas",
           "description": "Horario completo de lunes a viernes, 8:00 a. m. – 2:00 p. m. en Kínder y Grados 1–6. Visitas y Trials de dos días abiertos.",
           "location_label": "Campus RISE, Santa Elena"
         }

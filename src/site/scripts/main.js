@@ -323,19 +323,26 @@
     });
   }
 
-  /* 12. Inline Expandable Triad Cards on Home (Zero Mid-Scroll Page Exit) */
+  /* 12. Inline Expandable Triad & Photo Rollover Cards (Zero Mid-Scroll Page Exit) */
   function initInlineTriadCards() {
-    var cards = document.querySelectorAll('[data-triad-card]');
+    var cards = document.querySelectorAll('[data-triad-card], [data-reveal-card]');
     cards.forEach(function (card) {
-      function toggleCard() {
-        var expanded = card.classList.toggle('is-expanded');
-        card.setAttribute('aria-expanded', String(expanded));
+      function setExpanded(next) {
+        card.classList.toggle('is-expanded', next);
+        card.setAttribute('aria-expanded', String(next));
+      }
+      function toggleCard(ev) {
+        if (ev && ev.target && ev.target.closest('a')) return;
+        setExpanded(!card.classList.contains('is-expanded'));
       }
       card.addEventListener('click', toggleCard);
       card.addEventListener('keydown', function (ev) {
+        if (ev.target && ev.target.closest('a')) return;
         if (ev.key === 'Enter' || ev.key === ' ') {
           ev.preventDefault();
-          toggleCard();
+          toggleCard(ev);
+        } else if (ev.key === 'Escape' && card.classList.contains('is-expanded')) {
+          setExpanded(false);
         }
       });
     });
