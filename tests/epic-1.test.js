@@ -197,10 +197,10 @@ test('SnapshotCache serves Cover & Chapters in < 50ms with lang + hreflang parit
   assert.match(notFoundEs.body, /<html[^>]+lang=["']es["']/i);
 });
 
-test('Cover (/ and /es/) honors zero-button hero, 15 lots, no FAQs, Admin Hub lock banner, Parents Hub nav, and zero Teachers Hub refs', async () => {
-  for (const [route, expectedHubHref] of [
-    ['/', '/parents-hub/'],
-    ['/es/', '/es/parents-hub/']
+test('Cover (/ and /es/) honors zero-button hero, 15 lots, no FAQs, Admin Hub lock banner, and utility bar hub links', async () => {
+  for (const [route, expectedParentsHref, expectedTeachersHref] of [
+    ['/', '/parents-hub/', '/teachers-hub/'],
+    ['/es/', '/es/parents-hub/', '/es/teachers-hub/']
   ]) {
     const res = await mockRequest(route);
     const heroMatch = res.body.match(/<section\b[^>]*class=["'][^"']*\brws-scenic-hero\b[^"']*["'][^>]*>([\s\S]*?)<\/section>/i);
@@ -208,8 +208,8 @@ test('Cover (/ and /es/) honors zero-button hero, 15 lots, no FAQs, Admin Hub lo
     assert.equal(/<a\b|<button\b/i.test(heroMatch[1]), false, `${route} hero must have 0 links/buttons`);
     assert.match(res.body, /15\s+(?:residential\s+lots|lotes\s+residenciales)/i);
     assert.match(res.body, /Admin Hub/i);
-    assert.ok(res.body.includes(`href="${expectedHubHref}"`), `${route} must link to ${expectedHubHref} in header nav`);
-    assert.equal(/Teachers Hub|teachers-hub/i.test(res.body), false, `${route} must not reference Teachers Hub`);
+    assert.ok(res.body.includes(`href="${expectedParentsHref}"`), `${route} must link to ${expectedParentsHref} in utility bar`);
+    assert.ok(res.body.includes(`href="${expectedTeachersHref}"`), `${route} must link to ${expectedTeachersHref} in utility bar`);
     assert.equal(/rws-faq-accordion|"FAQPage"/i.test(res.body), false, `${route} must not embed FAQs`);
   }
 });
