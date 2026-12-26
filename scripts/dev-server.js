@@ -1265,9 +1265,14 @@ async function handleRequest(req, res) {
           });
           return;
         }
-        const gateUrl = `${locale === 'es' ? '/es/hub-gate/' : '/hub-gate/'}?scope=${hubScope}&error=invalid_password&return_to=${encodeURIComponent(safeReturnTo)}`;
+        const referer = String(req.headers.referer || '');
+        const gateUrl =
+          hubScope === 'parent' && !referer.includes('/hub-gate')
+            ? `${locale === 'es' ? '/es/parents-hub/' : '/parents-hub/'}?error=invalid_password`
+            : `${locale === 'es' ? '/es/hub-gate/' : '/hub-gate/'}?scope=${hubScope}&error=invalid_password&return_to=${encodeURIComponent(safeReturnTo)}`;
         res.writeHead(303, {
           Location: gateUrl,
+          'X-Robots-Tag': 'noindex, nofollow',
           'Cache-Control': 'private, no-store, no-cache, must-revalidate'
         });
         res.end();
@@ -1415,10 +1420,48 @@ async function handleRequest(req, res) {
       pathname.startsWith('/es/teachers-hub/');
 
     let hubAuthHeaders = {};
-    if (isParentsHubPath || isTeachersHubPath) {
-      const requiredScope = isTeachersHubPath ? 'teacher' : 'parent';
-      const cookieName =
-        requiredScope === 'teacher' ? 'rws_teacher_session' : 'rws_parent_session';
+    if (isParentsHubPath) {
+      if (pathname === '/parents-hub' || pathname === '/es/parents-hub') {
+        const query = parsedUrl.search || '';
+        res.writeHead(
+          301,
+          getSecurityHeadersForPath(pathname, {
+            Location: `${pathname}/${query}`
+          })
+        );
+        res.end();
+        return;
+      }
+
+      const cookies = parseCookies(req.headers.cookie);
+      const verifiedSession = verifyHubSessionToken(cookies.rws_parent_session, 'parent');
+
+      hubAuthHeaders = {
+        'X-Hub-Scope': 'parent',
+        'X-Hub-Authenticated': verifiedSession ? 'true' : 'false'
+      };
+
+      if (!verifiedSession) {
+        const isEs = pathname.startsWith('/es/');
+        const loginTemplatePath = path.join(
+          SITE_ROOT,
+          isEs ? 'es/parents-hub/login.html' : 'parents-hub/login.html'
+        );
+        if (fs.existsSync(loginTemplatePath)) {
+          res.writeHead(
+            200,
+            getSecurityHeadersForPath(pathname, {
+              'Content-Type': 'text/html; charset=utf-8',
+              ...hubAuthHeaders
+            })
+          );
+          fs.createReadStream(loginTemplatePath).pipe(res);
+          return;
+        }
+      }
+    } else if (isTeachersHubPath) {
+      const requiredScope = 'teacher';
+      const cookieName = 'rws_teacher_session';
       const cookies = parseCookies(req.headers.cookie);
       const verifiedSession = verifyHubSessionToken(cookies[cookieName], requiredScope);
 

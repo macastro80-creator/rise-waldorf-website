@@ -142,7 +142,7 @@
     "parents-hub": {
       "en": "/parents-hub/",
       "es": "/es/parents-hub/",
-      "nav_group": "v2_deferred",
+      "nav_group": "header",
       "indexable": false
     },
     "teachers-hub": {

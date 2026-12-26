@@ -33,6 +33,7 @@
           <li><a href="/es/rise-community/" class="rws-nav__link"><span class="rws-nav__step">04</span>Comunidad</a></li>
           <li><a href="/es/admissions-tuition/" class="rws-nav__link"><span class="rws-nav__step">05</span>Admisiones</a></li>
           <li><a href="/es/faq/" class="rws-nav__link">FAQ</a></li>
+          <li><a href="/es/parents-hub/" class="rws-nav__link rws-nav__link--portal"><svg class="rws-nav__lock" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Parents Hub</span></a></li>
         </ul>
         <div class="rws-nav__mobile-cta">
           <a href="/es/visit/" class="rws-btn rws-btn--primary" aria-current="page" style="width:100%;">Visitar la Escuela</a>
@@ -45,7 +46,7 @@
         <div class="rws-header__tagline" aria-hidden="true">
           <img src="/assets/images/home/leaf-header-clean.png" width="36" height="42" alt="" class="rws-header__leaf" />
           <div class="rws-header__script">
-            Niños<br />Comunidad<br />Un Mundo Más Hermoso
+            Mente<br />Corazón<br />Manos
           </div>
         </div>
 
@@ -63,7 +64,8 @@
 
   <main id="main-content">
     <!-- 1. FORMULARIO UNIFICADO DE CONVERSIÓN Y QUÉ ESPERAR -->
-    <section id="visit-request" class="rws-section rws-reveal" aria-labelledby="visit-hero-heading">
+    <section id="visit-request" class="rws-section rws-section--botanical rws-reveal" aria-labelledby="visit-hero-heading">
+      <img src="/assets/images/home/leaf-left-clean.png" width="145" height="127" alt="" aria-hidden="true" loading="lazy" class="rws-botanical rws-botanical--bottom-left" />
       <div class="rws-container">
         <div class="rws-hero__grid" style="align-items: start;">
           <!-- COLUMNA IZQUIERDA -->
@@ -124,7 +126,7 @@
                 <strong>Horario:</strong> Lunes a viernes, 8:00 a. m. – 2:00 p. m.
               </p>
               <p style="font-size: var(--text-sm); color: var(--color-ink-muted); margin-bottom: 0;">
-                Santa Elena de General Viejo, Pérez Zeledón, Costa Rica · <a href="#school-calendar">Ver semanas abiertas abajo &darr;</a>
+                Santa Elena de General Viejo, Pérez Zeledón, Costa Rica · <a href="#campus-location">Ver mapa y cómo llegar &darr;</a> · <a href="#school-calendar">Ver semanas abiertas abajo &darr;</a>
               </p>
             </div>
           </div>
@@ -432,8 +434,57 @@
       </div>
     </section>
 
-    <!-- 2. CALENDARIO ESCOLAR PÚBLICO (Hidratado estrictamente con visibility === 'public') -->
-    <section id="school-calendar" class="rws-section rws-section--deep rws-reveal" aria-labelledby="visit-calendar-heading">
+    <!-- 2. UBICACIÓN DEL CAMPUS Y CÓMO LLEGAR (Pin oficial de Google Maps) -->
+    <section id="campus-location" class="rws-section rws-section--alt rws-section--botanical rws-reveal" aria-labelledby="campus-location-heading">
+      <img src="/assets/images/home/leaf-sprig-center-clean.png" width="120" height="95" alt="" aria-hidden="true" loading="lazy" class="rws-botanical rws-botanical--sprig-right" />
+      <div class="rws-container">
+        <div class="rws-location-grid">
+          <div>
+            <span class="rws-eyebrow">Cómo Llegar · Pérez Zeledón</span>
+            <h2 id="campus-location-heading">En el valle montañoso de Santa Elena, Pérez Zeledón.</h2>
+            <p class="rws-location-address">Santa Elena de General Viejo, Pérez Zeledón, Costa Rica</p>
+            <p style="color: var(--color-ink-muted); margin-bottom: 0;">
+              Nuestro campus está en las montañas de la Zona Sur, en Pérez Zeledón (no en Santa Elena de Monteverde). Siga el pin del mapa o escriba a Jaky antes de su visita si desea indicaciones de llegada.
+            </p>
+            <ul class="rws-location-highlights">
+              <li><span class="rws-location-highlights__dot" aria-hidden="true"></span><span><strong>Faldas del Cerro Chirripó (~700–900 m)</strong> — clima fresco de montaña todo el año</span></li>
+              <li><span class="rws-location-highlights__dot" aria-hidden="true"></span><span><strong>A 15–20 minutos de San Isidro de El General</strong> — hospital y todos los servicios</span></li>
+              <li><span class="rws-location-highlights__dot" aria-hidden="true"></span><span><strong>A 45–50 minutos</strong> de las playas del Pacífico (Dominical y Uvita)</span></li>
+            </ul>
+            <div class="rws-location-actions">
+              <a href="https://maps.google.com/?cid=12339780837662283924&amp;g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAMYASAF" class="rws-btn rws-btn--primary" target="_blank" rel="noopener noreferrer" style="border-radius: var(--radius-pill);">
+                <span>Abrir en Google Maps</span>
+                <span aria-hidden="true">&nearr;</span>
+              </a>
+              <a href="https://wa.me/50670117892" class="rws-btn rws-btn--secondary" target="_blank" rel="noopener noreferrer" style="border-radius: var(--radius-pill);">
+                <span>Escribir a Jaky por WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="rws-map-frame">
+            <div class="rws-map-frame__viewport">
+              <iframe src="https://maps.google.com/maps?cid=12339780837662283924&amp;hl=es&amp;z=13&amp;output=embed"
+                      class="rws-map-frame__iframe"
+                      title="Mapa de ubicación de RISE Waldorf School en Santa Elena de General Viejo, Pérez Zeledón, Costa Rica"
+                      loading="lazy"
+                      allowfullscreen
+                      referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="rws-map-frame__caption">
+              <span class="rws-map-frame__caption-place">
+                <span aria-hidden="true">&#128205;</span> RISE Waldorf School · Santa Elena, Pérez Zeledón
+              </span>
+              <a href="https://maps.google.com/?cid=12339780837662283924&amp;g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAMYASAF" target="_blank" rel="noopener noreferrer">Ver mapa más grande &nearr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CALENDARIO ESCOLAR PÚBLICO (Hidratado estrictamente con visibility === 'public') -->
+    <section id="school-calendar" class="rws-section rws-section--deep rws-section--botanical rws-reveal" aria-labelledby="visit-calendar-heading">
+      <img src="/assets/images/home/leaf-right-clean.png" width="158" height="161" alt="" aria-hidden="true" loading="lazy" class="rws-botanical rws-botanical--top-right" />
       <div class="rws-container">
         <span class="rws-eyebrow">Calendario Escolar Público 2026–2027</span>
         <h2 id="visit-calendar-heading">Semanas de clases activas, festivales y vacaciones.</h2>
@@ -510,7 +561,7 @@
           <p><a href="mailto:admissions@crwaldorf.org" class="rws-footer__link">admissions@crwaldorf.org</a></p>
           <p><a href="mailto:jakelinj@crwaldorf.org" class="rws-footer__link">jakelinj@crwaldorf.org</a></p>
           <p>Lunes a viernes, 8:00 a. m. – 2:00 p. m.</p>
-          <p>Santa Elena, Pérez Zeledón, Costa Rica</p>
+          <p>Santa Elena, Pérez Zeledón, Costa Rica · <a href="https://maps.google.com/?cid=12339780837662283924&amp;g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAMYASAF" class="rws-footer__link" target="_blank" rel="noopener noreferrer" style="min-height:auto; text-decoration:underline;">Google Maps &nearr;</a></p>
           <div style="margin-top: var(--space-sm);">
             <a href="/es/application/" class="rws-btn rws-btn--light" style="border-radius: var(--radius-pill); padding: 0.5rem 1.2rem; font-size: 0.9rem;">Solicitud de Trial &rarr;</a>
           </div>

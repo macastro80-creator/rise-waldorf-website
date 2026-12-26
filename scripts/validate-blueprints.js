@@ -236,7 +236,7 @@ function runValidation(options = { quiet: false }) {
       }
     }
 
-    // Zero v2 Hub Leaks across ALL public pages (excludes v2 hubs themselves, hub-gate, and _specimen)
+    // Zero Teachers Hub Leaks across ALL public pages (excludes v2 hubs themselves, hub-gate, and _specimen)
     const isV2HubExempt =
       relFromSite.startsWith('parents-hub/') ||
       relFromSite.startsWith('es/parents-hub/') ||
@@ -246,9 +246,9 @@ function runValidation(options = { quiet: false }) {
       relFromSite.startsWith('es/hub-gate/') ||
       relFromSite.startsWith('_specimen/');
     if (!isV2HubExempt) {
-      if (/\/(?:es\/)?parents-hub\/|\/(?:es\/)?teachers-hub\//i.test(htmlWithoutComments)) {
+      if (/\/(?:es\/)?teachers-hub\//i.test(htmlWithoutComments)) {
         errors.push(
-          `[v2 Hub Leak] ${relPath} must not link to /parents-hub/ or /teachers-hub/ in v1`
+          `[v2 Hub Leak] ${relPath} must not link to /teachers-hub/ in v1`
         );
       }
     }
