@@ -21,7 +21,7 @@ npm run validate
 npm test
 ```
 
-When the dev server is running, you can inspect the public site at `http://localhost:4321/` (English) and `http://localhost:4321/es/` (Spanish), plus the living design specimen at `http://localhost:4321/_specimen/`.
+When the dev server is running, you can inspect the public site at `http://localhost:3000/` (English) and `http://localhost:3000/es/` (Spanish), plus the living design specimen at `http://localhost:3000/_specimen/` (automatically falls back to port `4321` if `3000` is in use).
 
 ---
 
