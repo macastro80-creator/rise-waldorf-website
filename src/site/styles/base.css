@@ -130,6 +130,34 @@ img, picture, video, svg {
   transform: rotate(-1.5deg);
 }
 
+.rws-marginalia--link {
+  color: var(--color-terracotta);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: rgba(183, 111, 88, 0.55);
+  text-underline-offset: 0.25em;
+  padding-block: 0.45rem;
+  transition: color 0.18s ease, text-decoration-color 0.18s ease, transform 0.18s ease;
+}
+
+.rws-marginalia--link:hover,
+.rws-marginalia--link:focus-visible {
+  color: var(--color-forest-dark);
+  text-decoration-color: var(--color-forest-dark);
+  transform: rotate(-1.5deg) translateX(4px);
+}
+
+.rws-marginalia__arrow {
+  display: inline-block;
+  margin-left: 0.3em;
+  transition: transform 0.18s ease;
+}
+
+.rws-marginalia--link:hover .rws-marginalia__arrow,
+.rws-marginalia--link:focus-visible .rws-marginalia__arrow {
+  transform: translateX(4px);
+}
+
 /* Screen-reader only utility (FR-5 progression diagram text equivalent) */
 .sr-only {
   position: absolute;
