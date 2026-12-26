@@ -2321,6 +2321,130 @@
   color: var(--color-forest-dark);
 }
 
+/* Editorial Campus Location & Warm Framed Google Map */
+.rws-location-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+.rws-location-address {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+  font-weight: 600;
+  color: var(--color-forest-dark);
+  line-height: 1.25;
+  margin-bottom: var(--space-sm);
+}
+
+.rws-location-highlights {
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+  margin: var(--space-md) 0 var(--space-lg);
+  padding: 0;
+}
+
+.rws-location-highlights li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--color-ink);
+  background: var(--color-sage-tint);
+  border: 1px solid rgba(132, 148, 119, 0.35);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.85rem;
+}
+
+.rws-location-highlights__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-forest);
+  flex-shrink: 0;
+  margin-top: 0.42rem;
+}
+
+.rws-location-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.rws-map-frame {
+  background: var(--color-warm-paper-elevated);
+  border: 1.5px solid var(--color-warm-paper-border);
+  border-radius: var(--radius-lg);
+  padding: 0.65rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.rws-map-frame__viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 310px;
+  border-radius: calc(var(--radius-lg) - 6px);
+  overflow: hidden;
+  background: var(--color-sage-tint);
+  border: 1px solid rgba(64, 87, 71, 0.14);
+}
+
+.rws-map-frame__iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: sepia(16%) saturate(86%) hue-rotate(-5deg) contrast(97%) brightness(99%);
+  transition: filter 0.35s ease;
+}
+
+.rws-map-frame:hover .rws-map-frame__iframe,
+.rws-map-frame:focus-within .rws-map-frame__iframe {
+  filter: sepia(5%) saturate(96%) contrast(99%);
+}
+
+.rws-map-frame__caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.65rem 0.45rem 0.15rem;
+  font-size: var(--text-xs);
+  color: var(--color-ink-muted);
+}
+
+.rws-map-frame__caption-place {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  color: var(--color-forest-dark);
+}
+
+.rws-map-frame__caption a {
+  color: var(--color-forest);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 960px) {
+  .rws-location-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rws-map-frame__viewport {
+    min-height: 270px;
+    aspect-ratio: 4 / 3;
+  }
+}
+
 /* ==========================================================================
    15. PUBLIC SCHOOL CALENDAR (UX-DR9, FR-9, FR-12, NFR-6)
    Non-color-only coding: tint + icon + explicit text label
