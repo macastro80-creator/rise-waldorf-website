@@ -1,0 +1,287 @@
+{
+  "schema_version": "1.0",
+  "school_year": "2026-2027",
+  "description": "Bilingual (EN/ES) Immediate Welcome Letter (slot 0), 12 Monthly Rhythm of the Year / Aspirational Letters (slots 1..12, calendar_month 1..12), and Post-Visit follow-up template (slot 99).",
+  "letters": [
+    {
+      "id": "letter-slot-0-welcome",
+      "slot_number": 0,
+      "calendar_month": null,
+      "festival_milestone": "welcome",
+      "send_cadence_days": 0,
+      "is_active": true,
+      "translations_jsonb": {
+        "en": {
+          "subject": "Welcome to RISE Waldorf School — Your Next Steps",
+          "preview_text": "Thank you for reaching out! Here are the 4 steps for our admissions process and Amanda's Calendly link.",
+          "body_markdown": "Hello {{parent_names}},\n\nThank you for reaching out and for your interest in RISE Waldorf School. We are delighted to hear about {{children_names}} and to share the living rhythm of our school in Santa Elena de General Viejo, Pérez Zeledón.\n\nYou can explore our programs, philosophy, teachers, and transparent tuition anytime at https://crwaldorf.org.\n\nBelow are the steps for our admissions process:\n\n1. **Online Application:** Complete the Experience Day / Two-Day Trial Registration form at {{application_url}} (if you have not already).\n2. **Interview with Director Amanda Easton:** Schedule your 45-minute call using Amanda's Calendly link: {{calendly_url}}.\n3. **Two-Day Trial:** Once the interview is complete, you will receive an email with all the details to coordinate the two-day trial visit (wholesome snack and lunch are provided by the school kitchen).\n4. **Enrollment Process:** After the trial days, we will guide you through the final enrollment steps and documentation.\n\n{{lot_interest_block}}\n\nOver the coming year, you will also receive our short **Monthly Rhythm of the Year** letters—one for each month—sharing the seasonal festivals, garden life, and Waldorf pedagogy alive in our classrooms. You may unsubscribe at any time with a single click below.\n\nPlease let us know if you have any questions as you get started. We look forward to connecting with you!\n\nWarm regards,\n**Jakelin \"Jaky\" Jiron Arias**\nRise School Coordinator\njakelinj@crwaldorf.org · (506) 7011 7892"
+        },
+        "es": {
+          "subject": "Bienvenida a RISE Waldorf School — Sus próximos pasos",
+          "preview_text": "¡Gracias por escribirnos! Aquí tiene los 4 pasos de nuestro proceso de admisión y el enlace de Calendly de Amanda.",
+          "body_markdown": "Hola {{parent_names}},\n\nGracias por ponerse en contacto y por su interés en RISE Waldorf School. Nos alegra muchísimo conocer sobre {{children_names}} y compartir con ustedes el ritmo vivo de nuestra escuela en Santa Elena de General Viejo, Pérez Zeledón.\n\nPueden explorar nuestros programas, filosofía, maestros y costos transparentes en cualquier momento en https://crwaldorf.org/es/.\n\nA continuación les compartimos los pasos de nuestro proceso de admisión:\n\n1. **Solicitud en línea:** Completen el formulario de Registro de Día de Experiencia / Trial de dos días en {{application_url}} (si aún no lo han completado).\n2. **Entrevista con la directora Amanda Easton:** Agenden su conversación de 45 minutos en el enlace de Calendly de Amanda: {{calendly_url}}.\n3. **Trial de dos días:** Una vez realizada la entrevista, recibirán un correo con todos los detalles para coordinar la visita de prueba de dos días (la cocina escolar brinda merienda y almuerzo).\n4. **Proceso de inscripción:** Después de los días de prueba, los guiaremos en los pasos finales de matrícula y documentación.\n\n{{lot_interest_block}}\n\nDurante el próximo año también recibirán nuestras breves cartas del **Ritmo Mensual del Año** —una por cada mes— compartiendo los festivales estacionales, la vida en la huerta y la pedagogía Waldorf presente en nuestras aulas. Pueden cancelar su suscripción en cualquier momento con un solo clic abajo.\n\nQuedamos atentos a cualquier pregunta al comenzar este camino. ¡Será un gusto conectar con ustedes!\n\nUn cálido saludo,\n**Jakelin \"Jaky\" Jiron Arias**\nCoordinadora Escolar de RISE\njakelinj@crwaldorf.org · (506) 7011 7892"
+        }
+      }
+    },
+    {
+      "id": "letter-slot-1-jan",
+      "slot_number": 1,
+      "calendar_month": 1,
+      "festival_milestone": "new_year_beginnings",
+      "send_cadence_days": 30,
+      "is_active": true,
+      "translations_jsonb": {
+        "en": {
+          "subject": "January at RISE — Returning to Rhythm & Fresh Beginnings",
+          "preview_text": "How we reopen the classrooms in January with gentle warmth, steady morning circles, and bare-earth garden planting.",
+          "body_markdown": "Dear {{parent_names}},\n\nIn January, the dry-season breeze sweeps across Pérez Zeledón and the RISE campus wakes back up to children's laughter. As our students return from holiday break, teachers focus on **re-establishing a calm, predictable rhythm**—Morning Circle, unhurried outdoor play, and hands-on garden bed preparation.\n\nIn Waldorf education, clear rhythm lowers anxiety and frees energy for joyful learning. When children know what comes next in the day and the week, their minds settle and their curiosity opens naturally.\n\nIf you are planning a visit or Two-Day Trial for {{children_names}} this term, January and February are wonderful months to see the classrooms settling into their Main Lesson blocks.\n\nWarmly,\nAmanda, Jaky & the RISE Faculty"
+        },
+        "es": {
+          "subject": "Enero en RISE — Regreso al ritmo y nuevos comienzos",
+          "preview_text": "Cómo reabrimos las aulas en enero con calidez, rondas matutinas serenas y siembra renovada en la huerta.",
+          "body_markdown": "Queridos {{parent_names}},\n\nEn enero, la brisa de la estación seca cruza Pérez Zeledón y el campus de RISE despierta nuevamente con las risas de los niños. Al regresar del descanso, los maestros se enfocan en **restablecer un ritmo sereno y predecible**: Ronda Matutina, juego libre sin prisas y preparación de las camas de la huerta.\n\nEn la pedagogía Waldorf, un ritmo claro reduce la ansiedad y libera energía para aprender con alegría. Cuando los niños saben qué viene después en su día y su semana, su mente se calma y su curiosidad florece con naturalidad.\n\nSi están planeando una visita o un Trial de dos días para {{children_names}} este período, enero y febrero son meses hermosos para ver las aulas entrando en sus bloques de Clase Principal.\n\nCon cariño,\nAmanda, Jaky y el equipo docente de RISE"
+        }
+      }
+    },
+    {
+      "id": "letter-slot-2-feb",
+      "slot_number": 2,
+      "calendar_month": 2,
+      "festival_milestone": "dry_season_craft",
+      "send_cadence_days": 30,
+      "is_active": true,
+      "translations_jsonb": {
+        "en": {
+          "subject": "February at RISE — Handwork, Patience & River Walks",
+          "preview_text": "Why knitting, woodworking, and sunny February field walks strengthen executive function and deep math readiness.",
+          "body_markdown": "Dear {{parent_names}},\n\nFebruary brings bright dry-season mornings ideal for outdoor river studies, carpentry, and quiet handwork under the open-air pavilion. Watching a second grader knit row by row or a fourth grader sand a wooden spoon reveals something central to Waldorf pedagogy: **the thinking life grows through the working hand**.\n\nFine-motor focus, crossing the midline, and finishing what we begin directly support reading fluency, mathematical thinking, and emotional resilience.\n\nWe would love to show {{children_names}} our craft tables and garden trails whenever your family is ready to visit.\n\nWarmly,\nAmanda, Jaky & the RISE Faculty"
+        },
+        "es": {
+          "subject": "Febrero en RISE — Labores manuales, paciencia y caminatas al río",
+          "preview_text": "Por qué tejer, trabajar la madera y caminar bajo el sol de febrero fortalecen la atención y el pensamiento matemático.",
+          "body_markdown": "Queridos {{parent_names}},\n\nFebrero nos regala mañanas luminosas de estación seca ideales para estudios del río, carpintería y labores manuales bajo el pabellón abierto. Ver a un niño de segundo grado tejiendo hilera tras hilera o a uno de cuarto lijando una cuchara de madera revela un principio central Waldorf: **el pensamiento crece a través de la mano que trabaja**.\n\nLa motricidad fina, el cruce de la línea media y la constancia de terminar lo que comenzamos sostienen directamente la lectura fluida, las matemáticas y la resiliencia emocional.\n\nNos encantaría mostrarle a {{children_names}} nuestras mesas de oficios y senderos cuando su familia esté lista para visitarnos.\n\nCon cariño,\nAmanda, Jaky y el equipo docente de RISE"
+        }
+      }
+    },
+    {
+      "id": "letter-slot-3-mar",
+      "slot_number": 3,
+      "calendar_month": 3,
+      "festival_milestone": "harvest_bread_baking",
+      "send_cadence_days": 30,
+      "is_active": true,
+      "translations_jsonb": {
+        "en": {
+          "subject": "March at RISE — Warm Bread, Recorders & Growing Independence",
+          "preview_text": "From Kindergarten bread-baking days to elementary recorder ensembles, how daily rhythm nourishes whole-child confidence.",
+          "body_markdown": "Dear {{parent_names}},\n\nBy March, the aroma of fresh sourdough and whole-grain buns drifts from our Kindergarten kitchen across the yard. Children knead dough with focused joy while older grades practice harmonies on wooden recorders and dive into storytelling, grammar, and living mathematics.\n\nIn Waldorf education, music and practical life are never side extras—they cultivate listening, cooperation, and deep inner order. Children who sing and bake together learn how to hold a group rhythm and respect every classmate's contribution.\n\nThinking of visiting with {{children_names}}? Reach out to Jaky at jakelinj@crwaldorf.org to explore open mornings.\n\nWarmly,\nAmanda, Jaky & the RISE Faculty"
+        },
+        "es": {
+          "subject": "Marzo en RISE — Pan tibio, flautas dulces y autonomía creciente",
+          "preview_text": "Desde los días de horneado en Kínder hasta los ensambles de flauta en primaria: cómo el ritmo diario nutre la confianza.",
+          "body_markdown": "Queridos {{parent_names}},\n\nEn marzo, el aroma del pan recién horneado viaja desde nuestra cocina de Kínder por todo el jardín. Los más pequeños amasan con concentración gozosa mientras los grados mayores practican armonías con flauta dulce y se sumergen en relatos, gramática y matemáticas vivas.\n\nEn la educación Waldorf, la música y la vida práctica nunca son accesorios: cultivan la escucha, la cooperación y el orden interior. Los niños que cantan y hornean juntos aprenden a sostener un ritmo compartido y a valorar el aporte de cada compañero.\n\n¿Piensan en visitarnos con {{children_names}}? Escriban a Jaky a jakelinj@crwaldorf.org para conocer las mañanas disponibles.\n\nCon cariño,\nAmanda, Jaky y el equipo docente de RISE"
+        }
+      }
+    },
+    {
+      "id": "letter-slot-4-apr",
+      "slot_number": 4,
+      "calendar_month": 4,
+      "festival_milestone": "rainy_season_renewal",
+      "send_cadence_days": 30,
+      "is_active": true,
+      "translations_jsonb": {
+        "en": {
+          "subject": "April at RISE — First Rains, Living Gardens & Wonder",
+          "preview_text": "Welcoming the return of the rains in Santa Elena and watching children learn stewardship from seed to table.",
+          "body_markdown": "Dear {{parent_names}},\n\nApril welcomes the first gentle rains back to Santa Elena, turning the hillsides emerald green overnight. In our school garden, children plant, water, mulch, and harvest—discovering biology, patience, and gratitude not through worksheets alone, but through soil on their hands and meals shared together.\n\nWe honor childhood as a living season. Experiencing nature's renewal helps children build a lifelong sense of responsibility for the earth and their community.\n\nIf {{children_names}} would thrive in a barefoot, nature-rooted learning center, we are here to answer your questions anytime.\n\nWarmly,\nAmanda, Jaky & the RISE Faculty"
+        },
+        "es": {
+          "subject": "Abril en RISE — Primeras lluvias, huerta viva y asombro",
+          "preview_text": "Dando la bienvenida al regreso de las lluvias en Santa Elena mientras los niños aprenden cuidado de la semilla a la mesa.",
+          "body_markdown": "Queridos {{parent_names}},\n\nAbril trae las primeras lluvias suaves a Santa Elena, tiñendo las montañas de verde esmeralda. En nuestra huerta escolar, los niños siembran, riegan, abonan y cosechan, descubriendo la biología, la paciencia y la gratitud no solo en cuadernos, sino con tierra en las manos y alimentos compartidos.\n\nHonramos la infancia como una estación viva. Vivir la renovación de la naturaleza ayuda a los niños a cultivar un sentido duradero de responsabilidad por la tierra y su comunidad.\n\nSi creen que {{children_names}} florecería en un centro de aprendizaje en contacto con la naturaleza, estamos aquí para conversar.\n\nCon cariño,\nAmanda, Jaky y el equipo docente de RISE"
+        }
+      }
+    },
+    {
+      "id": "letter-slot-5-may",
+      "slot_number": 5,
+      "calendar_month": 5,
+      "festival_milestone": "maypole_dance",
+      "send_cadence_days": 30,
+      "is_active": true,
+      "translations_jsonb": {
+        "en": {
+          "subject": "May at RISE — The Maypole Dance & Weaving Community",
+          "preview_text": "Ribbons, live recorder music, and joyous circle dances celebrating harmony across students, teachers, and families.",
+          "body_markdown": "Dear {{parent_names}},\n\nOne of the brightest traditions of our school year arrives in May: the **Maypole Dance**. On the central lawn, children, teachers, and parents gather with flower crowns and live recorder music to weave colorful ribbons around the pole.\n\nBeyond its beauty, the Maypole carries deep Waldorf meaning. Every child must watch their step, sing with the group, and move in rhythm with others—if one person rushes or pulls away, the braid unravels; when everyone moves with awareness, a radiant pattern emerges.\n\nThat is also what our community feels like for relocating and local families alike. We hope to welcome you and {{children_names}} to one of our seasonal celebrations soon.\n\nWarmly,\nAmanda, Jaky & the RISE Faculty"
+        },
+        "es": {
+          "subject": "Mayo en RISE — La Danza del Palo de Mayo y la comunidad tejida",
+          "preview_text": "Cintas de colores, música en vivo con flauta dulce y rondas alegres celebrando la armonía entre niños, maestros y familias.",
+          "body_markdown": "Queridos {{parent_names}},\n\nUna de las tradiciones más luminosas de nuestro año escolar llega en mayo: la **Danza del Palo de Mayo (Maypole Dance)**. En el jardín central, niños, maestros y padres se reúnen con coronas de flores y música en vivo para tejer cintas de colores alrededor del palo.\n\nMás allá de su belleza, esta danza guarda un profundo sentido Waldorf. Cada niño debe cuidar su paso, cantar con el grupo y moverse en ritmo con los demás: si uno se apresura, la trenza se deshace; cuando todos avanzan con conciencia, nace una trama radiante.\n\nAsí se siente también nuestra comunidad, tanto para familias locales como para quienes se mudan a la zona. Esperamos darles la bienvenida pronto junto a {{children_names}}.\n\nCon cariño,\nAmanda, Jaky y el equipo docente de RISE"
+        }
+      }
+    },
+    {
+      "id": "letter-slot-6-jun",
+      "slot_number": 6,
+      "calendar_month": 6,
+      "festival_milestone": "year_end_closing_reflection",
+      "send_cadence_days": 30,
+      "is_active": true,
+      "translations_jsonb": {
+        "en": {
+          "subject": "June at RISE — Narrative Reflections & Celebrating Growth",
+          "preview_text": "Closing the second term with narrative developmental reports instead of rankings, honoring every child's whole journey.",
+          "body_markdown": "Dear {{parent_names}},\n\nAs the second term draws to a close in June, our teachers pause to write rich **narrative developmental reports** for every student. Rather than reducing a child to a letter grade or ranking, we describe their academic growth in reading, writing, and math alongside their artistic voice, social kindness, and emerging will.\n\nWatching children grow from one year to the next—without fear of comparison—builds intrinsic motivation and a lifelong love of learning.\n\nIf you are preparing to move to Pérez Zeledón or planning for the upcoming August term with {{children_names}}, now is a wonderful moment to reach out.\n\nWarmly,\nAmanda, Jaky & the RISE Faculty"
+        },
+        "es": {
+          "subject": "Junio en RISE — Informes narrativos y celebración del crecimiento",
+          "preview_text": "Cerrando el segundo período con informes evolutivos narrativos en lugar de rankings, honrando el camino único de cada niño.",
+          "body_markdown": "Queridos {{parent_names}},\n\nAl acercarse el cierre del segundo período en junio, nuestros maestros se detienen a redactar **informes evolutivos narrativos** para cada estudiante. En vez de reducir a un niño a una nota o un puesto, describimos su avance académico en lectura, escritura y matemáticas junto con su voz artística, bondad social y voluntad en desarrollo.\n\nAcompañar su crecimiento año tras año —sin temor a la comparación— cultiva motivación intrínseca y amor genuino por aprender.\n\nSi están preparando su mudanza a Pérez Zeledón o planificando el próximo ciclo de agosto para {{children_names}}, este es un excelente momento para conversar.\n\nCon cariño,\nAmanda, Jaky y el equipo docente de RISE"
+        }
+      }
+    },
+    {
+      "id": "letter-slot-7-jul",
+      "slot_number": 7,
+      "calendar_month": 7,
+      "festival_milestone": "midyear_rest_and_prep",
+      "send_cadence_days": 30,
+      "is_active": true,
+      "translations_jsonb": {
+        "en": {
+          "subject": "July at RISE — Rest, Deep Play & Preparing the New Year",
+          "preview_text": "Why unscheduled summer rest matters—and how our teachers prepare the August classrooms with fresh beeswax and stories.",
+          "body_markdown": "Dear {{parent_names}},\n\nJuly is a quiet, restorative breath between school years. Inside the wooden pavilions, teachers repair furniture, refresh watercolor jars, plan Main Lesson stories, and deepen their own pedagogical study.\n\nIn Waldorf education, rest is not empty time; it is when everything a child learned takes root. Long mornings of free play, family hikes, and unhurried reading prepare the inner ground for August.\n\nIf you are exploring RISE for the new academic year starting in August, feel free to schedule your 45-minute call with Director Amanda Easton at {{calendly_url}}.\n\nWarmly,\nAmanda, Jaky & the RISE Faculty"
+        },
+        "es": {
+          "subject": "Julio en RISE — Descanso, juego profundo y preparación del nuevo año",
+          "preview_text": "Por qué importa el descanso sin prisas y cómo los maestros preparan las aulas de agosto con cera fresca e historias.",
+          "body_markdown": "Queridos {{parent_names}},\n\nJulio es una pausa serena y restauradora entre años escolares. Dentro de los pabellones de madera, los maestros reparan mobiliario, renuevan frascos de acuarela, planifican los relatos de Clase Principal y profundizan su propio estudio pedagógico.\n\nEn la educación Waldorf, descansar no es perder tiempo: es el momento en que todo lo aprendido echa raíces. Mañanas largas de juego libre, caminatas familiares y lectura sin prisa preparan el terreno interior para agosto.\n\nSi están explorando RISE para el nuevo año lectivo que inicia en agosto, pueden agendar su llamada de 45 minutos con la directora Amanda Easton en {{calendly_url}}.\n\nCon cariño,\nAmanda, Jaky y el equipo docente de RISE"
+        }
+      }
+    },
+    {
+      "id": "letter-slot-8-aug",
+      "slot_number": 8,
+      "calendar_month": 8,
+      "festival_milestone": "opening_school_year",
+      "send_cadence_days": 30,
+      "is_active": true,
+      "translations_jsonb": {
+        "en": {
+          "subject": "August at RISE — Welcome Back & Crossing the Threshold",
+          "preview_text": "How our school opens a new academic year with a warm greeting at the gate, sunflowers, and whole-family welcome.",
+          "body_markdown": "Dear {{parent_names}},\n\nIn August we open a brand-new school year! On the first morning, teachers greet every child by name at the garden gate with a warm handshake and a sunflower. Returning friends reconnect and new families step gently into a community where every adult knows every child.\n\nSmall class sizes—around 14 children with 2 teachers in Kindergarten and 4 to 10 students in Grades 1–6—mean no child disappears in a crowd.\n\nWe wish your family a joyful season and remain just a message away whenever you would like to coordinate a campus visit or trial for {{children_names}}.\n\nWarmly,\nAmanda, Jaky & the RISE Faculty"
+        },
+        "es": {
+          "subject": "Agosto en RISE — Regreso a clases y bienvenida en el portón",
+          "preview_text": "Cómo iniciamos el nuevo año escolar con saludos por nombre, girasoles y una cálida bienvenida a cada familia.",
+          "body_markdown": "Queridos {{parent_names}},\n\n¡En agosto abrimos un nuevo año escolar! La primera mañana, los maestros reciben a cada niño por su nombre en el portón de la huerta con un cálido apretón de manos y un girasol. Los amigos se reencuentran y las familias nuevas se integran con calma en una comunidad donde cada adulto conoce a cada niño.\n\nNuestros grupos pequeños —alrededor de 14 niños con 2 maestras en Kínder y de 4 a 10 estudiantes en Grados 1–6— garantizan que ningún niño se pierda entre la multitud.\n\nLes deseamos una hermosa temporada y seguimos a un mensaje de distancia para coordinar una visita o un trial para {{children_names}}.\n\nCon cariño,\nAmanda, Jaky y el equipo docente de RISE"
+        }
+      }
+    },
+    {
+      "id": "letter-slot-9-sep",
+      "slot_number": 9,
+      "calendar_month": 9,
+      "festival_milestone": "courage_and_service",
+      "send_cadence_days": 30,
+      "is_active": true,
+      "translations_jsonb": {
+        "en": {
+          "subject": "September at RISE — Stories of Courage & Outdoor Service",
+          "preview_text": "Honoring inner strength, cooperative games, and bilingual Spanish immersion woven into everyday campus life.",
+          "body_markdown": "Dear {{parent_names}},\n\nSeptember in Costa Rica invites us to reflect on community, peace, and courage. In our classrooms, children hear timeless stories of bravery and kindness, practice daily Spanish through songs and living conversation, and take on meaningful stewardship jobs around campus.\n\nWhen children experience real responsibility—tending a garden bed, sweeping a veranda, or helping a younger classmate tie their shoes—they discover quiet confidence that serves them for life.\n\nWhenever your family is curious to see this daily rhythm in person with {{children_names}}, our doors are open.\n\nWarmly,\nAmanda, Jaky & the RISE Faculty"
+        },
+        "es": {
+          "subject": "Septiembre en RISE — Relatos de valentía y servicio al aire libre",
+          "preview_text": "Honrando la fuerza interior, los juegos cooperativos y el español vivido cotidianamente dentro del campus.",
+          "body_markdown": "Queridos {{parent_names}},\n\nSeptiembre en Costa Rica nos invita a reflexionar sobre la comunidad, la paz y la valentía. En nuestras aulas, los niños escuchan historias atemporales de coraje y bondad, practican el español diario mediante cantos y conversación viva y asumen pequeñas tareas de cuidado en el campus.\n\nCuando los niños viven una responsabilidad real —cuidar una era de la huerta, barrer el corredor o ayudar a un compañero menor— descubren una confianza serena que los acompaña toda la vida.\n\nCuando deseen vivir este ritmo en persona junto a {{children_names}}, nuestras puertas están abiertas.\n\nCon cariño,\nAmanda, Jaky y el equipo docente de RISE"
+        }
+      }
+    },
+    {
+      "id": "letter-slot-10-oct",
+      "slot_number": 10,
+      "calendar_month": 10,
+      "festival_milestone": "enchanted_forest",
+      "send_cadence_days": 30,
+      "is_active": true,
+      "translations_jsonb": {
+        "en": {
+          "subject": "October at RISE — The Enchanted Forest Festival",
+          "preview_text": "Lanterns, oral storytelling, and wonder along the forest trails—why imagination is a foundation of real academics.",
+          "body_markdown": "Dear {{parent_names}},\n\nEvery October, our trails transform into the **Enchanted Forest** (*Bosque Encantado*). Families walk quietly beneath the trees as handmade lanterns glow, acoustic instruments echo through the greenery, and gentle stories unfold around each bend.\n\nIn Waldorf pedagogy, cultivating **vivid imagination** in childhood is not a detour from academics—it is the soil from which flexible thinking, creative problem-solving, and deep reading comprehension grow.\n\nWe treasure sharing these magical community evenings with families near and far. Warm thoughts to you and {{children_names}} this October!\n\nWarmly,\nAmanda, Jaky & the RISE Faculty"
+        },
+        "es": {
+          "subject": "Octubre en RISE — El Festival del Bosque Encantado",
+          "preview_text": "Faroles, narración oral y asombro por los senderos del bosque: por qué la imaginación sostiene los aprendizajes académicos.",
+          "body_markdown": "Queridos {{parent_names}},\n\nCada octubre, nuestros senderos se transforman en el **Bosque Encantado (Enchanted Forest)**. Las familias caminan en silencio bajo los árboles mientras brillan faroles hechos a mano, suenan instrumentos acústicos y nacen relatos suaves en cada curva del camino.\n\nEn la pedagogía Waldorf, cultivar una **imaginación viva** en la infancia no es alejarse de lo académico: es el suelo fértil donde crecen el pensamiento flexible, la resolución creativa de problemas y la comprensión lectora profunda.\n\nAtesoramos compartir estas tardes mágicas con familias cercanas y lejanas. ¡Un cálido abrazo para ustedes y {{children_names}} en este octubre!\n\nCon cariño,\nAmanda, Jaky y el equipo docente de RISE"
+        }
+      }
+    },
+    {
+      "id": "letter-slot-11-nov",
+      "slot_number": 11,
+      "calendar_month": 11,
+      "festival_milestone": "gratitude_and_lantern_preparation",
+      "send_cadence_days": 30,
+      "is_active": true,
+      "translations_jsonb": {
+        "en": {
+          "subject": "November at RISE — Gratitude, Parent Partnership & Inner Light",
+          "preview_text": "Preparing handmade gifts, gathering for parent education evenings, and strengthening our whole-family learning community.",
+          "body_markdown": "Dear {{parent_names}},\n\nNovember invites stillness, gratitude, and preparation for the close of the calendar year. Parents and teachers gather in the evening to share reflections on child development, learn handwork projects together, and build the authentic relationships that hold our students steady.\n\nAt RISE, we believe supporting children means supporting the adults around them. When home and school share warmth, clear boundaries, and open communication for repair, children feel deeply safe to grow.\n\nThank you for walking alongside us in spirit this year. We are always glad to connect about {{children_names}}.\n\nWarmly,\nAmanda, Jaky & the RISE Faculty"
+        },
+        "es": {
+          "subject": "Noviembre en RISE — Gratitud, alianza familiar y luz interior",
+          "preview_text": "Preparando regalos hechos a mano, encuentros de formación para padres y fortaleciendo nuestra comunidad educativa.",
+          "body_markdown": "Queridos {{parent_names}},\n\nNoviembre invita a la quietud, la gratitud y la preparación para el cierre del año calendario. Padres y maestros nos reunimos por la tarde para reflexionar sobre el desarrollo infantil, compartir proyectos manuales y fortalecer los lazos auténticos que sostienen a nuestros niños.\n\nEn RISE creemos que acompañar a los niños significa acompañar también a los adultos a su alrededor. Cuando hogar y escuela comparten calidez, límites claros y comunicación abierta para reparar, los niños se sienten profundamente seguros para crecer.\n\nGracias por caminar con nosotros este año. Siempre nos alegra conversar sobre {{children_names}}.\n\nCon cariño,\nAmanda, Jaky y el equipo docente de RISE"
+        }
+      }
+    },
+    {
+      "id": "letter-slot-12-dec",
+      "slot_number": 12,
+      "calendar_month": 12,
+      "festival_milestone": "advent_spiral_and_nativity_play",
+      "send_cadence_days": 30,
+      "is_active": true,
+      "translations_jsonb": {
+        "en": {
+          "subject": "December at RISE — The Advent Spiral & Nativity Play",
+          "preview_text": "Candlelight, evergreen boughs, choral harmony, and quiet reverence as our whole community closes the calendar year.",
+          "body_markdown": "Dear {{parent_names}},\n\nIn December, our campus turns toward quiet reverence and radiant community warmth with two beloved traditions: **The Advent Spiral** and **The Nativity Play**.\n\nAt the Advent Spiral, each child walks alone through an evergreen path lit by gentle music to kindle their own beeswax candle—carrying a living picture of courage and inner light. Days later, our students, teachers, and families fill the hall with choral songs, recorders, and the annual Nativity Play.\n\nAs the year closes, we send heartfelt wishes to you and {{children_names}}. Whenever your path leads you to Santa Elena, we would be honored to welcome you.\n\nWarmly,\nAmanda, Jaky & the RISE Faculty"
+        },
+        "es": {
+          "subject": "Diciembre en RISE — La Espiral de Adviento y la Pastorela de Navidad",
+          "preview_text": "Luz de velas, ramas verdes, canto coral y profunda reverencia mientras nuestra comunidad despide el año calendario.",
+          "body_markdown": "Queridos {{parent_names}},\n\nEn diciembre, nuestro campus se envuelve en quietud y calidez comunitaria con dos tradiciones entrañables: **La Espiral de Adviento (Advent Spiral)** y la **Pastorela de Navidad (Nativity Play)**.\n\nEn la Espiral de Adviento, cada niño recorre con calma un sendero verde acompañado de música suave para encender su propia vela de cera de abeja, llevando consigo una imagen viva de valentía y luz interior. Días después, estudiantes, maestros y familias llenan el salón de canto coral, flautas dulces y nuestra obra anual.\n\nAl cerrar el año, enviamos nuestros mejores deseos a ustedes y a {{children_names}}. Cuando su camino los traiga a Santa Elena, será un honor recibirlos.\n\nCon cariño,\nAmanda, Jaky y el equipo docente de RISE"
+        }
+      }
+    },
+    {
+      "id": "letter-slot-99-post-visit",
+      "slot_number": 99,
+      "calendar_month": null,
+      "festival_milestone": "post_visit",
+      "send_cadence_days": 0,
+      "is_active": true,
+      "translations_jsonb": {
+        "en": {
+          "subject": "Thank you for visiting RISE Waldorf School",
+          "preview_text": "We loved welcoming your family! Share a quick reflection and see how to schedule your Two-Day Trial.",
+          "body_markdown": "Dear {{parent_names}},\n\nThank you so much for spending time with us at RISE Waldorf School. It was a joy to welcome you and share our daily rhythm, gardens, and classrooms.\n\nWhen you have a quiet moment, we would love to hear how your family experienced the visit—what resonated, how {{children_names}} felt, and any questions that came up afterwards:\n\nShare your brief reflection here: /visit/feedback/?token={{feedback_token}}\n\nWhenever you feel ready for the next step, we would be glad to invite {{children_names}} for a **Two-Day Trial** (with snack and lunch provided by our kitchen). You can complete the Experience Day Registration at {{application_url}} or schedule a 45-minute call with Director Amanda Easton at {{calendly_url}}.\n\n{{lot_interest_block}}\n\nWarmly,\n**Jakelin \"Jaky\" Jiron Arias**\nRise School Coordinator\njakelinj@crwaldorf.org · (506) 7011 7892"
+        },
+        "es": {
+          "subject": "Gracias por visitar RISE Waldorf School",
+          "preview_text": "¡Nos encantó recibir a su familia! Comparta una breve reflexión y conozca cómo coordinar su Trial de dos días.",
+          "body_markdown": "Queridos {{parent_names}},\n\nMuchas gracias por compartir una mañana con nosotros en RISE Waldorf School. Fue una alegría recibirlos y mostrarles nuestro ritmo diario, la huerta y las aulas.\n\nCuando tengan un momento tranquilo, nos encantaría conocer cómo vivió su familia la visita, cómo se sintió {{children_names}} y cualquier pregunta que haya surgido:\n\nCompartan su breve reflexión aquí: /es/visit/feedback/?token={{feedback_token}}\n\nCuando se sientan listos para el siguiente paso, con mucho gusto invitamos a {{children_names}} a un **Trial de dos días** (con merienda y almuerzo preparados en nuestra cocina). Pueden completar el Registro en {{application_url}} o agendar una conversación de 45 minutos con la directora Amanda Easton en {{calendly_url}}.\n\n{{lot_interest_block}}\n\nCon cariño,\n**Jakelin \"Jaky\" Jiron Arias**\nCoordinadora Escolar de RISE\njakelinj@crwaldorf.org · (506) 7011 7892"
+        }
+      }
+    }
+  ]
+}

@@ -31,7 +31,10 @@ const LOCAL_STORE_PATH = path.join(ROOT_DIR, 'src', 'db', 'local-store.json');
 const TEACHERS_SEED_PATH = path.join(ROOT_DIR, 'seeds', 'teachers.json');
 const CALENDAR_SEED_PATH = path.join(ROOT_DIR, 'seeds', 'calendar.json');
 const TUITION_SEED_PATH = path.join(ROOT_DIR, 'seeds', 'tuition.json');
+const LETTERS_SEED_PATH = path.join(ROOT_DIR, 'seeds', 'aspirational-letters.json');
 const { publicCache, handlePublicRoute } = require('../src/server/routes/public.js');
+const { handleVisitRoutes } = require('../src/server/routes/visit.js');
+const { startOutboxWorker } = require('../src/domain/lot-router.js');
 
 const SESSION_SECRET = process.env.HUB_SESSION_SECRET || 'rws-crwaldorf-hmac-secret-2026-santa-elena';
 const PARENTS_HUB_PASSWORD = process.env.PARENTS_HUB_PASSWORD || 'rise-parents-2026';
@@ -209,7 +212,7 @@ const DEFAULT_TEACHER_PROFILES = [
   }
 ];
 
-function loadEpic1Seeds() {
+function loadSeeds() {
   const teachersSeed = loadJsonFile(TEACHERS_SEED_PATH, { teachers: [] });
   const calendarSeed = loadJsonFile(CALENDAR_SEED_PATH, { events: [] });
   const tuitionSeed = loadJsonFile(TUITION_SEED_PATH, {
@@ -219,6 +222,7 @@ function loadEpic1Seeds() {
     currency: 'USD',
     age_cutoff_date: '2026-08-31'
   });
+  const lettersSeed = loadJsonFile(LETTERS_SEED_PATH, { letters: [] });
   return {
     teacher_profiles:
       Array.isArray(teachersSeed.teachers) && teachersSeed.teachers.length > 0
@@ -231,7 +235,8 @@ function loadEpic1Seeds() {
       : [],
     trial_fee_summary: tuitionSeed.trial_fee_summary || null,
     currency: tuitionSeed.currency || 'USD',
-    age_cutoff_date: tuitionSeed.age_cutoff_date || '2026-08-31'
+    age_cutoff_date: tuitionSeed.age_cutoff_date || '2026-08-31',
+    aspirational_letters: Array.isArray(lettersSeed.letters) ? lettersSeed.letters : []
   };
 }
 
@@ -240,7 +245,7 @@ function ensureLocalStore() {
   if (!fs.existsSync(dir)) {
     fs.mkdirSync(dir, { recursive: true });
   }
-  const seeds = loadEpic1Seeds();
+  const seeds = loadSeeds();
   if (!fs.existsSync(LOCAL_STORE_PATH)) {
     const initialStore = {
       schema_version: '002_five_chapter_and_admin_hub_spine',
@@ -254,6 +259,13 @@ function ensureLocalStore() {
       enquiries: [],
       enquiry_events: [],
       funnel_events: [],
+      families: [],
+      family_children: [],
+      admissions_events: [],
+      aspirational_letters: seeds.aspirational_letters,
+      letter_deliveries: [],
+      outbox_jobs: [],
+      action_tokens: [],
       teacher_profiles: seeds.teacher_profiles,
       school_calendar_events: seeds.school_calendar_events,
       school_grades: seeds.school_grades,
@@ -273,6 +285,23 @@ function ensureLocalStore() {
     store.enquiries = Array.isArray(store.enquiries) ? store.enquiries : [];
     store.enquiry_events = Array.isArray(store.enquiry_events) ? store.enquiry_events : [];
     store.funnel_events = Array.isArray(store.funnel_events) ? store.funnel_events : [];
+    for (const arrKey of [
+      'families',
+      'family_children',
+      'admissions_events',
+      'letter_deliveries',
+      'outbox_jobs',
+      'action_tokens'
+    ]) {
+      if (!Array.isArray(store[arrKey])) {
+        store[arrKey] = [];
+        upgraded = true;
+      }
+    }
+    if (!Array.isArray(store.aspirational_letters) || store.aspirational_letters.length < 13) {
+      store.aspirational_letters = seeds.aspirational_letters;
+      upgraded = true;
+    }
     const teachersNeedUpgrade =
       !Array.isArray(store.teacher_profiles) ||
       store.teacher_profiles.length === 0 ||
@@ -334,6 +363,13 @@ function ensureLocalStore() {
       enquiries: [],
       enquiry_events: [],
       funnel_events: [],
+      families: [],
+      family_children: [],
+      admissions_events: [],
+      aspirational_letters: seeds.aspirational_letters,
+      letter_deliveries: [],
+      outbox_jobs: [],
+      action_tokens: [],
       teacher_profiles: seeds.teacher_profiles,
       school_calendar_events: seeds.school_calendar_events,
       school_grades: seeds.school_grades,
@@ -583,9 +619,7 @@ async function handleRequest(req, res) {
       });
       writeLocalStore(store);
 
-      const target =
-        (siteConfig.external_links && siteConfig.external_links.application_jotform_target) ||
-        'https://form.jotform.com/risewaldorf/application';
+      const target = isEs ? '/es/application/' : '/application/';
       res.writeHead(302, {
         Location: target,
         'Cache-Control': 'no-store',
@@ -595,7 +629,7 @@ async function handleRequest(req, res) {
       return;
     }
 
-    // 3. Operational Health Endpoint (GET /_health/ or /_health) (AD-4.3, AD-7.4, FR-28)
+    // 3. Operational Health Endpoint (GET /_health/ or /_health) (AD-4.3, AD-7.4, NFR-2, FR-28)
     if (pathname === '/_health' || pathname === '/_health/') {
       const store = ensureLocalStore();
       const nowMs = Date.now();
@@ -605,15 +639,40 @@ async function handleRequest(req, res) {
         return Number.isFinite(createdMs) && nowMs - createdMs > 3600 * 1000;
       }).length;
 
+      const familiesList = Array.isArray(store.families) ? store.families : [];
+      const childrenList = Array.isArray(store.family_children) ? store.family_children : [];
+      const letterDeliveriesList = Array.isArray(store.letter_deliveries) ? store.letter_deliveries : [];
+      const lotLeadsUnsentOver60sCount = familiesList.filter((f) => {
+        if (!f || !Array.isArray(f.intentions) || !f.intentions.includes('community_lots')) return false;
+        if (f.lot_lead_sent_at) return false;
+        const createdMs = Date.parse(f.created_at || '');
+        return Number.isFinite(createdMs) && nowMs - createdMs > 60 * 1000;
+      }).length;
+      const failedLetterDeliveriesCount = letterDeliveriesList.filter(
+        (d) => d && d.delivery_status === 'failed'
+      ).length;
+
       const pageKeysCount = routesConfig.pages ? Object.keys(routesConfig.pages).length : 0;
       const healthPayload = {
-        status: unsentOver1hCount === 0 ? 'healthy' : 'degraded',
+        status:
+          unsentOver1hCount === 0 && lotLeadsUnsentOver60sCount === 0
+            ? 'healthy'
+            : 'degraded',
         school: siteConfig.school_name || 'RISE Waldorf School',
         database: {
           engine: process.env.DATABASE_URL ? 'postgresql-18' : 'local-json-spine',
           connected: true,
           store_path: 'src/db/local-store.json',
-          migration_spine: 'src/db/migrations/001_initial_spine.sql'
+          migration_spine: 'src/db/migrations/002_five_chapter_and_admin_hub_spine.sql'
+        },
+        admissions: {
+          families_total: familiesList.length,
+          children_total: childrenList.length,
+          lot_leads_unsent_over_60s_count: lotLeadsUnsentOver60sCount,
+          failed_letter_deliveries_count: failedLetterDeliveriesCount,
+          monthly_letters_loaded: Array.isArray(store.aspirational_letters)
+            ? store.aspirational_letters.filter((l) => l && l.calendar_month >= 1 && l.calendar_month <= 12).length
+            : 0
         },
         enquiries: {
           total_saved: store.enquiries.length,
@@ -672,6 +731,25 @@ async function handleRequest(req, res) {
       }
 
       sendJson(res, 200, { ok: true, data: healthPayload }, headers);
+      return;
+    }
+
+    // 3b. Epic 2 Visit, Two-Day Trial Application & 1-Click Unsubscribe API Routes
+    if (
+      await handleVisitRoutes(req, res, {
+        parsedUrl,
+        clientIp,
+        checkRateLimit,
+        rateMap: enquiryRateMap,
+        readRequestBody,
+        sendJson,
+        ensureLocalStore,
+        writeLocalStore,
+        generateReferenceCode,
+        sessionSecret: SESSION_SECRET,
+        siteConfig
+      })
+    ) {
       return;
     }
 
@@ -1235,12 +1313,14 @@ function startServer(port = PORT) {
   });
 
   server.listen(port, () => {
+    startOutboxWorker(ensureLocalStore, writeLocalStore, 2000);
     console.log('\n============================================================');
     console.log('  🌿 RISE Waldorf School — Local Dev & Backend Spine Running');
     console.log('============================================================');
     console.log(`  👉 Home (English):       http://localhost:${port}/`);
     console.log(`  👉 Home (Español):       http://localhost:${port}/es/`);
-    console.log(`  👉 Visit Enquiry API:    http://localhost:${port}/api/visit-enquiry`);
+    console.log(`  👉 Visit API:            http://localhost:${port}/api/visit`);
+    console.log(`  👉 Application API:      http://localhost:${port}/api/application`);
     console.log(`  👉 Operational Health:   http://localhost:${port}/_health/`);
     console.log(`  👉 Design Specimen:      http://localhost:${port}/_specimen/`);
     console.log(`  👉 Architecture Summary: http://localhost:${port}/_architecture/`);
