@@ -239,8 +239,8 @@ function confirmTrialAndNotify(store, family, options = {}) {
     : '';
   const defaultConfirmSubject =
     locale === 'es'
-      ? `Confirmación de Trial de Dos Días — RISE Waldorf School (${trialStartDate})`
-      : `Two-Day Trial Confirmation — RISE Waldorf School (${trialStartDate})`;
+      ? `Confirmación de Trial de Dos Días: RISE Waldorf School (${trialStartDate})`
+      : `Two-Day Trial Confirmation: RISE Waldorf School (${trialStartDate})`;
   const defaultConfirmBody =
     locale === 'es'
       ? [
