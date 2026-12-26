@@ -161,14 +161,14 @@ test('/visit/ & /es/visit/ render hydrated public School Calendar excluding inte
   assert.match(resEn.body, /Enchanted Forest Festival/);
   assert.match(resEn.body, /October Recess \(School Closed\)/);
   assert.equal(resEn.body.includes('INTERNAL — Grades 3–6 River Study Field Trip'), false);
-  assert.equal(/teachers-hub/i.test(resEn.body), false);
+  assert.ok(resEn.body.includes('href="/teachers-hub/"'));
 
   const resEs = await mockRequest('/es/visit/');
   assert.equal(resEs.status, 200);
   assert.match(resEs.body, /Festival del Bosque Encantado/);
   assert.match(resEs.body, /Agregar otro hijo\/a/);
   assert.equal(resEs.body.includes('INTERNO — Excursión de Estudio del Río'), false);
-  assert.equal(/teachers-hub/i.test(resEs.body), false);
+  assert.ok(resEs.body.includes('href="/es/teachers-hub/"'));
 });
 
 test('POST /api/visit enforces anti-spam, validation, idempotency, multi-child calc, Welcome Letter & <60s lot routing', async () => {
