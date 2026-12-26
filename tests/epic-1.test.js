@@ -18,16 +18,36 @@ const { hydratePageHtml, stripUnsafeMarkup } = require('../src/domain/hydrator.j
 const ROOT_DIR = path.join(__dirname, '..');
 const SITE_ROOT = path.join(ROOT_DIR, 'src', 'site');
 
-function mockRequest(reqPath, method = 'GET') {
+function mockRequest(reqPath, methodOrOptions = 'GET', maybeOptions = {}) {
+  const isOpts = typeof methodOrOptions === 'object' && methodOrOptions !== null;
+  const method = isOpts ? 'GET' : methodOrOptions;
+  const options = isOpts ? methodOrOptions : maybeOptions || {};
+  const bodyStr = options.body
+    ? typeof options.body === 'string'
+      ? options.body
+      : JSON.stringify(options.body)
+    : '';
+  const headers = {};
+  for (const [k, v] of Object.entries(options.headers || {})) {
+    headers[k.toLowerCase()] = v;
+  }
+  if (bodyStr && !headers['content-type']) {
+    headers['content-type'] = 'application/json';
+  }
+  if (bodyStr) {
+    headers['content-length'] = String(Buffer.byteLength(bodyStr));
+  }
+
   return new Promise((resolve, reject) => {
     const req = new Readable({
       read() {
+        if (bodyStr) this.push(Buffer.from(bodyStr, 'utf8'));
         this.push(null);
       }
     });
     req.url = reqPath;
     req.method = method;
-    req.headers = {};
+    req.headers = headers;
     req.socket = { remoteAddress: '127.0.0.1' };
 
     const chunks = [];
@@ -177,15 +197,19 @@ test('SnapshotCache serves Cover & Chapters in < 50ms with lang + hreflang parit
   assert.match(notFoundEs.body, /<html[^>]+lang=["']es["']/i);
 });
 
-test('Cover (/ and /es/) honors zero-button hero, 15 lots, no FAQs, Admin Hub lock banner, and zero v2 hub refs', async () => {
-  for (const route of ['/', '/es/']) {
+test('Cover (/ and /es/) honors zero-button hero, 15 lots, no FAQs, Admin Hub lock banner, Parents Hub nav, and zero Teachers Hub refs', async () => {
+  for (const [route, expectedHubHref] of [
+    ['/', '/parents-hub/'],
+    ['/es/', '/es/parents-hub/']
+  ]) {
     const res = await mockRequest(route);
     const heroMatch = res.body.match(/<section\b[^>]*class=["'][^"']*\brws-scenic-hero\b[^"']*["'][^>]*>([\s\S]*?)<\/section>/i);
     assert.ok(heroMatch, `${route} missing .rws-scenic-hero`);
     assert.equal(/<a\b|<button\b/i.test(heroMatch[1]), false, `${route} hero must have 0 links/buttons`);
     assert.match(res.body, /15\s+(?:residential\s+lots|lotes\s+residenciales)/i);
     assert.match(res.body, /Admin Hub/i);
-    assert.equal(/Parents Hub|Teachers Hub|parents-hub|teachers-hub/i.test(res.body), false, `${route} must not reference v2 hubs`);
+    assert.ok(res.body.includes(`href="${expectedHubHref}"`), `${route} must link to ${expectedHubHref} in header nav`);
+    assert.equal(/Teachers Hub|teachers-hub/i.test(res.body), false, `${route} must not reference Teachers Hub`);
     assert.equal(/rws-faq-accordion|"FAQPage"/i.test(res.body), false, `${route} must not embed FAQs`);
   }
 });
@@ -283,4 +307,91 @@ test('Standalone /faq/ and /es/faq/ emit valid FAQPage JSON-LD with >= 16 questi
 test('Blueprint validator passes all routes, locale tags, placeholders, and Digital Book invariants', () => {
   const result = runValidation({ quiet: true });
   assert.equal(result.ok, true, `Validation failed:\n${result.errors.join('\n')}`);
+});
+
+test('Parents Hub enforces single-password login screen by default and prevents direct-file or cross-scope bypass', async () => {
+  // 1. Unauthenticated GET /parents-hub/ and /es/parents-hub/ render redesigned login screen
+  for (const [route, expectedHeading, unexpectedUnlocked] of [
+    ['/parents-hub/', 'Welcome back, RISE families', 'Welcome to the Parents Hub'],
+    ['/es/parents-hub/', 'Bienvenidas, familias de RISE', 'Bienvenidos al Parents Hub'],
+    ['/parents-hub/index.html', 'Welcome back, RISE families', 'Welcome to the Parents Hub'],
+    ['/es/parents-hub/index.html', 'Bienvenidas, familias de RISE', 'Bienvenidos al Parents Hub']
+  ]) {
+    const res = await mockRequest(route);
+    assert.equal(res.status, 200, `${route} should render login screen with 200`);
+    assert.equal(res.headers['x-hub-authenticated'], 'false', `${route} should not be authenticated`);
+    assert.match(String(res.headers['x-robots-tag'] || ''), /noindex/i);
+    assert.match(String(res.headers['cache-control'] || ''), /private.*no-store/i);
+    assert.match(res.body, /action="\/api\/hub-unlock"/);
+    assert.match(res.body, /type="password"/);
+    assert.ok(res.body.includes(expectedHeading), `${route} should include login heading "${expectedHeading}"`);
+    assert.equal(res.body.includes(unexpectedUnlocked), false, `${route} must not expose unlocked portal content`);
+  }
+
+  // 2. Trailing slash normalization preserves query string
+  const slashEn = await mockRequest('/parents-hub?error=invalid_password');
+  assert.equal(slashEn.status, 301);
+  assert.equal(slashEn.headers.location, '/parents-hub/?error=invalid_password');
+
+  const slashEs = await mockRequest('/es/parents-hub?locked=1');
+  assert.equal(slashEs.status, 301);
+  assert.equal(slashEs.headers.location, '/es/parents-hub/?locked=1');
+
+  // 3. Invalid password via HTML form redirects back to Parents Hub login (not /hub-gate/)
+  const badFormEn = await mockRequest('/api/hub-unlock', 'POST', {
+    headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    body: 'hub_scope=parent&locale=en&return_to=%2Fparents-hub%2F&password=wrong'
+  });
+  assert.equal(badFormEn.status, 303);
+  assert.equal(badFormEn.headers.location, '/parents-hub/?error=invalid_password');
+
+  const badFormEs = await mockRequest('/api/hub-unlock', 'POST', {
+    headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    body: 'hub_scope=parent&locale=es&return_to=%2Fes%2Fparents-hub%2F&password=wrong'
+  });
+  assert.equal(badFormEs.status, 303);
+  assert.equal(badFormEs.headers.location, '/es/parents-hub/?error=invalid_password');
+
+  // 4. Valid password unlocks untouched internal Parents Hub
+  const goodLogin = await mockRequest('/api/hub-unlock', 'POST', {
+    body: {
+      hub_scope: 'parent',
+      password: process.env.PARENTS_HUB_PASSWORD || 'rise-parents-2026'
+    }
+  });
+  assert.equal(goodLogin.status, 200);
+  const setCookieHeader = goodLogin.headers['set-cookie'];
+  const parentCookie = String(Array.isArray(setCookieHeader) ? setCookieHeader[0] : setCookieHeader || '').split(';')[0];
+  assert.ok(parentCookie.startsWith('rws_parent_session='));
+
+  const unlockedEn = await mockRequest('/parents-hub/', {
+    headers: { Cookie: parentCookie }
+  });
+  assert.equal(unlockedEn.status, 200);
+  assert.equal(unlockedEn.headers['x-hub-authenticated'], 'true');
+  assert.ok(unlockedEn.body.includes('Welcome to the Parents Hub'));
+
+  const unlockedEs = await mockRequest('/es/parents-hub/', {
+    headers: { Cookie: parentCookie }
+  });
+  assert.equal(unlockedEs.status, 200);
+  assert.equal(unlockedEs.headers['x-hub-authenticated'], 'true');
+  assert.ok(unlockedEs.body.includes('Bienvenidos al Parents Hub'));
+
+  // 5. Teacher session cookie must still see the Parents Hub login screen
+  const teacherLogin = await mockRequest('/api/hub-unlock', 'POST', {
+    body: {
+      hub_scope: 'teacher',
+      password: process.env.TEACHERS_HUB_PASSWORD || 'rise-teachers-2026'
+    }
+  });
+  const teacherSetCookie = teacherLogin.headers['set-cookie'];
+  const teacherCookie = String(Array.isArray(teacherSetCookie) ? teacherSetCookie[0] : teacherSetCookie || '').split(';')[0];
+  const crossAccess = await mockRequest('/parents-hub/', {
+    headers: { Cookie: teacherCookie }
+  });
+  assert.equal(crossAccess.status, 200);
+  assert.equal(crossAccess.headers['x-hub-authenticated'], 'false');
+  assert.ok(crossAccess.body.includes('Welcome back, RISE families'));
+  assert.equal(crossAccess.body.includes('Welcome to the Parents Hub'), false);
 });

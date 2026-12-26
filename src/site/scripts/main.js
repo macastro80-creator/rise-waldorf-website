@@ -429,6 +429,27 @@
     }
   }
 
+  /* 16. Parents Hub Login Error & Locked Banner Controller */
+  function initParentsLoginFeedback() {
+    var errorBanner = document.getElementById('parents-login-error');
+    var lockedBanner = document.getElementById('parents-login-locked');
+    if (!errorBanner && !lockedBanner) return;
+
+    var params = new URLSearchParams(window.location.search);
+    var passwordInput = document.getElementById('parents-password');
+
+    if (errorBanner && params.get('error')) {
+      errorBanner.hidden = false;
+      if (passwordInput) {
+        passwordInput.setAttribute('aria-invalid', 'true');
+        passwordInput.focus();
+      }
+    }
+    if (lockedBanner && params.get('locked') === '1') {
+      lockedBanner.hidden = false;
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     captureFirstTouchAttribution();
     initMobileNav();
@@ -445,5 +466,6 @@
     initHubPasswordToggle();
     initClassroomNeedsSelector();
     initHubGateController();
+    initParentsLoginFeedback();
   });
 })();
