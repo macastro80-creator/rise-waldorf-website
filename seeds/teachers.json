@@ -1,99 +1,201 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "teachers": [
     {
-      "id": "t-01",
+      "id": "2f8c7a10-1111-4b20-9100-000000000001",
       "slug": "elena-mora",
       "name": "Elena Mora",
+      "full_name": "Elena Mora",
       "photo_asset_id": "media-teacher-elena",
       "photo_url": "/assets/images/teacher-elena.svg",
       "review_date": "2027-02-15",
       "is_active": true,
       "featured_on_home": true,
-      "translations": {
+      "sort_order": 1,
+      "photo_release_verified": true,
+      "translations_jsonb": {
         "en": {
+          "role_title": "Early Childhood & Kindergarten Lead Teacher",
           "role": "Early Childhood & Kindergarten Lead Teacher",
-          "bio": "Trained in Waldorf Early Childhood pedagogy with over twelve years guiding rhythm-based kindergarten classrooms in Costa Rica and Colombia.",
-          "voice_quote": "When children bake bread, tend the garden, and sing together each morning, they build a quiet confidence that carries into every future study.",
+          "training": "Waldorf Early Childhood Teacher Certificate with over twelve years guiding rhythm-based kindergarten classrooms across Costa Rica and Colombia, plus ongoing mentorship at RISE.",
+          "origin": "Born in the Central Valley of Costa Rica and rooted in Pérez Zeledón for the past seven years with her family.",
+          "inspiration": "Watching young children knead warm bread, care for seedlings, and sing together in Morning Circle inspired her to help build a school where childhood unfolds unhurriedly.",
+          "quote": "When children bake bread, tend the garden, and sing together each morning, they build a quiet confidence that carries into every future study.",
           "photo_alt": "Teacher Elena kneeling beside kindergarten children planting seeds in the school garden"
         },
         "es": {
+          "role_title": "Maestra Guía de Primera Infancia y Kínder",
           "role": "Maestra Guía de Primera Infancia y Kínder",
-          "bio": "Formada en pedagogía Waldorf de Primera Infancia con más de doce años acompañando aulas de kínder basadas en el ritmo vivo en Costa Rica y Colombia.",
-          "voice_quote": "Cuando los niños amasan el pan, cuidan la huerta y cantan juntos cada mañana, cultivan una confianza serena que sostiene todo su aprendizaje futuro.",
+          "training": "Certificación en Pedagogía Waldorf de Primera Infancia con más de doce años acompañando aulas de kínder basadas en el ritmo vivo en Costa Rica y Colombia, junto con mentoría continua en RISE.",
+          "origin": "Nacida en el Valle Central de Costa Rica y arraigada en Pérez Zeledón desde hace siete años junto a su familia.",
+          "inspiration": "Ver a los niños pequeños amasar pan tibio, cuidar las plántulas y cantar juntos en la Ronda Matutina la inspiró a sostener una escuela donde la infancia florece sin prisa.",
+          "quote": "Cuando los niños amasan el pan, cuidan la huerta y cantan juntos cada mañana, cultivan una confianza serena que sostiene todo su aprendizaje futuro.",
           "photo_alt": "La maestra Elena junto a niños de kínder sembrando semillas en la huerta escolar"
         }
       }
     },
     {
-      "id": "t-02",
+      "id": "2f8c7a10-1111-4b20-9100-000000000002",
       "slug": "marco-villalobos",
       "name": "Marco Villalobos",
+      "full_name": "Marco Villalobos",
       "photo_asset_id": "media-teacher-marco",
       "photo_url": "/assets/images/teacher-marco.svg",
       "review_date": "2027-02-15",
       "is_active": true,
       "featured_on_home": true,
-      "translations": {
+      "sort_order": 2,
+      "photo_release_verified": true,
+      "translations_jsonb": {
         "en": {
+          "role_title": "Grades 1–2 Class Teacher",
           "role": "Grades 1–2 Class Teacher",
-          "bio": "Educator and naturalist born in Pérez Zeledón who integrates main-lesson storytelling, form drawing, and outdoor observation across the lower grades.",
-          "voice_quote": "A child who first learns geometry by walking spirals on the grass and drawing forms with beeswax crayons understands mathematics with their whole body.",
+          "training": "B.Ed. in Elementary Education, Waldorf Class Teacher Seminar, and specialist workshops in phonemic storytelling, form drawing, and experiential lower-grade mathematics.",
+          "origin": "Born and raised in Pérez Zeledón, deeply familiar with the rivers, cloud forests, and agricultural traditions of Santa Elena and General Viejo.",
+          "inspiration": "Bringing his love of storytelling and local natural history to the children of his own mountain valley drew him to teach and grow inside RISE's mentored faculty.",
+          "quote": "A child who first learns geometry by walking spirals on the grass and drawing forms with beeswax crayons understands mathematics with their whole body.",
           "photo_alt": "Teacher Marco illustrating a main lesson chalkboard story in the Grades 1–2 classroom"
         },
         "es": {
+          "role_title": "Maestro de Clase — Grados 1–2",
           "role": "Maestro de Clase — Grados 1–2",
-          "bio": "Educador y naturalista originario de Pérez Zeledón que integra la narración de la clase principal, el dibujo de formas y la observación de la naturaleza.",
-          "voice_quote": "Un niño que descubre la geometría caminando espirales sobre la hierba y trazando formas con crayones de cera comprende las matemáticas con todo su cuerpo.",
+          "training": "Bachillerato en Educación Primaria, Seminario Docente Waldorf y talleres especializados en conciencia fonémica mediante relatos, dibujo de formas y matemáticas vivenciales.",
+          "origin": "Nacido y criado en Pérez Zeledón, profundamente conectado con los ríos, bosques y tradiciones agrícolas de Santa Elena y General Viejo.",
+          "inspiration": "Compartir su amor por la narración oral y la naturaleza local con los niños de su propio valle lo motivó a formarse y crecer dentro del equipo docente de RISE.",
+          "quote": "Un niño que descubre la geometría caminando espirales sobre la hierba y trazando formas con crayones de cera comprende las matemáticas con todo su cuerpo.",
           "photo_alt": "El maestro Marco ilustrando un relato de clase principal en la pizarra de Grados 1–2"
         }
       }
     },
     {
-      "id": "t-03",
+      "id": "2f8c7a10-1111-4b20-9100-000000000003",
       "slug": "clara-stein",
       "name": "Clara Stein",
+      "full_name": "Clara Stein",
       "photo_asset_id": "media-teacher-clara",
       "photo_url": "/assets/images/teacher-clara.svg",
       "review_date": "2027-02-15",
       "is_active": true,
       "featured_on_home": true,
-      "translations": {
+      "sort_order": 3,
+      "photo_release_verified": true,
+      "translations_jsonb": {
         "en": {
-          "role": "Grades 3–4 Class Teacher & Handwork Specialist",
-          "bio": "Brings fifteen years of Waldorf class teaching, fiber arts, and practical building blocks—connecting shelter-building and farming directly to the Costa Rican mountain landscape.",
-          "voice_quote": "In third and fourth grade, measuring timber, weaving wool, and harvesting yuca turn abstract numbers into real stewardship.",
+          "role_title": "Grades 3–4 Class Teacher",
+          "role": "Grades 3–4 Class Teacher",
+          "training": "Fifteen years of Waldorf class teaching, practical shelter-building and farming block certification, and regenerative gardening pedagogy.",
+          "origin": "Originally from southern Germany and living full-time in Santa Elena de General Viejo as part of the walkable mountain community.",
+          "inspiration": "Seeing third- and fourth-graders discover real purpose through measuring timber, cooking harvested yuca, and writing vivid Main Lesson books inspired her to join RISE.",
+          "quote": "In third and fourth grade, measuring timber, weaving wool, and harvesting yuca turn abstract numbers into real stewardship.",
           "photo_alt": "Teacher Clara guiding students in outdoor woodworking and handwork under the leaf-shaped roof"
         },
         "es": {
-          "role": "Maestra de Clase Grados 3–4 y Especialista en Labores",
-          "bio": "Aporta quince años de docencia Waldorf, artes textiles y bloques prácticos de construcción y agricultura conectados con las montañas de Costa Rica.",
-          "voice_quote": "En tercer y cuarto grado, medir madera, tejer lana y cosechar yuca transforman los números abstractos en un cuidado real de la tierra.",
+          "role_title": "Maestra de Clase — Grados 3–4",
+          "role": "Maestra de Clase — Grados 3–4",
+          "training": "Quince años de docencia Waldorf, certificación en bloques prácticos de construcción y agricultura, y pedagogía de huerta regenerativa.",
+          "origin": "Originaria del sur de Alemania y residente permanente en Santa Elena de General Viejo, formando parte activa de la comunidad de montaña.",
+          "inspiration": "Ver a los niños de tercer y cuarto grado descubrir propósito real al medir madera, cosechar yuca y crear sus cuadernos de Clase Principal la inspiró a sumarse a RISE.",
+          "quote": "En tercer y cuarto grado, medir madera, tejer lana y cosechar yuca transforman los números abstractos en un cuidado real de la tierra.",
           "photo_alt": "La maestra Clara guiando a estudiantes en carpintería y labores bajo el techo con forma de hoja"
         }
       }
     },
     {
-      "id": "t-04",
+      "id": "2f8c7a10-1111-4b20-9100-000000000004",
       "slug": "diego-solis",
       "name": "Diego Solís",
+      "full_name": "Diego Solís",
       "photo_asset_id": "media-teacher-diego",
       "photo_url": "/assets/images/teacher-diego.svg",
       "review_date": "2027-02-15",
       "is_active": true,
       "featured_on_home": false,
-      "translations": {
+      "sort_order": 4,
+      "photo_release_verified": true,
+      "translations_jsonb": {
         "en": {
-          "role": "Grades 5–6 Class Teacher & Music / Movement Educator",
-          "bio": "Specializes in upper-elementary botany, ancient history, choral music, and parkour/movement across the terraced grounds of Santa Elena.",
-          "voice_quote": "As students enter fifth and sixth grade, rigorous observation of plants, physics, and music awakens genuine independent thinking.",
+          "role_title": "Grades 5–6 Class Teacher",
+          "role": "Grades 5–6 Class Teacher",
+          "training": "M.A. in Humanities, Waldorf Upper-Elementary Training, and ongoing study in observational botany, ancient history, and freehand geometry.",
+          "origin": "From San Isidro de El General, Pérez Zeledón, bringing a lifelong connection to Costa Rican literature, mountain hiking, and choral music.",
+          "inspiration": "Helping pre-adolescents awaken independent, joyful thinking—without competitive test pressure—is why he chose to dedicate his teaching career to RISE.",
+          "quote": "As students enter fifth and sixth grade, rigorous observation of plants, physics, and music awakens genuine independent thinking.",
           "photo_alt": "Teacher Diego observing botanical specimens with Grades 5–6 students on campus"
         },
         "es": {
-          "role": "Maestro de Clase Grados 5–6, Música y Movimiento",
-          "bio": "Especialista en botánica de primaria alta, historia antigua, música coral y movimiento en los senderos y terrazas de Santa Elena.",
-          "voice_quote": "Al llegar a quinto y sexto grado, la observación rigurosa de las plantas, la física y la música despierta un pensamiento independiente y vivo.",
+          "role_title": "Maestro de Clase — Grados 5–6",
+          "role": "Maestro de Clase — Grados 5–6",
+          "training": "Maestría en Humanidades, formación Waldorf de primaria alta y estudio continuo en botánica observacional, historia antigua y geometría a mano alzada.",
+          "origin": "De San Isidro de El General, Pérez Zeledón, con un vínculo de toda la vida con la literatura costarricense, el senderismo de montaña y la música coral.",
+          "inspiration": "Acompañar a los preadolescentes a despertar un pensamiento independiente y vivo —sin la presión de rankings competitivos— lo llevó a entregar su vocación a RISE.",
+          "quote": "Al llegar a quinto y sexto grado, la observación rigurosa de las plantas, la física y la música despierta un pensamiento independiente y vivo.",
           "photo_alt": "El maestro Diego observando especies botánicas con estudiantes de Grados 5–6 en el campus"
+        }
+      }
+    },
+    {
+      "id": "2f8c7a10-1111-4b20-9100-000000000005",
+      "slug": "sofia-calderon",
+      "name": "Sofía Calderón",
+      "full_name": "Sofía Calderón",
+      "photo_asset_id": "media-teacher-sofia",
+      "photo_url": "/assets/images/teacher-sofia.svg",
+      "review_date": "2027-02-15",
+      "is_active": true,
+      "featured_on_home": false,
+      "sort_order": 5,
+      "photo_release_verified": true,
+      "translations_jsonb": {
+        "en": {
+          "role_title": "Handwork & Fiber Arts Specialist",
+          "role": "Handwork & Fiber Arts Specialist",
+          "training": "Natural dyeing, knitting, crochet, embroidery, and woodcraft artisan with nine years guiding Waldorf handwork classes and local mentorship circles.",
+          "origin": "Born in Cartago and settled in General Viejo, where she partners with local sheep and botanical dye growers across southern Costa Rica.",
+          "inspiration": "Watching hesitant hands gain calm patience, rhythm, and pride while stitching a handmade piece from natural wool inspired her work at RISE.",
+          "quote": "Every stitch teaches focus, forgiveness for small mistakes, and the quiet joy of making something useful with your own two hands.",
+          "photo_alt": "Teacher Sofía preparing natural dyed wool yarn for a Waldorf handwork lesson"
+        },
+        "es": {
+          "role_title": "Especialista en Labores y Artes Textiles",
+          "role": "Especialista en Labores y Artes Textiles",
+          "training": "Artesana en tintes naturales, tejido a dos agujas, crochet, bordado y madera con nueve años guiando clases Waldorf de labores manuales y mentoría local.",
+          "origin": "Nacida en Cartago y establecida en General Viejo, donde colabora con productores locales de lana y tintes botánicos del sur de Costa Rica.",
+          "inspiration": "Ver cómo manos inseguras ganan calma, paciencia, ritmo y orgullo al crear una pieza hecha a mano con lana natural inspiró su labor en RISE.",
+          "quote": "Cada puntada enseña atención, calma ante los pequeños errores y la alegría serena de crear algo útil con las propias manos.",
+          "photo_alt": "La maestra Sofía preparando lana teñida naturalmente para una clase de labores Waldorf"
+        }
+      }
+    },
+    {
+      "id": "2f8c7a10-1111-4b20-9100-000000000006",
+      "slug": "lucas-jimenez",
+      "name": "Lucas Jiménez",
+      "full_name": "Lucas Jiménez",
+      "photo_asset_id": "media-teacher-lucas",
+      "photo_url": "/assets/images/teacher-lucas.svg",
+      "review_date": "2027-02-15",
+      "is_active": true,
+      "featured_on_home": false,
+      "sort_order": 6,
+      "photo_release_verified": true,
+      "translations_jsonb": {
+        "en": {
+          "role_title": "Music, Movement & Garden Mentor",
+          "role": "Music, Movement & Garden Mentor",
+          "training": "Choral and pentatonic recorder pedagogy, cooperative movement games, and a Tropical Permaculture Design Certificate focused on school food gardens.",
+          "origin": "Raised on a small coffee and vegetable farm in Santa Elena de General Viejo, just minutes from RISE Waldorf School.",
+          "inspiration": "Sharing the seed-to-table rhythm of his home valley alongside recorder music and barefoot play gives local and relocating children a shared sense of belonging.",
+          "quote": "When children sing together, move freely outdoors, and harvest what they watered all season, learning feels completely alive.",
+          "photo_alt": "Teacher Lucas holding a wooden recorder beside thriving vegetable beds in the school garden"
+        },
+        "es": {
+          "role_title": "Mentor de Música, Movimiento y Huerta",
+          "role": "Mentor de Música, Movimiento y Huerta",
+          "training": "Pedagogía coral y de flauta pentatónica, juegos de movimiento cooperativo y Certificado en Diseño de Permacultura Tropical enfocado en huertas escolares.",
+          "origin": "Criado en una pequeña finca de café y hortalizas en Santa Elena de General Viejo, a pocos minutos de RISE Waldorf School.",
+          "inspiration": "Compartir el ciclo de la semilla a la mesa de su valle junto con la flauta dulce y el juego descalzo crea un profundo sentido de pertenencia para todos los niños.",
+          "quote": "Cuando los niños cantan juntos, se mueven con libertad al aire libre y cosechan lo que regaron toda la estación, el aprendizaje se siente vivo.",
+          "photo_alt": "El maestro Lucas sosteniendo una flauta dulce de madera junto a las eras de la huerta escolar"
         }
       }
     }

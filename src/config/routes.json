@@ -1,6 +1,50 @@
 {
   "locales": ["en", "es"],
   "default_locale": "en",
+  "chapters": [
+    {
+      "chapter": 0,
+      "page_key": "home",
+      "next_page_key": "waldorf-education",
+      "label": { "en": "Cover", "es": "Portada" },
+      "sub": { "en": "Childhood, Fully Lived", "es": "La Infancia, Plenamente Vivida" }
+    },
+    {
+      "chapter": 1,
+      "page_key": "waldorf-education",
+      "next_page_key": "programs",
+      "label": { "en": "Our Approach", "es": "Nuestro Enfoque" },
+      "sub": { "en": "Head, Heart & Hands · 8-Year Arc", "es": "Cabeza, Corazón y Manos · 8 Años" }
+    },
+    {
+      "chapter": 2,
+      "page_key": "programs",
+      "next_page_key": "our-teachers",
+      "label": { "en": "A Day at RISE", "es": "Un Día en RISE" },
+      "sub": { "en": "8:00 a.m. – 2:00 p.m. Daily Rhythm", "es": "Ritmo Diario 8:00 a. m. – 2:00 p. m." }
+    },
+    {
+      "chapter": 3,
+      "page_key": "our-teachers",
+      "next_page_key": "rise-community",
+      "label": { "en": "Our Teachers", "es": "Nuestros Maestros" },
+      "sub": { "en": "Training, Origin & Inspiration", "es": "Formación, Origen e Inspiración" }
+    },
+    {
+      "chapter": 4,
+      "page_key": "rise-community",
+      "next_page_key": "admissions-tuition",
+      "label": { "en": "Community & Living", "es": "Comunidad y Vida" },
+      "sub": { "en": "Festivals, 15 Lots & Public Calendar", "es": "Festivales, 15 Lotes y Calendario" }
+    },
+    {
+      "chapter": 5,
+      "page_key": "admissions-tuition",
+      "next_page_key": "visit",
+      "label": { "en": "Admissions & Tuition", "es": "Admisiones y Colegiatura" },
+      "sub": { "en": "Visit · Two-Day Trial · Transparent Costs", "es": "Visita · Trial · Costos Transparentes" }
+    }
+  ],
   "conversion_journey": [
     {
       "step": 1,
@@ -65,6 +109,12 @@
       "nav_group": "header",
       "indexable": true
     },
+    "faq": {
+      "en": "/faq/",
+      "es": "/es/faq/",
+      "nav_group": "header",
+      "indexable": true
+    },
     "news": {
       "en": "/news/",
       "es": "/es/news/",
@@ -86,13 +136,13 @@
     "parents-hub": {
       "en": "/parents-hub/",
       "es": "/es/parents-hub/",
-      "nav_group": "footer",
+      "nav_group": "v2_deferred",
       "indexable": false
     },
     "teachers-hub": {
       "en": "/teachers-hub/",
       "es": "/es/teachers-hub/",
-      "nav_group": "footer",
+      "nav_group": "v2_deferred",
       "indexable": false
     },
     "privacy": {

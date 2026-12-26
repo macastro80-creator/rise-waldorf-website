@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.0",
+  "academic_year": "2026-2027",
+  "currency": "USD",
+  "age_cutoff_date": "2026-08-31",
+  "trial_fee_summary": {
+    "amount": 150,
+    "formatted": "$150 USD",
+    "translations_jsonb": {
+      "en": {
+        "title": "Two-Day Trial Experience Fee",
+        "description": "Covers two full school days (8:00 a.m. – 2:00 p.m.) in your child's prospective classroom, including wholesome snacks and lunches prepared by our school kitchen."
+      },
+      "es": {
+        "title": "Costo del Trial de Dos Días",
+        "description": "Cubre dos jornadas escolares completas (8:00 a. m. – 2:00 p. m.) en el aula correspondiente, incluyendo meriendas y almuerzos saludables preparados en nuestra cocina escolar."
+      }
+    }
+  },
+  "school_grades": [
+    {
+      "id": "grade-kinder",
+      "slug": "kindergarten",
+      "grade_levels": [0],
+      "min_age_years": 3.5,
+      "max_age_years": 6.0,
+      "sort_order": 1,
+      "is_active": true,
+      "translations_jsonb": {
+        "en": {
+          "name": "Early Childhood (Kindergarten)",
+          "age_label": "Ages 4–6 · ~14 children, 2 teachers",
+          "description": "Play-based rhythm with abundant outdoor time, singing, baking, watercolor, and daily garden life."
+        },
+        "es": {
+          "name": "Primera Infancia (Kínder)",
+          "age_label": "4–6 años · ~14 niños, 2 maestras",
+          "description": "Ritmo basado en el juego con abundante tiempo al aire libre, canto, horneado, acuarela y huerta diaria."
+        }
+      }
+    },
+    {
+      "id": "grade-1-2",
+      "slug": "grades-1-2",
+      "grade_levels": [1, 2],
+      "min_age_years": 6.0,
+      "max_age_years": 8.0,
+      "sort_order": 2,
+      "is_active": true,
+      "translations_jsonb": {
+        "en": {
+          "name": "Grades 1–2",
+          "age_label": "Ages 6–8 · 4–10 children",
+          "description": "Phonemic awareness, sounds and letters, foundational math, form drawing, recorder, Spanish, and handwork."
+        },
+        "es": {
+          "name": "Grados 1–2",
+          "age_label": "6–8 años · 4–10 niños",
+          "description": "Conciencia fonémica, sonidos y letras, matemáticas base, dibujo de formas, flauta dulce, español y labores."
+        }
+      }
+    },
+    {
+      "id": "grade-3-4",
+      "slug": "grades-3-4",
+      "grade_levels": [3, 4],
+      "min_age_years": 8.0,
+      "max_age_years": 10.0,
+      "sort_order": 3,
+      "is_active": true,
+      "translations_jsonb": {
+        "en": {
+          "name": "Grades 3–4",
+          "age_label": "Ages 8–10 · 4–10 children",
+          "description": "Farming, measurement, shelter-building, grammar, spelling, fractions, local geography, music, and gardening."
+        },
+        "es": {
+          "name": "Grados 3–4",
+          "age_label": "8–10 años · 4–10 niños",
+          "description": "Agricultura, medición, construcción, gramática, ortografía, fracciones, geografía local, música y huerta."
+        }
+      }
+    },
+    {
+      "id": "grade-5-6",
+      "slug": "grades-5-6",
+      "grade_levels": [5, 6],
+      "min_age_years": 10.0,
+      "max_age_years": 12.5,
+      "sort_order": 4,
+      "is_active": true,
+      "translations_jsonb": {
+        "en": {
+          "name": "Grades 5–6",
+          "age_label": "Ages 10–12 · 4–10 children",
+          "description": "Botany, ancient history, geometry, decimals, observational science, rich reading and writing, and leadership."
+        },
+        "es": {
+          "name": "Grados 5–6",
+          "age_label": "10–12 años · 4–10 niños",
+          "description": "Botánica, historia antigua, geometría, decimales, observación científica, lectura y escritura, y liderazgo."
+        }
+      }
+    }
+  ],
+  "tuition_schedules": [
+    {
+      "id": "tuition-kinder",
+      "grade_id": "grade-kinder",
+      "grade_slug": "kindergarten",
+      "annual_tuition": 3800,
+      "semester_tuition": 1950,
+      "materials_fee": 350,
+      "trial_fee": 150,
+      "currency": "USD",
+      "sort_order": 1,
+      "translations_jsonb": {
+        "en": {
+          "schedule_label": "Mon–Fri · 8:00 a.m. – 2:00 p.m.",
+          "materials_description": "Includes weekly baking ingredients, wet-on-wet watercolor paints, beeswax crayons, natural wool, and garden activities.",
+          "trial_description": "Two full days with snack & lunch provided by the school kitchen.",
+          "notes": "10% sibling reduction (2nd child); 15% (3rd+)."
+        },
+        "es": {
+          "schedule_label": "Lun–Vie · 8:00 a. m. – 2:00 p. m.",
+          "materials_description": "Incluye ingredientes semanales de horneado, acuarelas, crayones de cera de abeja, lana natural y actividades de huerta.",
+          "trial_description": "Dos días completos con merienda y almuerzo incluidos por la cocina escolar.",
+          "notes": "10% descuento para 2.º hermano; 15% (3.º o más)."
+        }
+      }
+    },
+    {
+      "id": "tuition-grades-1-2",
+      "grade_id": "grade-1-2",
+      "grade_slug": "grades-1-2",
+      "annual_tuition": 4400,
+      "semester_tuition": 2250,
+      "materials_fee": 420,
+      "trial_fee": 150,
+      "currency": "USD",
+      "sort_order": 2,
+      "translations_jsonb": {
+        "en": {
+          "schedule_label": "Mon–Fri · 8:00 a.m. – 2:00 p.m.",
+          "materials_description": "Includes Main Lesson books, beeswax crayons, watercolor supplies, pentatonic/soprano recorder, handwork yarns, and gardening tools.",
+          "trial_description": "Two full days with snack & lunch provided by the school kitchen.",
+          "notes": "3% courtesy reduction on full annual prepayment."
+        },
+        "es": {
+          "schedule_label": "Lun–Vie · 8:00 a. m. – 2:00 p. m.",
+          "materials_description": "Incluye cuadernos de Clase Principal, crayones de cera, acuarelas, flauta dulce, lanas para labores y herramientas de huerta.",
+          "trial_description": "Dos días completos con merienda y almuerzo incluidos por la cocina escolar.",
+          "notes": "3% de cortesía por pago anual adelantado."
+        }
+      }
+    },
+    {
+      "id": "tuition-grades-3-4",
+      "grade_id": "grade-3-4",
+      "grade_slug": "grades-3-4",
+      "annual_tuition": 4400,
+      "semester_tuition": 2250,
+      "materials_fee": 420,
+      "trial_fee": 150,
+      "currency": "USD",
+      "sort_order": 3,
+      "translations_jsonb": {
+        "en": {
+          "schedule_label": "Mon–Fri · 8:00 a.m. – 2:00 p.m.",
+          "materials_description": "Includes Main Lesson books, practical building & woodworking timber, fiber arts yarns, Spanish, music, and garden supplies.",
+          "trial_description": "Two full days with snack & lunch provided by the school kitchen.",
+          "notes": "Annual conferences & narrative developmental reports included."
+        },
+        "es": {
+          "schedule_label": "Lun–Vie · 8:00 a. m. – 2:00 p. m.",
+          "materials_description": "Incluye cuadernos de Clase Principal, madera para carpintería práctica, fibras textiles, español, música e insumos de huerta.",
+          "trial_description": "Dos días completos con merienda y almuerzo incluidos por la cocina escolar.",
+          "notes": "Incluye conferencias anuales e informes evolutivos narrativos."
+        }
+      }
+    },
+    {
+      "id": "tuition-grades-5-6",
+      "grade_id": "grade-5-6",
+      "grade_slug": "grades-5-6",
+      "annual_tuition": 4400,
+      "semester_tuition": 2250,
+      "materials_fee": 420,
+      "trial_fee": 150,
+      "currency": "USD",
+      "sort_order": 4,
+      "translations_jsonb": {
+        "en": {
+          "schedule_label": "Mon–Fri · 8:00 a.m. – 2:00 p.m.",
+          "materials_description": "Includes Main Lesson books, geometry tools, botany & science materials, music, movement, Spanish, handwork, and gardening.",
+          "trial_description": "Two full days with snack & lunch provided by the school kitchen.",
+          "notes": "All subject classes included in tuition."
+        },
+        "es": {
+          "schedule_label": "Lun–Vie · 8:00 a. m. – 2:00 p. m.",
+          "materials_description": "Incluye cuadernos de Clase Principal, herramientas de geometría, materiales de botánica y ciencias, música, movimiento, español, labores y huerta.",
+          "trial_description": "Dos días completos con merienda y almuerzo incluidos por la cocina escolar.",
+          "notes": "Todas las materias especiales están incluidas en la colegiatura."
+        }
+      }
+    }
+  ]
+}

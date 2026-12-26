@@ -429,10 +429,11 @@ async function runPreflight() {
         !('user_agent' in lastEvent) &&
         !('parent_name' in lastEvent);
 
+      const loc = String(applyEn.headers.location || '');
       const passed =
         applyEn.status === 302 &&
         applyEs.status === 302 &&
-        String(applyEn.headers.location || '').includes('jotform.com') &&
+        (loc.includes('jotform.com') || loc.includes('/application/')) &&
         applyEvents.length >= 2 &&
         hasZeroPii;
 

@@ -37,6 +37,15 @@
       nav.classList.toggle('is-open', !expanded);
     });
 
+    nav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        if (nav.classList.contains('is-open')) {
+          toggle.setAttribute('aria-expanded', 'false');
+          nav.classList.remove('is-open');
+        }
+      });
+    });
+
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape' && nav.classList.contains('is-open')) {
         toggle.setAttribute('aria-expanded', 'false');

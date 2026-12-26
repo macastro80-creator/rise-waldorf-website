@@ -11,12 +11,26 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# Python cache
+__pycache__/
+*.pyc
+
 # Environment & Secrets
 .env
 .env.*
 !.env.example
 *.pem
 *.key
+
+# Local runtime database (generated/mutated during local dev)
+src/db/local-store.json
+
+# Local AI agent tooling, planning scratchpads, raw PDFs & archive
+.agents/
+_bmad/
+_bmad-output/
+_local-archive/
+*.pdf
 
 # Editor / IDE & Logs
 .vscode/

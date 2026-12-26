@@ -28,6 +28,10 @@ const SITE_ROOT = path.join(ROOT_DIR, 'src', 'site');
 const ROUTES_CONFIG_PATH = path.join(ROOT_DIR, 'src', 'config', 'routes.json');
 const SITE_CONFIG_PATH = path.join(ROOT_DIR, 'src', 'config', 'site-config.json');
 const LOCAL_STORE_PATH = path.join(ROOT_DIR, 'src', 'db', 'local-store.json');
+const TEACHERS_SEED_PATH = path.join(ROOT_DIR, 'seeds', 'teachers.json');
+const CALENDAR_SEED_PATH = path.join(ROOT_DIR, 'seeds', 'calendar.json');
+const TUITION_SEED_PATH = path.join(ROOT_DIR, 'seeds', 'tuition.json');
+const { publicCache, handlePublicRoute } = require('../src/server/routes/public.js');
 
 const SESSION_SECRET = process.env.HUB_SESSION_SECRET || 'rws-crwaldorf-hmac-secret-2026-santa-elena';
 const PARENTS_HUB_PASSWORD = process.env.PARENTS_HUB_PASSWORD || 'rise-parents-2026';
@@ -205,14 +209,41 @@ const DEFAULT_TEACHER_PROFILES = [
   }
 ];
 
+function loadEpic1Seeds() {
+  const teachersSeed = loadJsonFile(TEACHERS_SEED_PATH, { teachers: [] });
+  const calendarSeed = loadJsonFile(CALENDAR_SEED_PATH, { events: [] });
+  const tuitionSeed = loadJsonFile(TUITION_SEED_PATH, {
+    school_grades: [],
+    tuition_schedules: [],
+    trial_fee_summary: null,
+    currency: 'USD',
+    age_cutoff_date: '2026-08-31'
+  });
+  return {
+    teacher_profiles:
+      Array.isArray(teachersSeed.teachers) && teachersSeed.teachers.length > 0
+        ? teachersSeed.teachers
+        : DEFAULT_TEACHER_PROFILES,
+    school_calendar_events: Array.isArray(calendarSeed.events) ? calendarSeed.events : [],
+    school_grades: Array.isArray(tuitionSeed.school_grades) ? tuitionSeed.school_grades : [],
+    tuition_schedules: Array.isArray(tuitionSeed.tuition_schedules)
+      ? tuitionSeed.tuition_schedules
+      : [],
+    trial_fee_summary: tuitionSeed.trial_fee_summary || null,
+    currency: tuitionSeed.currency || 'USD',
+    age_cutoff_date: tuitionSeed.age_cutoff_date || '2026-08-31'
+  };
+}
+
 function ensureLocalStore() {
   const dir = path.dirname(LOCAL_STORE_PATH);
   if (!fs.existsSync(dir)) {
     fs.mkdirSync(dir, { recursive: true });
   }
+  const seeds = loadEpic1Seeds();
   if (!fs.existsSync(LOCAL_STORE_PATH)) {
     const initialStore = {
-      schema_version: '001_initial_spine',
+      schema_version: '002_five_chapter_and_admin_hub_spine',
       created_at: new Date().toISOString(),
       backup_status: {
         last_backup_at: new Date().toISOString(),
@@ -223,7 +254,13 @@ function ensureLocalStore() {
       enquiries: [],
       enquiry_events: [],
       funnel_events: [],
-      teacher_profiles: DEFAULT_TEACHER_PROFILES,
+      teacher_profiles: seeds.teacher_profiles,
+      school_calendar_events: seeds.school_calendar_events,
+      school_grades: seeds.school_grades,
+      tuition_schedules: seeds.tuition_schedules,
+      trial_fee_summary: seeds.trial_fee_summary,
+      currency: seeds.currency,
+      age_cutoff_date: seeds.age_cutoff_date,
       site_config: siteConfig,
       redirects: routesConfig.legacy_redirects || []
     };
@@ -232,12 +269,50 @@ function ensureLocalStore() {
   }
   try {
     const store = JSON.parse(fs.readFileSync(LOCAL_STORE_PATH, 'utf8'));
+    let upgraded = false;
     store.enquiries = Array.isArray(store.enquiries) ? store.enquiries : [];
     store.enquiry_events = Array.isArray(store.enquiry_events) ? store.enquiry_events : [];
     store.funnel_events = Array.isArray(store.funnel_events) ? store.funnel_events : [];
-    store.teacher_profiles = Array.isArray(store.teacher_profiles) && store.teacher_profiles.length > 0
-      ? store.teacher_profiles
-      : DEFAULT_TEACHER_PROFILES;
+    const teachersNeedUpgrade =
+      !Array.isArray(store.teacher_profiles) ||
+      store.teacher_profiles.length === 0 ||
+      !(
+        store.teacher_profiles[0].translations_jsonb &&
+        store.teacher_profiles[0].translations_jsonb.en &&
+        store.teacher_profiles[0].translations_jsonb.en.training
+      );
+    if (teachersNeedUpgrade) {
+      store.teacher_profiles = seeds.teacher_profiles;
+      upgraded = true;
+    }
+    if (!Array.isArray(store.school_calendar_events) || store.school_calendar_events.length === 0) {
+      store.school_calendar_events = seeds.school_calendar_events;
+      upgraded = true;
+    }
+    if (!Array.isArray(store.school_grades) || store.school_grades.length === 0) {
+      store.school_grades = seeds.school_grades;
+      upgraded = true;
+    }
+    if (!Array.isArray(store.tuition_schedules) || store.tuition_schedules.length === 0) {
+      store.tuition_schedules = seeds.tuition_schedules;
+      upgraded = true;
+    }
+    if (!store.trial_fee_summary && seeds.trial_fee_summary) {
+      store.trial_fee_summary = seeds.trial_fee_summary;
+      upgraded = true;
+    }
+    if (!store.currency) {
+      store.currency = seeds.currency;
+      upgraded = true;
+    }
+    if (!store.age_cutoff_date) {
+      store.age_cutoff_date = seeds.age_cutoff_date;
+      upgraded = true;
+    }
+    if (upgraded) {
+      store.schema_version = '002_five_chapter_and_admin_hub_spine';
+      writeLocalStore(store);
+    }
     store.site_config = store.site_config || siteConfig;
     store.backup_status = store.backup_status || {
       last_backup_at: new Date().toISOString(),
@@ -248,7 +323,7 @@ function ensureLocalStore() {
     return store;
   } catch (_) {
     const fallbackStore = {
-      schema_version: '001_initial_spine',
+      schema_version: '002_five_chapter_and_admin_hub_spine',
       created_at: new Date().toISOString(),
       backup_status: {
         last_backup_at: new Date().toISOString(),
@@ -259,7 +334,13 @@ function ensureLocalStore() {
       enquiries: [],
       enquiry_events: [],
       funnel_events: [],
-      teacher_profiles: DEFAULT_TEACHER_PROFILES,
+      teacher_profiles: seeds.teacher_profiles,
+      school_calendar_events: seeds.school_calendar_events,
+      school_grades: seeds.school_grades,
+      tuition_schedules: seeds.tuition_schedules,
+      trial_fee_summary: seeds.trial_fee_summary,
+      currency: seeds.currency,
+      age_cutoff_date: seeds.age_cutoff_date,
       site_config: siteConfig,
       redirects: routesConfig.legacy_redirects || []
     };
@@ -278,8 +359,10 @@ function writeLocalStore(store) {
   fs.renameSync(tmpPath, LOCAL_STORE_PATH);
 }
 
-// Initialize store on boot so src/db/local-store.json always exists
+// Initialize store & pre-warm SnapshotCache on boot so < 50ms HITs work from the first request
 ensureLocalStore();
+publicCache.getStore = ensureLocalStore;
+publicCache.warmAll();
 
 // Sliding-window rate limiters per IP
 const enquiryRateMap = new Map();
@@ -1057,6 +1140,18 @@ async function handleRequest(req, res) {
       }
     }
 
+    // 9b. Pre-baked < 50ms Public Bilingual Digital Book Router (SnapshotCache — FR-4, NFR-1, AR-1)
+    if (
+      handlePublicRoute(req, res, {
+        parsedUrl,
+        cache: publicCache,
+        getStore: ensureLocalStore,
+        getSecurityHeadersForPath
+      })
+    ) {
+      return;
+    }
+
     // 10. Resolve static file inside src/site/
     const safeRelPath = path.normalize(pathname).replace(/^(\.\.(\/|\\|$))+/, '');
     let filePath = path.join(SITE_ROOT, safeRelPath);
@@ -1164,6 +1259,7 @@ module.exports = {
   startServer,
   ensureLocalStore,
   writeLocalStore,
+  publicCache,
   signHubSessionToken,
   verifyHubSessionToken,
   LOCAL_STORE_PATH

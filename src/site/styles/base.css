@@ -123,7 +123,7 @@ img, picture, video, svg {
 /* Handwritten Marginalia Accent — Restricted to short decorative notes (FR-1, UX-DR2) */
 .rws-marginalia {
   font-family: var(--font-script);
-  font-size: 1.45rem;
+  font-size: var(--text-script);
   line-height: 1.25;
   color: var(--color-terracotta);
   display: inline-block;
@@ -190,6 +190,7 @@ img, picture, video, svg {
   .rws-header,
   .rws-footer,
   .rws-cta-band,
+  .rws-chapter-footer-nav,
   .rws-watercolor-divider,
   .rws-video-trigger,
   .no-print {

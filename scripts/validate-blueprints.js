@@ -30,6 +30,29 @@ const FORBIDDEN_PATTERNS = [
   { label: 'lorem ipsum', regex: /\blorem\s+ipsum\b/i }
 ];
 
+const CHAPTER_SEQUENCE = [
+  { rel: 'index.html', locale: 'en', next: '/waldorf-education/', visit: '/visit/', faq: '/faq/' },
+  { rel: 'waldorf-education/index.html', locale: 'en', next: '/programs/', visit: '/visit/', faq: '/faq/' },
+  { rel: 'programs/index.html', locale: 'en', next: '/our-teachers/', visit: '/visit/', faq: '/faq/' },
+  { rel: 'our-teachers/index.html', locale: 'en', next: '/rise-community/', visit: '/visit/', faq: '/faq/' },
+  { rel: 'rise-community/index.html', locale: 'en', next: '/admissions-tuition/', visit: '/visit/', faq: '/faq/' },
+  { rel: 'admissions-tuition/index.html', locale: 'en', next: '/visit/', visit: '/visit/', faq: '/faq/' },
+  { rel: 'es/index.html', locale: 'es', next: '/es/waldorf-education/', visit: '/es/visit/', faq: '/es/faq/' },
+  { rel: 'es/waldorf-education/index.html', locale: 'es', next: '/es/programs/', visit: '/es/visit/', faq: '/es/faq/' },
+  { rel: 'es/programs/index.html', locale: 'es', next: '/es/our-teachers/', visit: '/es/visit/', faq: '/es/faq/' },
+  { rel: 'es/our-teachers/index.html', locale: 'es', next: '/es/rise-community/', visit: '/es/visit/', faq: '/es/faq/' },
+  { rel: 'es/rise-community/index.html', locale: 'es', next: '/es/admissions-tuition/', visit: '/es/visit/', faq: '/es/faq/' },
+  { rel: 'es/admissions-tuition/index.html', locale: 'es', next: '/es/visit/', visit: '/es/visit/', faq: '/es/faq/' }
+];
+
+const BOOK_AND_FAQ_PAGES = new Set([
+  ...CHAPTER_SEQUENCE.map((c) => c.rel),
+  'faq/index.html',
+  'es/faq/index.html'
+]);
+
+const CHAPTER_BY_REL = new Map(CHAPTER_SEQUENCE.map((c) => [c.rel, c]));
+
 function walkFiles(dirPath, extFilter) {
   const results = [];
   if (!fs.existsSync(dirPath)) return results;
@@ -142,6 +165,73 @@ function runValidation(options = { quiet: false }) {
       if (!hasNoIndexMeta) {
         errors.push(
           `[Missing noindex Meta Tag] Protected/non-indexable page ${relPath} must include <meta name="robots" content="noindex, nofollow">`
+        );
+      }
+    }
+
+    // 2b. 5-Chapter Digital Book Invariants (AD-1, AR-2, FR-2, FR-3, FR-11)
+    const chapterRule = CHAPTER_BY_REL.get(relFromSite);
+    if (chapterRule) {
+      // Zero-Button Hero Invariant
+      const heroMatch = htmlWithoutComments.match(
+        /<section\b[^>]*class=["'][^"']*\brws-scenic-hero\b[^"']*["'][^>]*>([\s\S]*?)<\/section>/i
+      );
+      if (!heroMatch) {
+        errors.push(`[Zero-Button Hero Missing] ${relPath} must contain a <section class="rws-scenic-hero">`);
+      } else if (/<a\b|<button\b/i.test(heroMatch[1])) {
+        errors.push(
+          `[Zero-Button Hero Violation] ${relPath} contains <a> or <button> inside .rws-scenic-hero`
+        );
+      }
+
+      // Standalone FAQ Invariant (no FAQ accordions or FAQPage JSON-LD inside Cover / Chapters 1-5)
+      if (/class=["'][^"']*\brws-faq-accordion\b/i.test(htmlWithoutComments) || /class=["'][^"']*\brws-accordion\b/i.test(htmlWithoutComments)) {
+        errors.push(
+          `[Standalone FAQ Violation] ${relPath} must not embed .rws-faq-accordion or .rws-accordion`
+        );
+      }
+      if (/"FAQPage"/.test(htmlWithoutComments)) {
+        errors.push(
+          `[Standalone FAQ Violation] ${relPath} must not emit FAQPage JSON-LD (exclusive to /faq/ and /es/faq/)`
+        );
+      }
+
+      // Sequential Chapter Footer Invariant
+      const footerNavMatch = htmlWithoutComments.match(
+        /<nav\b[^>]*class=["'][^"']*\brws-chapter-footer-nav\b[^"']*["'][^>]*>([\s\S]*?)<\/nav>/i
+      );
+      if (!footerNavMatch) {
+        errors.push(
+          `[Sequential Chapter Footer Missing] ${relPath} must contain <nav class="rws-chapter-footer-nav">`
+        );
+      } else {
+        const navBody = footerNavMatch[1];
+        for (const requiredHref of [chapterRule.next, chapterRule.visit, chapterRule.faq]) {
+          const hrefRe = new RegExp(`href=["']${requiredHref.replace(/\//g, '\\/')}["']`, 'i');
+          if (!hrefRe.test(navBody)) {
+            errors.push(
+              `[Sequential Chapter Footer Link Missing] ${relPath} .rws-chapter-footer-nav must link to "${requiredHref}"`
+            );
+          }
+        }
+      }
+    }
+
+    // Standalone FAQ required presence check on /faq/ and /es/faq/
+    if (relFromSite === 'faq/index.html' || relFromSite === 'es/faq/index.html') {
+      if (!/class=["'][^"']*\brws-faq-accordion\b/i.test(htmlWithoutComments)) {
+        errors.push(`[Standalone FAQ Missing Accordion] ${relPath} must include .rws-faq-accordion`);
+      }
+      if (!/"FAQPage"/.test(htmlWithoutComments)) {
+        errors.push(`[Standalone FAQ Missing Schema] ${relPath} must include FAQPage JSON-LD`);
+      }
+    }
+
+    // Zero v2 Hub Leaks on Cover, Chapters 1-5, and /faq/
+    if (BOOK_AND_FAQ_PAGES.has(relFromSite)) {
+      if (/\/(?:es\/)?parents-hub\/|\/(?:es\/)?teachers-hub\//i.test(htmlWithoutComments)) {
+        errors.push(
+          `[v2 Hub Leak] ${relPath} must not link to /parents-hub/ or /teachers-hub/ in v1`
         );
       }
     }

@@ -1,0 +1,177 @@
+{
+  "schema_version": "1.0",
+  "school_year": "2026-2027",
+  "events": [
+    {
+      "id": "cal-2026-sem1",
+      "start_date": "2026-08-17",
+      "end_date": "2026-10-09",
+      "event_category": "academic_term",
+      "visibility": "public",
+      "translations_jsonb": {
+        "en": {
+          "title": "First Term — Active Class Weeks",
+          "description": "Regular Monday–Friday 8:00 a.m. – 2:00 p.m. school rhythm. Morning visits and Two-Day Trials may be scheduled during active weeks.",
+          "location_label": "RISE Campus, Santa Elena"
+        },
+        "es": {
+          "title": "Primer Período — Semanas de Clases Activas",
+          "description": "Ritmo escolar regular de lunes a viernes, 8:00 a. m. – 2:00 p. m. Las visitas matutinas y los Trials de dos días pueden agendarse en semanas activas.",
+          "location_label": "Campus RISE, Santa Elena"
+        }
+      }
+    },
+    {
+      "id": "cal-2026-midterm-break",
+      "start_date": "2026-10-12",
+      "end_date": "2026-10-16",
+      "event_category": "holiday_break",
+      "visibility": "public",
+      "translations_jsonb": {
+        "en": {
+          "title": "October Recess (School Closed)",
+          "description": "One-week mid-term break. Live classroom visits and Two-Day Trials are paused until classes resume.",
+          "location_label": "No Classes / No Visits"
+        },
+        "es": {
+          "title": "Receso de Octubre (Escuela Cerrada)",
+          "description": "Semana de descanso de mitad de período. Las visitas en aula y los Trials de dos días se pausan hasta el regreso a clases.",
+          "location_label": "Sin Clases / Sin Visitas"
+        }
+      }
+    },
+    {
+      "id": "cal-2026-enchanted-forest",
+      "start_date": "2026-10-30",
+      "end_date": "2026-10-30",
+      "event_category": "festival",
+      "visibility": "public",
+      "translations_jsonb": {
+        "en": {
+          "title": "Enchanted Forest Festival",
+          "description": "An imaginative outdoor community walk filled with storytelling, handmade lanterns, songs, and wonder along the forest trails.",
+          "location_label": "RISE Forest Trails"
+        },
+        "es": {
+          "title": "Festival del Bosque Encantado",
+          "description": "Caminata comunitaria llena de imaginación, narración oral, faroles hechos a mano, cantos y asombro por los senderos del bosque.",
+          "location_label": "Senderos del Bosque RISE"
+        }
+      }
+    },
+    {
+      "id": "cal-2026-advent-spiral",
+      "start_date": "2026-12-04",
+      "end_date": "2026-12-04",
+      "event_category": "festival",
+      "visibility": "public",
+      "translations_jsonb": {
+        "en": {
+          "title": "The Advent Spiral",
+          "description": "A quiet candlelit gathering with live acoustic music where each child walks an evergreen spiral to kindle their own light.",
+          "location_label": "Open-Air Pavilion"
+        },
+        "es": {
+          "title": "La Espiral de Adviento",
+          "description": "Encuentro sereno a la luz de las velas y música acústica en vivo, donde cada niño recorre la espiral verde para encender su propia luz.",
+          "location_label": "Pabellón al Aire Libre"
+        }
+      }
+    },
+    {
+      "id": "cal-2026-nativity-play",
+      "start_date": "2026-12-11",
+      "end_date": "2026-12-11",
+      "event_category": "festival",
+      "visibility": "public",
+      "translations_jsonb": {
+        "en": {
+          "title": "The Nativity Play & Musical Celebration",
+          "description": "Our annual community play, choral singing, and recorder celebration honoring the close of the calendar year together.",
+          "location_label": "RISE Community Hall"
+        },
+        "es": {
+          "title": "Pastorela de Navidad y Celebración Musical",
+          "description": "Obra comunitaria anual, canto coral y ensamble de flauta dulce para despedir juntos el año calendario.",
+          "location_label": "Salón Comunitario RISE"
+        }
+      }
+    },
+    {
+      "id": "cal-2026-winter-break",
+      "start_date": "2026-12-14",
+      "end_date": "2027-01-15",
+      "event_category": "holiday_break",
+      "visibility": "public",
+      "translations_jsonb": {
+        "en": {
+          "title": "Year-End Holiday Break (School Closed)",
+          "description": "Annual December–January vacation break. Families may still submit visit inquiries on /visit/ for the new term starting in January.",
+          "location_label": "No Classes / No Visits"
+        },
+        "es": {
+          "title": "Vacaciones de Fin de Año (Escuela Cerrada)",
+          "description": "Receso anual de diciembre y enero. Las familias pueden enviar solicitudes en /es/visit/ para el reinicio de clases en enero.",
+          "location_label": "Sin Clases / Sin Visitas"
+        }
+      }
+    },
+    {
+      "id": "cal-2027-sem2",
+      "start_date": "2027-01-18",
+      "end_date": "2027-06-18",
+      "event_category": "academic_term",
+      "visibility": "public",
+      "translations_jsonb": {
+        "en": {
+          "title": "Second Term — Active Class Weeks",
+          "description": "Full Monday–Friday 8:00 a.m. – 2:00 p.m. schedule across Kindergarten and Grades 1–6. Campus visits and Two-Day Trials open.",
+          "location_label": "RISE Campus, Santa Elena"
+        },
+        "es": {
+          "title": "Segundo Período — Semanas de Clases Activas",
+          "description": "Horario completo de lunes a viernes, 8:00 a. m. – 2:00 p. m. en Kínder y Grados 1–6. Visitas y Trials de dos días abiertos.",
+          "location_label": "Campus RISE, Santa Elena"
+        }
+      }
+    },
+    {
+      "id": "cal-2027-maypole",
+      "start_date": "2027-05-07",
+      "end_date": "2027-05-07",
+      "event_category": "festival",
+      "visibility": "public",
+      "translations_jsonb": {
+        "en": {
+          "title": "The Maypole Dance",
+          "description": "Students and families weave colorful ribbons accompanied by live recorder music, celebrating harmony and blooming community life.",
+          "location_label": "RISE Central Lawn"
+        },
+        "es": {
+          "title": "Danza del Palo de Mayo",
+          "description": "Estudiantes y familias tejen cintas de colores al ritmo de música en vivo con flauta dulce, celebrando la armonía y la vida comunitaria.",
+          "location_label": "Jardín Central RISE"
+        }
+      }
+    },
+    {
+      "id": "cal-2027-internal-fieldtrip",
+      "start_date": "2027-02-19",
+      "end_date": "2027-02-19",
+      "event_category": "field_trip",
+      "visibility": "internal_only",
+      "translations_jsonb": {
+        "en": {
+          "title": "INTERNAL — Grades 3–6 River Study Field Trip",
+          "description": "Internal faculty conflict-check record: avoid scheduling Two-Day Trials for Grades 3–6 on this field trip date.",
+          "location_label": "Chirripó Foothills River"
+        },
+        "es": {
+          "title": "INTERNO — Excursión de Estudio del Río (Grados 3–6)",
+          "description": "Registro interno de verificación de conflictos: evitar agendar Trials de dos días para Grados 3–6 en esta fecha.",
+          "location_label": "Río al pie del Chirripó"
+        }
+      }
+    }
+  ]
+}

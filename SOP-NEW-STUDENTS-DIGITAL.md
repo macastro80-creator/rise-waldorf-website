@@ -5,9 +5,9 @@
 
 | Field | Detail |
 | --- | --- |
-| **Document Version** | `v1.0 — Planning Baseline` |
+| **Document Version** | `v1.1 — Epic 1 Live (5-Chapter Digital Book & FAQ)` |
 | **Last Updated** | `2026-12-26` |
-| **Status** | Aligned with Planning — Automatically updated as features are built |
+| **Status** | Epic 1 Live — Public storytelling, Chapter 5 admissions overview & standalone `/faq/` complete |
 | **Source Baseline** | [SOP NEW STUDENTS.pdf](SOP%20NEW%20STUDENTS.pdf) (Director Amanda Easton) |
 | **Website / Admin Hub** | `https://crwaldorf.org` · Admin Hub: `/admin-hub/` |
 | **Director Calendly (45 min)** | `https://calendly.com/director-crwaldorf/45min` |
@@ -173,4 +173,5 @@ On the day of the trial, the system automatically emails the **native Teacher Ob
 | Date | Version | Change Summary |
 | --- | --- | --- |
 | `2026-12-26` | `v1.0 — Planning Baseline` | Created living English SOP integrating [SOP NEW STUDENTS.pdf](SOP%20NEW%20STUDENTS.pdf) with the RISE Waldorf Digital Book & Admin Hub plan (dual entry paths `/visit/` & `/application/`, native Teacher Observation & Family Feedback forms, Pre-Trial & Day-of Visit Checklists, field-trip clash detection, Thursday digest, Day-Before reminder, team Admin Hub accounts for Amanda, Jaky, Anastasia & Justin, and deferred final enrollment paperwork note). |
+| `2026-12-26` | `v1.1 — Epic 1 Live` | Published the bilingual 5-Chapter Interactive Digital Book (`/`, `/waldorf-education/`, `/programs/`, `/our-teachers/`, `/rise-community/`, `/admissions-tuition/`) and standalone `/faq/` (`/es/faq/`) with Warm Literary Organicism tokens, zero-button heroes, sequential chapter footers, `< 50ms` `SnapshotCache`, dynamic teacher/calendar/tuition hydration, and Chapter 5's dual-path admissions & Two-Day Trial overview linking to `/visit/`, `/application/`, and Amanda's Calendly (`https://calendly.com/director-crwaldorf/45min`). Backend automation for `/visit/`, `/application/`, alerts, and `/admin-hub/` remains planned for Epics 2–4. |
 | `2026-12-26` | `v1.1 — Work Plan Added` | Added explicit backlog Stories **2.4** (Native `/application/`, allergies/dietary capture & Amanda Calendly handoff) and **3.5** (Team Admin Hub accounts, Pre-Trial & Day-of Checklists, `field_trip` clash warnings, automated Trial emails & native `/trial/observation/` Teacher Observation Form) to `sprint-status.yaml`, `epics.md`, `epic-1-context.md`, and `EXPERIENCE.md`. |
