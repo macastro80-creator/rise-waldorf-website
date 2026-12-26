@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" data-page-key="admin-hub">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Hub — RISE Waldorf School</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles/tokens.css" />
+  <link rel="stylesheet" href="/styles/base.css" />
+  <link rel="stylesheet" href="/styles/components.css" />
+</head>
+<body>
+  <a href="#admin-main-content" class="rws-skip-link">Saltar al contenido del panel</a>
+
+  <div class="rws-admin-shell">
+    <div id="admin-sidebar-backdrop" class="rws-admin-backdrop" aria-hidden="true"></div>
+
+    <!-- Persistent Left Sidebar (FR-15, UX-DR12) -->
+    <aside id="admin-sidebar" class="rws-admin-sidebar" aria-label="Menú del Admin Hub">
+      <div class="rws-admin-sidebar__brand">
+        <p class="rws-admin-sidebar__title">RISE Admin Hub</p>
+        <span class="rws-admin-sidebar__subtitle">crwaldorf.org · Operación</span>
+      </div>
+
+      <nav class="rws-admin-nav" aria-label="Secciones de administración">
+        <button type="button" class="rws-admin-nav__btn" data-admin-section="admissions" aria-current="page">
+          <span>1. Familias en Proceso</span>
+        </button>
+        <button type="button" class="rws-admin-nav__btn" data-admin-section="grades">
+          <span>2. En la Escuela (Grados)</span>
+        </button>
+        <button type="button" class="rws-admin-nav__btn" data-admin-section="teachers">
+          <span>3. Maestros</span>
+        </button>
+        <button type="button" class="rws-admin-nav__btn" data-admin-section="comms">
+          <span>4. Seguimiento y Cartas</span>
+        </button>
+        <button type="button" class="rws-admin-nav__btn" data-admin-section="calendar">
+          <span>5. Calendario Escolar</span>
+        </button>
+        <button type="button" class="rws-admin-nav__btn" data-admin-section="tuition">
+          <span>6. Costos y Colegiatura</span>
+        </button>
+      </nav>
+
+      <div style="margin-top: auto; padding-top: var(--space-md); border-top: 1px solid rgba(244,239,228,0.16); font-size: var(--text-xs); color: rgba(244,239,228,0.75);">
+        <div>Horario escolar protegido:</div>
+        <strong>8:00 a. m. – 2:00 p. m. (CR)</strong>
+        <div style="margin-top: 0.35rem;">Alertas por correo solo después de las 2:00 p. m.</div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="rws-admin-main">
+      <header class="rws-admin-topbar">
+        <div class="rws-admin-topbar__left">
+          <button type="button" class="rws-admin-menu-btn" id="admin-menu-toggle" aria-expanded="false" aria-controls="admin-sidebar">
+            ☰ Menú
+          </button>
+          <span class="rws-admin-role-pill" id="admin-user-pill">admin · Cargando…</span>
+        </div>
+        <div class="rws-admin-topbar__right">
+          <a href="/api/admin/export?format=csv" class="rws-btn rws-btn--secondary" style="padding: 0.45rem 0.9rem; font-size: 0.85rem;">
+            Exportar CSV
+          </a>
+          <a href="/api/admin/export?format=json" class="rws-btn rws-btn--secondary" style="padding: 0.45rem 0.9rem; font-size: 0.85rem;">
+            Exportar JSON
+          </a>
+          <form method="POST" action="/api/hub-lock" style="margin: 0;">
+            <input type="hidden" name="hub_scope" value="admin" />
+            <input type="hidden" name="locale" value="es" />
+            <button type="submit" class="rws-btn rws-btn--primary" style="padding: 0.45rem 1rem; font-size: 0.85rem;">
+              Lock hub
+            </button>
+          </form>
+        </div>
+      </header>
+
+      <main id="admin-main-content" class="rws-admin-content">
+        <!-- 60-Second Undo Toast -->
+        <div id="admin-undo-toast" class="rws-undo-toast" role="status" aria-live="polite" hidden>
+          <span id="admin-undo-text">Actualización guardada.</span>
+          <button type="button" id="admin-undo-btn" class="rws-btn rws-btn--light" style="padding: 0.4rem 0.95rem;">
+            ↩ Deshacer (Undo)
+          </button>
+        </div>
+
+        <!-- Top-Pinned Proactive Post-2:00 p.m. 1-Click Alerts Banner (FR-17, UX-DR13) -->
+        <section id="admin-alerts-banner" class="rws-alert-banner rws-alert-banner--clear" aria-live="polite">
+          <span>✓ Todo al día — cargando alertas pendientes…</span>
+        </section>
+
+        <!-- SECTION 1: Familias y Niños en Proceso de Ingreso (FR-16, FR-17, Story 3.2 & 3.5) -->
+        <section id="panel-admissions" class="rws-admin-panel">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+            <div>
+              <span class="rws-eyebrow">Sección 1 · CRM de Admisiones y SOP de Two-Day Trial</span>
+              <h1 style="font-size: clamp(1.75rem, 3vw, 2.3rem); margin: 0;">Familias y Niños en Proceso de Ingreso</h1>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+              <button type="button" id="btn-thursday-digest" class="rws-btn rws-btn--secondary" style="font-size:0.85rem; padding:0.45rem 0.95rem;">
+                Generar Agenda Jueves
+              </button>
+              <button type="button" id="btn-day-reminders" class="rws-btn rws-btn--secondary" style="font-size:0.85rem; padding:0.45rem 0.95rem;">
+                Ejecutar Recordatorios
+              </button>
+            </div>
+          </div>
+
+          <div class="rws-filter-bar">
+            <div class="rws-quick-filters" role="group" aria-label="Filtros rápidos">
+              <button type="button" class="rws-pill-btn" data-quick-filter="" aria-pressed="true">Todas</button>
+              <button type="button" class="rws-pill-btn" data-quick-filter="lots" aria-pressed="false">Con interés en Lote</button>
+              <button type="button" class="rws-pill-btn" data-quick-filter="visited" aria-pressed="false">Ya visitaron la escuela</button>
+              <button type="button" class="rws-pill-btn" data-quick-filter="trial" aria-pressed="false">En Trial</button>
+              <button type="button" class="rws-pill-btn" data-quick-filter="waitlist" aria-pressed="false">Lista de Espera / Grado Futuro</button>
+            </div>
+
+            <div class="rws-date-filter-grid">
+              <div>
+                <label class="rws-label" for="filter-dob-from" style="font-size:0.82rem;">Nacimiento desde</label>
+                <input type="date" id="filter-dob-from" class="rws-input" />
+              </div>
+              <div>
+                <label class="rws-label" for="filter-dob-to" style="font-size:0.82rem;">Nacimiento hasta</label>
+                <input type="date" id="filter-dob-to" class="rws-input" />
+              </div>
+              <div>
+                <label class="rws-label" for="filter-search" style="font-size:0.82rem;">Buscar familia o niño/a</label>
+                <input type="search" id="filter-search" class="rws-input" placeholder="Nombre, correo o código…" />
+              </div>
+              <div style="display:flex; gap:0.4rem;">
+                <button type="button" id="btn-apply-filters" class="rws-btn rws-btn--primary" style="flex:1; font-size:0.88rem;">Filtrar</button>
+                <button type="button" id="btn-clear-filters" class="rws-btn rws-btn--secondary" style="font-size:0.88rem;">Limpiar</button>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; font-size:var(--text-sm); color:var(--color-ink-muted);">
+              <span id="filter-result-status" aria-live="polite">Cargando familias…</span>
+              <button type="button" id="btn-handoff-broadcast" class="rws-pill-btn" hidden>
+                Enviar comunicado a este segmento (Sec. 4) &rarr;
+              </button>
+            </div>
+          </div>
+
+          <div id="admissions-list" class="rws-pipeline-list" style="margin-top:var(--space-md);"></div>
+        </section>
+
+        <!-- SECTION 2: Familias y Niños en la Escuela por Grados (FR-18, UX-DR15) -->
+        <section id="panel-grades" class="rws-admin-panel rws-grade-builder" hidden>
+          <div>
+            <span class="rws-eyebrow">Sección 2 · Configuración Flexible de Grados</span>
+            <h1 style="font-size: clamp(1.75rem, 3vw, 2.3rem); margin: 0;">Familias y Niños en la Escuela (por Grados)</h1>
+          </div>
+
+          <div class="rws-filter-bar">
+            <form id="form-age-cutoff" style="display:flex; flex-wrap:wrap; align-items:flex-end; gap:var(--space-sm);">
+              <div>
+                <label class="rws-label" for="input-age-cutoff">Age Cutoff Date (Fecha de Corte de Edad)</label>
+                <input type="date" id="input-age-cutoff" class="rws-input" required />
+              </div>
+              <button type="submit" class="rws-btn rws-btn--primary">Actualizar fecha y recalcular edades</button>
+              <span id="cutoff-feedback" aria-live="polite" style="font-size:var(--text-sm); color:var(--color-status-success); font-weight:600;"></span>
+            </form>
+          </div>
+
+          <div id="grades-grid" class="rws-grade-grid"></div>
+
+          <div class="rws-filter-bar">
+            <h2 style="font-size:1.35rem; margin:0 0 var(--space-xs);">Abrir Nuevo Grado (p. ej. Grado 7)</h2>
+            <form id="form-create-grade" class="rws-date-filter-grid">
+              <div>
+                <label class="rws-label" for="new-grade-en">Nombre (EN)</label>
+                <input type="text" id="new-grade-en" class="rws-input" placeholder="Grade 7" required />
+              </div>
+              <div>
+                <label class="rws-label" for="new-grade-es">Nombre (ES)</label>
+                <input type="text" id="new-grade-es" class="rws-input" placeholder="Grado 7" required />
+              </div>
+              <div>
+                <label class="rws-label" for="new-grade-levels">Nivel(es) (ej. 7 o 1,2)</label>
+                <input type="text" id="new-grade-levels" class="rws-input" placeholder="7" required />
+              </div>
+              <div>
+                <label class="rws-label" for="new-grade-min">Edad mín.</label>
+                <input type="number" step="0.5" id="new-grade-min" class="rws-input" value="12" required />
+              </div>
+              <div>
+                <label class="rws-label" for="new-grade-max">Edad máx.</label>
+                <input type="number" step="0.5" id="new-grade-max" class="rws-input" value="13.5" required />
+              </div>
+              <button type="submit" class="rws-btn rws-btn--primary">Crear Grado</button>
+            </form>
+          </div>
+
+          <div class="rws-filter-bar">
+            <h2 style="font-size:1.35rem; margin:0 0 var(--space-xs);">Combinar Dos o Más Grados</h2>
+            <form id="form-combine-grades" class="rws-date-filter-grid">
+              <div>
+                <label class="rws-label" for="combine-a">Grado A</label>
+                <select id="combine-a" class="rws-select"></select>
+              </div>
+              <div>
+                <label class="rws-label" for="combine-b">Grado B</label>
+                <select id="combine-b" class="rws-select"></select>
+              </div>
+              <div>
+                <label class="rws-label" for="combine-en">Nombre Combinado (EN)</label>
+                <input type="text" id="combine-en" class="rws-input" placeholder="Grades 1–4" required />
+              </div>
+              <div>
+                <label class="rws-label" for="combine-es">Nombre Combinado (ES)</label>
+                <input type="text" id="combine-es" class="rws-input" placeholder="Grados 1–4" required />
+              </div>
+              <button type="submit" class="rws-btn rws-btn--secondary">Combinar Grados</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- SECTIONS 3–6: Live Read-Only Previews (Full Bilingual Editors in Epic 4) -->
+        <section id="panel-teachers" class="rws-admin-panel" hidden>
+          <span class="rws-eyebrow">Sección 3 · Vista Previa (Editor completo en Epic 4)</span>
+          <h1>Maestros Activos (`/our-teachers/`)</h1>
+          <div id="preview-teachers" class="rws-grade-grid"></div>
+        </section>
+
+        <section id="panel-comms" class="rws-admin-panel" hidden>
+          <span class="rws-eyebrow">Sección 4 · Bandeja de Feedback y 12 Cartas Mensuales</span>
+          <h1>Seguimiento y Comunicaciones</h1>
+          <div id="comms-segment-banner" class="rws-confirmation-note" hidden></div>
+          <div class="rws-drawer__card" style="margin-bottom:var(--space-md);">
+            <h2 style="font-size:1.35rem; margin-top:0;">Bandeja de Reflexiones Post-Visita</h2>
+            <div id="preview-feedbacks"></div>
+          </div>
+          <div class="rws-drawer__card">
+            <h2 style="font-size:1.35rem; margin-top:0;">12 Cartas del Ritmo del Año + Bienvenida + Post-Visita</h2>
+            <p style="font-size:var(--text-sm); color:var(--color-ink-muted);">El editor bilingüe completo y el envío masivo por segmento se activan en Epic 4.</p>
+            <div id="preview-letters"></div>
+          </div>
+        </section>
+
+        <section id="panel-calendar" class="rws-admin-panel" hidden>
+          <span class="rws-eyebrow">Sección 5 · Vista Previa (Editor completo en Epic 4)</span>
+          <h1>Calendario Escolar (`holiday_break`, `field_trip`, `festival`)</h1>
+          <div id="preview-calendar" class="rws-pipeline-list"></div>
+        </section>
+
+        <section id="panel-tuition" class="rws-admin-panel" hidden>
+          <span class="rws-eyebrow">Sección 6 · Vista Previa (Editor completo en Epic 4)</span>
+          <h1>Costos y Colegiatura (`/admissions-tuition/`)</h1>
+          <div id="preview-tuition" class="rws-grade-grid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Slide-Over Family Detail & SOP Checklist Drawer -->
+  <div id="family-drawer-backdrop" class="rws-drawer-backdrop" hidden>
+    <div id="family-drawer" class="rws-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-family-title">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+        <h2 id="drawer-family-title" style="margin:0; font-size:1.75rem;">Detalle Familiar</h2>
+        <button type="button" id="drawer-close-btn" class="rws-btn rws-btn--secondary" style="padding:0.4rem 0.9rem;">Cerrar ✕</button>
+      </div>
+      <div id="drawer-body" style="display:flex; flex-direction:column; gap:var(--space-md);"></div>
+    </div>
+  </div>
+
+  <script src="/scripts/admin-hub.js" defer></script>
+</body>
+</html>

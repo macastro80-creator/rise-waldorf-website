@@ -34,6 +34,20 @@ const TUITION_SEED_PATH = path.join(ROOT_DIR, 'seeds', 'tuition.json');
 const LETTERS_SEED_PATH = path.join(ROOT_DIR, 'seeds', 'aspirational-letters.json');
 const { publicCache, handlePublicRoute } = require('../src/server/routes/public.js');
 const { handleVisitRoutes } = require('../src/server/routes/visit.js');
+const { handleAdminRoutes } = require('../src/server/routes/admin.js');
+const { handleAlertRoutes } = require('../src/server/routes/alerts.js');
+const { handleFeedbackRoutes } = require('../src/server/routes/feedback.js');
+const {
+  ADMIN_SESSION_COOKIE,
+  ensureAdminUsers,
+  authenticateAdmin,
+  signAdminSessionToken,
+  verifyAdminSessionToken,
+  buildAdminSessionCookie,
+  buildClearAdminSessionCookie,
+  requireAdminPage
+} = require('../src/server/middleware/role-auth.js');
+const { evaluatePendingAlerts } = require('../src/domain/alert-scheduler.js');
 const { startOutboxWorker } = require('../src/domain/lot-router.js');
 
 const SESSION_SECRET = process.env.HUB_SESSION_SECRET || 'rws-crwaldorf-hmac-secret-2026-santa-elena';
@@ -266,6 +280,10 @@ function ensureLocalStore() {
       letter_deliveries: [],
       outbox_jobs: [],
       action_tokens: [],
+      hub_users: [],
+      visit_feedbacks: [],
+      teacher_observations: [],
+      teacher_grade_assignments: [],
       teacher_profiles: seeds.teacher_profiles,
       school_calendar_events: seeds.school_calendar_events,
       school_grades: seeds.school_grades,
@@ -291,12 +309,19 @@ function ensureLocalStore() {
       'admissions_events',
       'letter_deliveries',
       'outbox_jobs',
-      'action_tokens'
+      'action_tokens',
+      'hub_users',
+      'visit_feedbacks',
+      'teacher_observations',
+      'teacher_grade_assignments'
     ]) {
       if (!Array.isArray(store[arrKey])) {
         store[arrKey] = [];
         upgraded = true;
       }
+    }
+    if (ensureAdminUsers(store)) {
+      upgraded = true;
     }
     if (!Array.isArray(store.aspirational_letters) || store.aspirational_letters.length < 13) {
       store.aspirational_letters = seeds.aspirational_letters;
@@ -370,6 +395,10 @@ function ensureLocalStore() {
       letter_deliveries: [],
       outbox_jobs: [],
       action_tokens: [],
+      hub_users: [],
+      visit_feedbacks: [],
+      teacher_observations: [],
+      teacher_grade_assignments: [],
       teacher_profiles: seeds.teacher_profiles,
       school_calendar_events: seeds.school_calendar_events,
       school_grades: seeds.school_grades,
@@ -521,6 +550,10 @@ function readRequestBody(req, maxBytes = 64 * 1024) {
 
 function isHubRoute(pathname) {
   return (
+    pathname === '/admin-hub' ||
+    pathname.startsWith('/admin-hub/') ||
+    pathname === '/es/admin-hub' ||
+    pathname.startsWith('/es/admin-hub/') ||
     pathname === '/parents-hub' ||
     pathname.startsWith('/parents-hub/') ||
     pathname === '/es/parents-hub' ||
@@ -532,7 +565,17 @@ function isHubRoute(pathname) {
     pathname === '/hub-gate' ||
     pathname.startsWith('/hub-gate/') ||
     pathname === '/es/hub-gate' ||
-    pathname.startsWith('/es/hub-gate/')
+    pathname.startsWith('/es/hub-gate/') ||
+    pathname === '/visit/feedback' ||
+    pathname.startsWith('/visit/feedback/') ||
+    pathname === '/es/visit/feedback' ||
+    pathname.startsWith('/es/visit/feedback/') ||
+    pathname === '/trial/observation' ||
+    pathname.startsWith('/trial/observation/') ||
+    pathname === '/es/trial/observation' ||
+    pathname.startsWith('/es/trial/observation/') ||
+    pathname.startsWith('/api/alerts/') ||
+    pathname.startsWith('/api/admin/')
   );
 }
 
@@ -651,11 +694,24 @@ async function handleRequest(req, res) {
       const failedLetterDeliveriesCount = letterDeliveriesList.filter(
         (d) => d && d.delivery_status === 'failed'
       ).length;
+      const outboxJobsList = Array.isArray(store.outbox_jobs) ? store.outbox_jobs : [];
+      const failedAlertDeliveriesCount = outboxJobsList.filter(
+        (j) =>
+          j &&
+          j.status === 'failed' &&
+          (j.job_type === 'staff_1click_alert' ||
+            j.job_type === 'post_visit_email' ||
+            j.job_type === 'thursday_faculty_digest')
+      ).length;
+      const failedOutboxJobsCount = outboxJobsList.filter((j) => j && j.status === 'failed').length;
+      const pendingAlertsCount = evaluatePendingAlerts(store).length;
 
       const pageKeysCount = routesConfig.pages ? Object.keys(routesConfig.pages).length : 0;
       const healthPayload = {
         status:
-          unsentOver1hCount === 0 && lotLeadsUnsentOver60sCount === 0
+          unsentOver1hCount === 0 &&
+          lotLeadsUnsentOver60sCount === 0 &&
+          failedAlertDeliveriesCount === 0
             ? 'healthy'
             : 'degraded',
         school: siteConfig.school_name || 'RISE Waldorf School',
@@ -673,6 +729,11 @@ async function handleRequest(req, res) {
           monthly_letters_loaded: Array.isArray(store.aspirational_letters)
             ? store.aspirational_letters.filter((l) => l && l.calendar_month >= 1 && l.calendar_month <= 12).length
             : 0
+        },
+        alerts: {
+          pending_alerts_count: pendingAlertsCount,
+          failed_alert_deliveries_count: failedAlertDeliveriesCount,
+          failed_outbox_jobs_count: failedOutboxJobsCount
         },
         enquiries: {
           total_saved: store.enquiries.length,
@@ -748,6 +809,53 @@ async function handleRequest(req, res) {
         generateReferenceCode,
         sessionSecret: SESSION_SECRET,
         siteConfig
+      })
+    ) {
+      return;
+    }
+
+    // 3c. Epic 3 Admin Hub, 1-Click Alerts, Post-Visit Feedback & Teacher Observation API Routes
+    if (
+      await handleAlertRoutes(req, res, {
+        parsedUrl,
+        readRequestBody,
+        sendJson,
+        ensureLocalStore,
+        writeLocalStore,
+        sessionSecret: SESSION_SECRET,
+        siteConfig
+      })
+    ) {
+      return;
+    }
+
+    if (
+      await handleFeedbackRoutes(req, res, {
+        parsedUrl,
+        readRequestBody,
+        sendJson,
+        ensureLocalStore,
+        writeLocalStore,
+        sessionSecret: SESSION_SECRET
+      })
+    ) {
+      return;
+    }
+
+    if (
+      await handleAdminRoutes(req, res, {
+        parsedUrl,
+        readRequestBody,
+        sendJson,
+        ensureLocalStore,
+        writeLocalStore,
+        parseCookies,
+        sessionSecret: SESSION_SECRET,
+        verifyHubSessionToken,
+        publicCache,
+        siteConfig,
+        buildExportPayload: () => require('./export-data.js').buildExportPayload(),
+        formatAsCsv: (payload) => require('./export-data.js').formatAsCsv(payload)
       })
     ) {
       return;
@@ -1035,11 +1143,87 @@ async function handleRequest(req, res) {
 
       const rawReturnTo = String(body.return_to || '').trim();
       const hubScope =
-        body.hub_scope === 'teacher' || rawReturnTo.includes('teachers-hub')
-          ? 'teacher'
-          : 'parent';
+        body.hub_scope === 'admin' || rawReturnTo.includes('admin-hub')
+          ? 'admin'
+          : body.hub_scope === 'teacher' || rawReturnTo.includes('teachers-hub')
+            ? 'teacher'
+            : 'parent';
       const locale =
         body.locale === 'es' || rawReturnTo.startsWith('/es/') ? 'es' : 'en';
+
+      // Admin Hub dedicated team accounts (`amanda@`, `jakelinj@`, `anastasia@`, `justin@`)
+      if (hubScope === 'admin') {
+        const safeAdminReturn =
+          rawReturnTo.startsWith('/admin-hub') || rawReturnTo.startsWith('/es/admin-hub')
+            ? rawReturnTo
+            : '/admin-hub/';
+        const store = ensureLocalStore();
+        const adminUser = authenticateAdmin(store, body.email, body.password);
+        const isJsonReq = (req.headers['content-type'] || '').includes('application/json');
+
+        if (!adminUser) {
+          if (isJsonReq) {
+            sendJson(res, 401, {
+              ok: false,
+              error: {
+                code: 'INVALID_ADMIN_CREDENTIALS',
+                message: 'Invalid email or password for Admin Hub.',
+                hub_scope: 'admin'
+              }
+            });
+            return;
+          }
+          const gateUrl = `${locale === 'es' ? '/es/hub-gate/' : '/hub-gate/'}?scope=admin&error=invalid_credentials&return_to=${encodeURIComponent(safeAdminReturn)}`;
+          res.writeHead(303, {
+            Location: gateUrl,
+            'X-Robots-Tag': 'noindex, nofollow',
+            'Cache-Control': 'private, no-store, no-cache, must-revalidate'
+          });
+          res.end();
+          return;
+        }
+
+        const token = signAdminSessionToken(adminUser, SESSION_SECRET);
+        const setCookie = buildAdminSessionCookie(token);
+        if (isJsonReq && parsedUrl.searchParams.get('redirect') !== '1') {
+          sendJson(
+            res,
+            200,
+            {
+              ok: true,
+              data: {
+                hub_scope: 'admin',
+                cookie_name: ADMIN_SESSION_COOKIE,
+                return_to: safeAdminReturn,
+                user: {
+                  id: adminUser.id,
+                  email: adminUser.email,
+                  full_name: adminUser.full_name,
+                  title: adminUser.title,
+                  role: adminUser.role
+                }
+              }
+            },
+            {
+              'Set-Cookie': setCookie,
+              'X-Robots-Tag': 'noindex, nofollow',
+              'Cache-Control': 'private, no-store, no-cache, must-revalidate',
+              Location: safeAdminReturn
+            }
+          );
+          return;
+        }
+
+        res.writeHead(303, {
+          Location: safeAdminReturn,
+          'Set-Cookie': setCookie,
+          'X-Robots-Tag': 'noindex, nofollow',
+          'Cache-Control': 'private, no-store, no-cache, must-revalidate'
+        });
+        res.end();
+        return;
+      }
+
       const defaultReturnTo =
         hubScope === 'teacher'
           ? locale === 'es'
@@ -1135,6 +1319,24 @@ async function handleRequest(req, res) {
       const hubScope = body.hub_scope || parsedUrl.searchParams.get('hub_scope') || 'all';
 
       const clearCookies = [];
+      if (hubScope === 'admin' || hubScope === 'all') {
+        const cookies = parseCookies(req.headers.cookie);
+        const store = ensureLocalStore();
+        const adminSession = verifyAdminSessionToken(
+          cookies[ADMIN_SESSION_COOKIE],
+          store,
+          SESSION_SECRET
+        );
+        if (adminSession && adminSession.user_id) {
+          const userRow = (store.hub_users || []).find((u) => u && u.id === adminSession.user_id);
+          if (userRow) {
+            userRow.session_version = (Number(userRow.session_version) || 1) + 1;
+            userRow.updated_at = new Date().toISOString();
+            writeLocalStore(store);
+          }
+        }
+        clearCookies.push(buildClearAdminSessionCookie());
+      }
       if (hubScope === 'parent' || hubScope === 'all') {
         clearCookies.push(
           'rws_parent_session=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0'
@@ -1146,14 +1348,47 @@ async function handleRequest(req, res) {
         );
       }
 
-      const redirectTarget = locale === 'es' ? '/es/?hub_locked=1' : '/?hub_locked=1';
+      const redirectTarget =
+        hubScope === 'admin'
+          ? locale === 'es'
+            ? '/es/hub-gate/?scope=admin&locked=1'
+            : '/hub-gate/?scope=admin&locked=1'
+          : locale === 'es'
+            ? '/es/?hub_locked=1'
+            : '/?hub_locked=1';
       res.writeHead(303, {
         Location: redirectTarget,
         'Set-Cookie': clearCookies,
+        'X-Robots-Tag': 'noindex, nofollow',
         'Cache-Control': 'private, no-store, no-cache, must-revalidate'
       });
       res.end();
       return;
+    }
+
+    // 7b. Admin Hub Page Auth Gate (/admin-hub/* and /es/admin-hub/*)
+    const isAdminHubPath =
+      pathname === '/admin-hub' ||
+      pathname.startsWith('/admin-hub/') ||
+      pathname === '/es/admin-hub' ||
+      pathname.startsWith('/es/admin-hub/');
+    if (isAdminHubPath) {
+      const gate = requireAdminPage(req, res, {
+        parseCookies,
+        ensureLocalStore,
+        sessionSecret: SESSION_SECRET,
+        pathname,
+        verifyHubSessionToken
+      });
+      if (!gate.ok) return;
+      if (pathname === '/admin-hub') {
+        res.writeHead(301, {
+          ...gate.headers,
+          Location: '/admin-hub/'
+        });
+        res.end();
+        return;
+      }
     }
 
     // 8. Hub Session Verification & Isolation Check on /parents-hub/* and /teachers-hub/* (AD-5.2)

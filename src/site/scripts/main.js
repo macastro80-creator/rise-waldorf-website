@@ -373,6 +373,62 @@
     syncHref();
   }
 
+  /* 15. Hub Gate Scope & Status Banner Controller (Admin email field + ?scope=/?error=/?locked=) */
+  function initHubGateController() {
+    var scopeSelect = document.querySelector('[data-hub-scope-select]');
+    if (!scopeSelect) return;
+
+    var emailField = document.getElementById('hub-email-field');
+    var emailInput = document.getElementById('hub-email');
+    var returnToInput = document.getElementById('hub-return-to');
+    var errorBanner = document.getElementById('hub-gate-error');
+    var lockedBanner = document.getElementById('hub-gate-locked');
+    var params = new URLSearchParams(window.location.search);
+    var isEs = document.documentElement.lang === 'es';
+
+    function defaultReturnFor(scope) {
+      if (scope === 'admin') return '/admin-hub/';
+      if (scope === 'teacher') return isEs ? '/es/teachers-hub/' : '/teachers-hub/';
+      return isEs ? '/es/parents-hub/' : '/parents-hub/';
+    }
+
+    function syncScopeUI(preserveCustomReturn) {
+      var scope = scopeSelect.value || 'parent';
+      var isAdmin = scope === 'admin';
+      if (emailField) emailField.hidden = !isAdmin;
+      if (emailInput) emailInput.required = isAdmin;
+      if (returnToInput && !preserveCustomReturn) {
+        returnToInput.value = defaultReturnFor(scope);
+      }
+    }
+
+    var reqScope = params.get('scope');
+    if (reqScope && ['admin', 'parent', 'teacher'].indexOf(reqScope) !== -1) {
+      scopeSelect.value = reqScope;
+    } else if (!reqScope && scopeSelect.value === 'admin') {
+      scopeSelect.value = 'admin';
+    }
+
+    var customReturn = params.get('return_to');
+    if (returnToInput && customReturn && customReturn.startsWith('/') && !customReturn.startsWith('//')) {
+      returnToInput.value = customReturn;
+      syncScopeUI(true);
+    } else {
+      syncScopeUI(false);
+    }
+
+    scopeSelect.addEventListener('change', function () {
+      syncScopeUI(false);
+    });
+
+    if (errorBanner && params.get('error')) {
+      errorBanner.hidden = false;
+    }
+    if (lockedBanner && (params.get('reason') === 'locked' || params.get('locked') === '1')) {
+      lockedBanner.hidden = false;
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     captureFirstTouchAttribution();
     initMobileNav();
@@ -388,5 +444,6 @@
     initInlineTriadCards();
     initHubPasswordToggle();
     initClassroomNeedsSelector();
+    initHubGateController();
   });
 })();

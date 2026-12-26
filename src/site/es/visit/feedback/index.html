@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es" data-page-key="visit-feedback">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Reflexión Post-Visita — RISE Waldorf School</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles/tokens.css" />
+  <link rel="stylesheet" href="/styles/base.css" />
+  <link rel="stylesheet" href="/styles/components.css" />
+</head>
+<body>
+  <a href="#main-content" class="rws-skip-link">Saltar al contenido principal</a>
+  <main id="main-content" class="rws-section">
+    <div class="rws-container" style="max-width: 680px;">
+      <article class="rws-form-card" style="border-color: var(--color-sage); border-radius: var(--radius-lg);" data-tokenized-form="visit-feedback" data-locale="es">
+        <span class="rws-eyebrow">RISE Waldorf School · Reflexión Familiar</span>
+        <h1 style="font-size: clamp(2rem, 4vw, 2.75rem); margin-bottom: var(--space-xs);">Gracias por visitar RISE</h1>
+        <p id="tok-greeting" style="color: var(--color-ink-muted); margin-bottom: var(--space-lg);">Cargando los datos de su invitación…</p>
+
+        <div id="tok-status-card" class="rws-status-banner" hidden role="status"></div>
+        <div id="tok-error" class="rws-status-banner rws-status-banner--error" hidden role="alert"></div>
+
+        <form id="tok-form" hidden novalidate>
+          <div class="rws-field">
+            <label class="rws-label" for="fb-reflection">¿Cómo vivió su familia la visita?</label>
+            <textarea class="rws-textarea" id="fb-reflection" name="experience_reflection" placeholder="¿Qué les llamó más la atención del campus, el ritmo o la comunidad?"></textarea>
+          </div>
+          <div class="rws-field">
+            <label class="rws-label" for="fb-children">¿Cómo se sintieron sus hijos?</label>
+            <textarea class="rws-textarea" id="fb-children" name="children_impression" placeholder="Compartan sus impresiones sobre la experiencia de sus hijos."></textarea>
+          </div>
+          <div class="rws-field">
+            <label class="rws-label" for="fb-questions">¿Alguna pregunta para Amanda o Jaky? <span class="rws-label__optional">(opcional)</span></label>
+            <textarea class="rws-textarea" id="fb-questions" name="questions" style="min-height: 88px;"></textarea>
+          </div>
+          <div class="rws-field">
+            <div class="rws-checkbox-row">
+              <input type="checkbox" id="fb-trial" name="interested_in_trial" />
+              <label for="fb-trial">Nos gustaría coordinar un <strong>Trial de Dos Días</strong></label>
+            </div>
+            <div class="rws-checkbox-row">
+              <input type="checkbox" id="fb-lots" name="interested_in_lots" />
+              <label for="fb-lots">Nos interesa conocer los <strong>15 lotes en la comunidad RISE</strong> (compartido con <code>sales@risecostarica.com</code>)</label>
+            </div>
+          </div>
+          <button type="submit" class="rws-btn rws-btn--primary" id="tok-submit" style="width: 100%; min-height: 48px;">
+            Enviar Nuestra Reflexión
+          </button>
+        </form>
+
+        <div style="margin-top: var(--space-lg); font-size: var(--text-sm);">
+          <a href="/es/">&larr; Volver a RISE Waldorf School</a>
+        </div>
+      </article>
+    </div>
+  </main>
+  <script src="/scripts/tokenized-forms.js" defer></script>
+</body>
+</html>

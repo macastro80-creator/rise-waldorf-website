@@ -5,9 +5,9 @@
 
 | Field | Detail |
 | --- | --- |
-| **Document Version** | `v1.2 — Epic 2 Live (Unified /visit/, Native /application/, Lot Routing & 12 Monthly Letters)` |
+| **Document Version** | `v1.3 — Epic 3 Live (Admin Hub CRM, 1-Click Post-2pm Alerts, Feedback, Trial SOP & Dynamic Grades)` |
 | **Last Updated** | `2026-12-26` |
-| **Status** | Epics 1 & 2 Live — Public Digital Book, `/visit/`, native `/application/`, `< 60s` lot routing & 12 Monthly Rhythm Letters active; Admin Hub UI & 1-click alerts planned for Epics 3–4 |
+| **Status** | Epics 1, 2 & 3 Live — Public Digital Book, `/visit/`, `/application/`, `< 60s` lot routing, 12 Monthly Rhythm Letters, `/admin-hub/` (team accounts for Amanda, Jaky, Anastasia & Justin), post-2:00 p.m. 1-click alerts with 60s Undo, `/visit/feedback/`, `/trial/observation/`, checklists, field-trip clash checks, Thursday digest & Section 2 Grade Builder are live; Sections 3–6 full bilingual editors planned for Epic 4 |
 | **Source Baseline** | [SOP NEW STUDENTS.pdf](SOP%20NEW%20STUDENTS.pdf) (Director Amanda Easton) |
 | **Website / Admin Hub** | `https://crwaldorf.org` · Admin Hub: `/admin-hub/` |
 | **Director Calendly (45 min)** | `https://calendly.com/director-crwaldorf/45min` |
@@ -83,25 +83,25 @@ When a family submits `/visit/` or `/application/`, the system automatically sen
 3. Each child's age and estimated grade are calculated automatically against the school's configurable `Age Cutoff Date` (`src/domain/age-grade-calculator.js`).
 4. **Amanda** and **Jaky** receive an automated notification summarizing the family, child(ren), birth dates, intentions, and any allergies/background notes, while families receive their bilingual **Welcome Email** (plus subscription to the **12 Monthly Rhythm of the Year** letters with 1-click unsubscribe). If *Community Lots* is checked, `sales@risecostarica.com` is notified automatically within `< 60 seconds`.
 
-### Step 2 — Director Review, Calendly Interview & Student Placement *(Amanda)*
-1. Amanda reviews the application summary in **Admin Hub → Section 1**.
+### Step 2 — Director Review, Calendly Interview & Student Placement *(Live — Amanda)*
+1. Amanda reviews the application summary in **`/admin-hub/` → Section 1**.
 2. Parents book their 45-minute placement interview using Amanda's Calendly link: `https://calendly.com/director-crwaldorf/45min`.
 3. During/after the call, Amanda records inside the child's card in Admin Hub:
    - **`[ Interview Completed ]`**
    - **Student Placement** (approved grade / combined group, e.g., Kindergarten, Grades 1–2, Grades 3–4, Grades 5–6)
-   - **`[ Visit Approved ]`** *(or declines the visit, halting further reminders)*
+   - **`[ Visit Approved ]`** *(automatically queues an invoice alert for Anastasia)*
 
-### Step 3 — Trial Date Selection, Field-Trip Check & Billing *(Jaky, Anastasia & Justin)*
+### Step 3 — Trial Date Selection, Field-Trip Check & Billing *(Live — Jaky, Anastasia & Justin)*
 1. **Jaky** selects the Two-Day Trial dates (`trial_start_date` and `trial_end_date`) in Admin Hub.
-   - **Automatic Conflict Check:** Admin Hub checks those dates against **Section 5 (*School Calendar*)** and warns immediately if they overlap with a **holiday/recess** or a **field trip**.
+   - **Automatic Conflict Check:** Admin Hub checks those dates against **Section 5 (*School Calendar*)** and blocks/warns immediately if they overlap with a **holiday/recess (`holiday_break`)** or a **field trip (`field_trip`, including internal-only field trips)**.
 2. Once the visit is marked **`[ Visit Approved ]`**, **Anastasia** receives an automated alert to send the invoice for the student visit/application fee.
    - After sending the invoice, Anastasia toggles **`[ Invoice Sent ]`** in Admin Hub.
 3. Once payment is received, **Justin** toggles **`[ Payment Confirmed ]`** in Admin Hub. *(Amanda, Jaky, and Anastasia all see the live paid badge immediately.)*
 
-### Step 4 — Pre-Trial Notifications & Family Trial Confirmation Email *(Automated + Jaky)*
+### Step 4 — Pre-Trial Notifications & Family Trial Confirmation Email *(Live — Automated + Jaky)*
 Once the interview is complete, grade is assigned, and trial dates are confirmed:
-1. **Admin Hub Calendar & Visiting Student List:** The visiting student is automatically listed on the **School Calendar** and inside the **Visiting Students view** in Admin Hub Section 1 (no separate office list needed).
-2. **Teacher Notifications:** The system notifies the **Classroom Teacher** and **Subject Teachers** with a direct link to the student's profile summary so they can review the child's file before the visit.
+1. **Admin Hub Calendar & Visiting Student List:** The visiting student is automatically listed inside the **Admin Hub Section 1** drawer and checklist (no separate office list needed).
+2. **Teacher & Kitchen Notifications:** The system queues notifications to **Classroom & Subject Teachers** (with profile link & observation link) and **Kitchen Staff** (with highlighted **`allergies_dietary`**).
 3. **Family Trial Confirmation Email** *(automatically CC'd to **Anastasia**)* includes:
    - Confirmation that RISE looks forward to welcoming the family and student.
    - Amanda's Calendly link (if the appointment has not yet been scheduled).
@@ -110,17 +110,17 @@ Once the interview is complete, grade is assigned, and trial dates are confirmed
    - Information that **the school provides snack and lunch**.
    - Reminder to double-check that any **allergies or dietary restrictions** are clearly listed.
 
-### Step 5 — Thursday Before the Visit *(Automated Digest + Jaky)*
+### Step 5 — Thursday Before the Visit *(Live — Automated Digest + Jaky)*
 Every **Thursday** before a scheduled visit/trial:
-1. The system sends an automated **Thursday Faculty Agenda Digest** to **Jaky** and **Amanda** listing every visiting student scheduled for the following week: **student name, grade/classroom, visit dates, and confirmed no field-trip crossover**.
+1. The system generates the **Thursday Faculty Agenda Digest** to **Jaky** and **Amanda** listing every visiting student scheduled for the following week: **student name, grade/classroom, visit dates, and confirmed no field-trip crossover**.
 2. The digest flags any visiting student whose **`[ Payment Confirmed ]`** toggle has **not** yet been checked by **Justin**.
 3. If payment has not yet been received, **Jaky** follows up with the family as needed.
 4. Jaky shares/posts the visiting student details onto the weekly Faculty Agenda so all teachers have advance notice.
 
-### Step 6 — Day Before the Visit *(Automated)*
-- The day before the scheduled visit/trial, the system automatically sends a warm **Reminder Email** to the family confirming RISE looks forward to seeing them on the scheduled date (with arrival time and water bottle / change of clothes reminder).
+### Step 6 — Day Before the Visit *(Live — Automated)*
+- The day before the scheduled visit/trial, the system automatically queues a warm **Reminder Email** to the family confirming RISE looks forward to seeing them on the scheduled date (with arrival time and water bottle / change of clothes reminder).
 
-### Step 7 — Day-of Visit Preparation Checklist & Kitchen Prep *(Inside `/admin-hub/`)*
+### Step 7 — Day-of Visit Preparation Checklist & Kitchen Prep *(Live — Inside `/admin-hub/`)*
 Before the student arrives, **Jaky** reviews the live **9-item Day-of Visit Preparation Checklist** on the student's card in Admin Hub:
 - [ ] Student is on the school calendar *(auto-checked when dates are set)*
 - [ ] Classroom teacher has reviewed the student's file
@@ -134,7 +134,7 @@ Before the student arrives, **Jaky** reviews the live **9-item Day-of Visit Prep
 
 On the day of the trial, the system automatically emails the **native Teacher Observation Form** link (`/trial/observation/?token=...`) to the classroom teacher. Responses save directly inside the child's card in Admin Hub.
 
-### Step 8 — Day After Visit Completion & Amanda's 1-Click Decision *(Automated + Amanda)*
+### Step 8 — Day After Visit Completion & Amanda's 1-Click Decision *(Live — Automated + Amanda)*
 1. The day after the visit/trial finishes, the system automatically sends the **native Family Feedback Form** link (`/visit/feedback/?token=...`) to the family (**CC: Anastasia and Amanda**).
    - Feedback saves directly inside the family/child card in Admin Hub (**Section 1** drawer and **Section 4** Feedback Inbox).
    - If the family had *Community Lots* selected (or newly checks lot interest), `sales@risecostarica.com` is automatically notified.
@@ -176,3 +176,4 @@ On the day of the trial, the system automatically emails the **native Teacher Ob
 | `2026-12-26` | `v1.1 — Epic 1 Live` | Published the bilingual 5-Chapter Interactive Digital Book (`/`, `/waldorf-education/`, `/programs/`, `/our-teachers/`, `/rise-community/`, `/admissions-tuition/`) and standalone `/faq/` (`/es/faq/`) with Warm Literary Organicism tokens, zero-button heroes, sequential chapter footers, `< 50ms` `SnapshotCache`, dynamic teacher/calendar/tuition hydration, and Chapter 5's dual-path admissions & Two-Day Trial overview linking to `/visit/`, `/application/`, and Amanda's Calendly (`https://calendly.com/director-crwaldorf/45min`). Backend automation for `/visit/`, `/application/`, alerts, and `/admin-hub/` remains planned for Epics 2–4. |
 | `2026-12-26` | `v1.1 — Work Plan Added` | Added explicit backlog Stories **2.4** (Native `/application/`, allergies/dietary capture & Amanda Calendly handoff) and **3.5** (Team Admin Hub accounts, Pre-Trial & Day-of Checklists, `field_trip` clash warnings, automated Trial emails & native `/trial/observation/` Teacher Observation Form) to `sprint-status.yaml`, `epics.md`, `epic-1-context.md`, and `EXPERIENCE.md`. |
 | `2026-12-26` | `v1.2 — Epic 2 Live` | Shipped Epic 2 (Stories 2.1–2.4): unified bilingual `/visit/` (`/es/visit/`) with hydrated public School Calendar, repeatable child birth dates, automatic `Age Cutoff Date` age/grade & future-grade waitlist calculation (`src/domain/age-grade-calculator.js`), `< 60s` outbox lot lead routing to `sales@risecostarica.com` (`src/domain/lot-router.js`), immediate bilingual Welcome Letter + **12 Monthly Rhythm of the Year** letters (`January–December`) with 1-click signed `/api/unsubscribe` (`src/domain/letters-engine.js`), and native bilingual `/application/` (`/es/application/`) capturing `allergies_dietary` & `student_background_notes` with Amanda's Calendly handoff and `/apply/` 302 redirect. Upgraded `/_health/` to monitor lot-lead SLA. |
+| `2026-12-26` | `v1.3 — Epic 3 Live` | Shipped Epic 3 (Stories 3.1–3.5): secure `/admin-hub/` with Left Sidebar & `admin` role-isolated accounts for **Amanda Easton**, **Jaky**, **Anastasia**, and **Justin** (`src/server/middleware/role-auth.js`); Section 1 CRM with quick filters, `< 50ms` birth-date range filter & slide-over drawer; proactive post-2:00 p.m. (`America/Costa_Rica`) 1-click visit & 4-option post-trial alerts with 60s `[ Deshacer (Undo) ]` grace window (`src/domain/alert-scheduler.js`); tokenized bilingual `/visit/feedback/` (escalating newly checked lot interest in `< 60s`) & `/trial/observation/` forms; Two-Day Trial SOP automation (`holiday_break`/`field_trip` clash warnings, Anastasia `[ Invoice Sent ]` / Justin `[ Payment Confirmed ]` toggles, Trial Confirmation CC Anastasia, Kitchen allergy alert, Thursday Faculty Agenda digest, Day-Before reminder, 9-item Day-of Checklist); Section 2 Dynamic Grade Builder (`Age Cutoff Date`, create/combine/split grades, student/teacher assignment); 1-click multi-entity CSV/JSON export (`GET /api/admin/export`); and upgraded `/_health/` alert telemetry. Step 9 enrollment paperwork remains pending in v1; Sections 3–6 full bilingual editors remain planned for Epic 4. |
