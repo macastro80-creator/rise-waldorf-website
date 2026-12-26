@@ -4,6 +4,9 @@ Bilingual (`EN` / `ES`) public website and operations ecosystem for **RISE Waldo
 
 The public site is structured as a **5-Chapter Interactive Digital Book** paired with a standalone **FAQ** page and a unified **Campus Visit & Admissions** flow. The repository itself—code, documentation, filenames, and commit messages—is maintained in **English**, while the public website maintains 1:1 bilingual parity between **English (`/`)** and **Spanish (`/es/`)**.
 
+> [!TIP]
+> **Visual overview & AI editor guide:** See [START-HERE.md](START-HERE.md) for diagrams of the whole system, the color palette, a "Where do I edit X?" lookup table, and a ready-to-copy prompt for team members making updates with **Claude** or **ChatGPT**.
+
 ---
 
 ## Quick Start
@@ -38,6 +41,7 @@ When the dev server is running, you can inspect the public site at `http://local
 | `scripts/` | Local dev server (`dev-server.js`), blueprint/guardrail validator (`validate-blueprints.js`), preflight verifier (`preflight-verify.js`), and data exporter (`export-data.js`). |
 | `tests/` | Automated Node.js test suite verifying design tokens, migrations, routing, hydration, and Digital Book invariants. |
 | `docs/` | Consolidated English documentation (product overview, architecture spine, and design system). |
+| `START-HERE.md` | Visual project map, design system cheat sheet, file lookup table, and starter prompt for editors using Claude or ChatGPT. |
 | `AGENTS.md` | Mandatory repository instructions and architectural guardrails. |
 | `SOP-NEW-STUDENTS-DIGITAL.md` | Living English Standard Operating Procedure for student inquiries, campus visits, and Two-Day Trials. |
 
@@ -56,6 +60,7 @@ When the dev server is running, you can inspect the public site at `http://local
 
 ## Documentation
 
+- [START-HERE.md](START-HERE.md) — Visual project guide with system diagrams, palette cheat sheet, and Claude/ChatGPT editing prompt.
 - [docs/product-overview.md](docs/product-overview.md) — Vision, audiences, 5-chapter digital book map, Admin Hub v1 scope, and v2 roadmap.
 - [docs/architecture.md](docs/architecture.md) — Architecture invariants, data model, routing, security boundaries, and deployment topology.
 - [docs/design-system.md](docs/design-system.md) — Visual tokens, typography scale, accessibility floor, and component specifications.
