@@ -148,6 +148,20 @@ function buildAllergiesHighlight(children = []) {
   }));
 }
 
+function findSopTemplate(store, slotNumber) {
+  const letters = Array.isArray(store.aspirational_letters) ? store.aspirational_letters : [];
+  return letters.find((l) => l && Number(l.slot_number) === Number(slotNumber) && l.is_active !== false) || null;
+}
+
+function interpolateTemplate(text, vars = {}) {
+  return String(text || '')
+    .replace(/\{\{([a-z0-9_]+)\}\}/gi, (_m, key) =>
+      vars[key] !== undefined && vars[key] !== null ? String(vars[key]) : ''
+    )
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
 function resolveGradeLabelForChild(store, child, locale = 'en') {
   const grades = Array.isArray(store.school_grades) ? store.school_grades : [];
   const gradeId = child.assigned_grade_id || child.estimated_grade_id;
@@ -217,13 +231,23 @@ function confirmTrialAndNotify(store, family, options = {}) {
   }));
 
   const includeCalendly = !family.amanda_interview_completed_at;
-  const confirmationBody =
+  const childrenSummaryStr = childSummary.map((c) => `${c.child_name} (${c.grade})`).join(', ');
+  const calendlyBlock = includeCalendly
+    ? locale === 'es'
+      ? `Si aún no han agendado su entrevista con la directora Amanda Easton (45 min): ${calendlyUrl}`
+      : `If you have not yet booked your 45-minute interview with Director Amanda Easton: ${calendlyUrl}`
+    : '';
+  const defaultConfirmSubject =
+    locale === 'es'
+      ? `Confirmación de Trial de Dos Días — RISE Waldorf School (${trialStartDate})`
+      : `Two-Day Trial Confirmation — RISE Waldorf School (${trialStartDate})`;
+  const defaultConfirmBody =
     locale === 'es'
       ? [
           `¡Hola ${family.parent_names}! Nos alegra confirmar el Trial de dos días en RISE Waldorf School.`,
           `Fechas: ${trialStartDate} al ${trialEndDate} (8:00 a. m. – 2:00 p. m.).`,
-          `Estudiantes y grado: ${childSummary.map((c) => `${c.child_name} (${c.grade})`).join(', ')}.`,
-          includeCalendly ? `Si aún no han agendado su entrevista con la directora Amanda Easton (45 min): ${calendlyUrl}` : '',
+          `Estudiantes y grado: ${childrenSummaryStr}.`,
+          calendlyBlock,
           `Por favor traer: botella de agua (water bottle) y muda de ropa extra (change of clothes).`,
           `Alimentación: la escuela provee merienda y almuerzo (snack and lunch provided by the school).`,
           `Alergias / restricciones dietéticas: por favor confirmen que cualquier alergia esté reportada con claridad.`
@@ -231,21 +255,34 @@ function confirmTrialAndNotify(store, family, options = {}) {
       : [
           `Hello ${family.parent_names}! We look forward to welcoming your family for a Two-Day Trial at RISE Waldorf School.`,
           `Dates: ${trialStartDate} to ${trialEndDate} (8:00 a.m. – 2:00 p.m.).`,
-          `Student & classroom: ${childSummary.map((c) => `${c.child_name} (${c.grade})`).join(', ')}.`,
-          includeCalendly ? `If you have not yet booked your 45-minute interview with Director Amanda Easton: ${calendlyUrl}` : '',
+          `Student & classroom: ${childrenSummaryStr}.`,
+          calendlyBlock,
           `What to bring: please pack a water bottle and a change of clothes.`,
           `Meals: snack and lunch are provided by the school.`,
           `Allergies / dietary restrictions: please double-check that any allergies or dietary restrictions are clearly listed.`
         ].filter(Boolean).join('\n\n');
 
+  const tpl101 = findSopTemplate(store, 101);
+  const tr101 = tpl101 && tpl101.translations_jsonb && tpl101.translations_jsonb[locale];
+  const tplVars = {
+    parent_names: family.parent_names || '',
+    trial_start_date: trialStartDate,
+    trial_end_date: trialEndDate,
+    children_summary: childrenSummaryStr,
+    calendly_block: calendlyBlock
+  };
+  const confirmationSubject =
+    tr101 && tr101.subject ? interpolateTemplate(tr101.subject, tplVars) : defaultConfirmSubject;
+  const confirmationBody =
+    tr101 && tr101.body_markdown
+      ? interpolateTemplate(tr101.body_markdown, tplVars)
+      : defaultConfirmBody;
+
   const confirmationJob = enqueueStaffNotification(store, {
     jobType: 'trial_confirmation_email',
     recipients: [family.email],
     cc: [ANASTASIA_EMAIL],
-    subject:
-      locale === 'es'
-        ? `Confirmación de Trial de Dos Días — RISE Waldorf School (${trialStartDate})`
-        : `Two-Day Trial Confirmation — RISE Waldorf School (${trialStartDate})`,
+    subject: confirmationSubject,
     familyId: family.id,
     payload: {
       locale,
@@ -371,25 +408,45 @@ function runThursdayFacultyDigest(store, options = {}) {
     };
   });
 
+  const unpaidCount = entries.filter((e) => e.unpaid_flag_for_jaky).length;
+  const conflictCount = entries.filter((e) => e.field_trip_clash).length;
+  const tpl102 = findSopTemplate(store, 102);
+  const tr102 = tpl102 && tpl102.translations_jsonb && tpl102.translations_jsonb.en;
+  const digestVars = {
+    digest_date_cr: todayCR,
+    entries_count: entries.length,
+    unpaid_count: unpaidCount,
+    conflict_count: conflictCount
+  };
+  const digestSubject =
+    tr102 && tr102.subject
+      ? interpolateTemplate(tr102.subject, digestVars)
+      : `[RISE Thursday Faculty Agenda Digest] ${entries.length} upcoming trial(s) (${todayCR})`;
+  const digestBody =
+    tr102 && tr102.body_markdown
+      ? interpolateTemplate(tr102.body_markdown, digestVars)
+      : undefined;
+
   const job = enqueueStaffNotification(store, {
     jobType: 'thursday_faculty_digest',
     recipients: [JAKY_EMAIL, AMANDA_EMAIL],
-    subject: `[RISE Thursday Faculty Agenda Digest] ${entries.length} upcoming trial(s) (${todayCR})`,
+    subject: digestSubject,
     familyId: null,
     payload: {
       digest_date_cr: todayCR,
       horizon_date: horizonDate,
       entries,
-      unpaid_count: entries.filter((e) => e.unpaid_flag_for_jaky).length,
-      conflict_count: entries.filter((e) => e.field_trip_clash).length
+      unpaid_count: unpaidCount,
+      conflict_count: conflictCount,
+      body_markdown: digestBody
     }
   });
 
   return {
     ok: true,
     entries,
-    unpaid_count: entries.filter((e) => e.unpaid_flag_for_jaky).length,
-    conflict_count: entries.filter((e) => e.field_trip_clash).length,
+    unpaid_count: unpaidCount,
+    conflict_count: conflictCount,
     job
   };
 }
@@ -419,22 +476,35 @@ function runDayBeforeTrialReminders(store, options = {}) {
     if (alreadySent) continue;
 
     const locale = family.preferred_locale === 'es' ? 'es' : 'en';
+    const tpl103 = findSopTemplate(store, 103);
+    const tr103 = tpl103 && tpl103.translations_jsonb && tpl103.translations_jsonb[locale];
+    const remVars = {
+      parent_names: family.parent_names || '',
+      trial_start_date: tomorrowDate
+    };
+    const remSubject =
+      tr103 && tr103.subject
+        ? interpolateTemplate(tr103.subject, remVars)
+        : locale === 'es'
+          ? `¡Nos vemos mañana en RISE Waldorf School! (${tomorrowDate})`
+          : `See you tomorrow at RISE Waldorf School! (${tomorrowDate})`;
+    const remBody =
+      tr103 && tr103.body_markdown
+        ? interpolateTemplate(tr103.body_markdown, remVars)
+        : locale === 'es'
+          ? 'Recuerden traer botella de agua y muda de ropa extra. Merienda y almuerzo incluidos.'
+          : 'Please remember a water bottle and a change of clothes. Snack and lunch are provided.';
     const job = enqueueStaffNotification(store, {
       jobType: 'trial_day_before_reminder',
       recipients: [family.email],
-      subject:
-        locale === 'es'
-          ? `¡Nos vemos mañana en RISE Waldorf School! (${tomorrowDate})`
-          : `See you tomorrow at RISE Waldorf School! (${tomorrowDate})`,
+      subject: remSubject,
       familyId: family.id,
       payload: {
         locale,
         trial_start_date: tomorrowDate,
         school_hours: '8:00 a.m. – 2:00 p.m.',
-        reminder:
-          locale === 'es'
-            ? 'Recuerden traer botella de agua y muda de ropa extra. Merienda y almuerzo incluidos.'
-            : 'Please remember a water bottle and a change of clothes. Snack and lunch are provided.'
+        reminder: remBody,
+        body_markdown: remBody
       }
     });
     jobs.push(job);

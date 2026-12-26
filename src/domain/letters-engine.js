@@ -159,13 +159,14 @@ function renderLetterForFamily(letter, family, children = [], options = {}) {
   };
 }
 
-function getNextMonthScheduleDate(referenceDate = new Date()) {
+function getNextMonthScheduleDate(referenceDate = new Date(), sendDayOfMonth = 5) {
   const year = referenceDate.getUTCFullYear();
   const monthIdx = referenceDate.getUTCMonth(); // 0..11
   const nextMonthIdx = (monthIdx + 1) % 12;
   const nextYear = monthIdx === 11 ? year + 1 : year;
   const calendarMonth = nextMonthIdx + 1; // 1..12
-  const scheduledFor = new Date(Date.UTC(nextYear, nextMonthIdx, 5, 15, 0, 0)).toISOString();
+  const day = Math.min(28, Math.max(1, Number(sendDayOfMonth) || 5));
+  const scheduledFor = new Date(Date.UTC(nextYear, nextMonthIdx, day, 15, 0, 0)).toISOString();
   return { calendarMonth, nextYear, scheduledFor };
 }
 
@@ -233,9 +234,13 @@ function dispatchWelcomeAndSubscribe(store, family, children = [], options = {})
   }
 
   // Subscribe family to next upcoming calendar month's Rhythm of the Year letter
-  const { calendarMonth, scheduledFor } = getNextMonthScheduleDate(now);
+  const { calendarMonth } = getNextMonthScheduleDate(now);
   const nextMonthlyLetter = store.aspirational_letters.find(
     (l) => l && Number(l.calendar_month) === calendarMonth && l.is_active !== false
+  );
+  const { scheduledFor } = getNextMonthScheduleDate(
+    now,
+    nextMonthlyLetter && nextMonthlyLetter.send_day_of_month
   );
 
   let scheduledDelivery = null;
@@ -479,6 +484,7 @@ module.exports = {
   DEFAULT_CALENDLY_URL,
   signUnsubscribeToken,
   verifyUnsubscribeToken,
+  ensureUnsubscribeTokenRecord,
   renderLetterForFamily,
   dispatchWelcomeAndSubscribe,
   runMonthlyLettersBatch,

@@ -326,6 +326,17 @@ function ensureLocalStore() {
     if (!Array.isArray(store.aspirational_letters) || store.aspirational_letters.length < 13) {
       store.aspirational_letters = seeds.aspirational_letters;
       upgraded = true;
+    } else {
+      const existingSlots = new Set(
+        store.aspirational_letters.map((l) => Number(l && l.slot_number))
+      );
+      for (const seedLetter of seeds.aspirational_letters) {
+        if (seedLetter && !existingSlots.has(Number(seedLetter.slot_number))) {
+          store.aspirational_letters.push(seedLetter);
+          existingSlots.add(Number(seedLetter.slot_number));
+          upgraded = true;
+        }
+      }
     }
     const teachersNeedUpgrade =
       !Array.isArray(store.teacher_profiles) ||

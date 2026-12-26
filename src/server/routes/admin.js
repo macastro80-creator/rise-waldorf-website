@@ -35,6 +35,23 @@ const {
   setTeacherGradeAssignment
 } = require('../../domain/grades-engine.js');
 const { processOutboxQueue } = require('../../domain/lot-router.js');
+const {
+  listTeachers,
+  upsertTeacher,
+  setTeacherActiveStatus,
+  reorderTeachers,
+  listLetters,
+  updateLetter,
+  listVisitFeedbacks,
+  previewBroadcast,
+  sendBroadcast,
+  listCalendarEvents,
+  createCalendarEvent,
+  updateCalendarEvent,
+  deleteCalendarEvent,
+  getTuitionManagerData,
+  updateTuitionData
+} = require('../../domain/editorial-engine.js');
 
 const VALID_PIPELINE_STATUSES = new Set([
   'new',
@@ -671,7 +688,421 @@ async function handleAdminRoutes(req, res, ctx) {
     return true;
   }
 
-  // GET /api/admin/overview (read-only preview for Sections 3–6 until Epic 4)
+  // ===========================================================================
+  // EPIC 4 — SECTION 3: BILINGUAL TEACHER PROFILE MANAGER (FR-19, Story 4.1)
+  // ===========================================================================
+
+  // GET /api/admin/teachers
+  if (pathname === '/api/admin/teachers' && method === 'GET') {
+    const store = ensureLocalStore();
+    sendJson(res, 200, { ok: true, data: { teachers: listTeachers(store) } }, privacyHeaders);
+    return true;
+  }
+
+  // POST /api/admin/teachers/reorder
+  if (pathname === '/api/admin/teachers/reorder' && method === 'POST') {
+    let body;
+    try {
+      body = await readRequestBody(req);
+    } catch (_) {
+      sendJson(res, 400, { ok: false, error: { code: 'BAD_REQUEST', message: 'Malformed request body.' } }, privacyHeaders);
+      return true;
+    }
+    const store = ensureLocalStore();
+    const resReorder = reorderTeachers(store, body.ordered_ids);
+    if (!resReorder.ok) {
+      sendJson(
+        res,
+        resReorder.status || 422,
+        { ok: false, error: { code: resReorder.code, message: resReorder.message } },
+        privacyHeaders
+      );
+      return true;
+    }
+    writeLocalStore(store);
+    if (publicCache) {
+      publicCache.invalidate('our-teachers');
+      publicCache.warmAll();
+    }
+    sendJson(res, 200, { ok: true, data: resReorder }, privacyHeaders);
+    return true;
+  }
+
+  // POST /api/admin/teachers
+  if (pathname === '/api/admin/teachers' && method === 'POST') {
+    let body;
+    try {
+      body = await readRequestBody(req);
+    } catch (_) {
+      sendJson(res, 400, { ok: false, error: { code: 'BAD_REQUEST', message: 'Malformed request body.' } }, privacyHeaders);
+      return true;
+    }
+    const store = ensureLocalStore();
+    const resTeacher = upsertTeacher(store, { ...body, id: null }, { actor: user.email });
+    if (!resTeacher.ok) {
+      sendJson(
+        res,
+        resTeacher.status || 422,
+        {
+          ok: false,
+          error: {
+            code: resTeacher.code,
+            message: resTeacher.message,
+            missing_fields: resTeacher.missing_fields || []
+          }
+        },
+        privacyHeaders
+      );
+      return true;
+    }
+    writeLocalStore(store);
+    if (publicCache) {
+      publicCache.invalidate('our-teachers');
+      publicCache.warmAll();
+    }
+    sendJson(res, 200, { ok: true, data: resTeacher }, privacyHeaders);
+    return true;
+  }
+
+  // PATCH /api/admin/teachers/:id/status
+  const teacherStatusMatch = /^\/api\/admin\/teachers\/([^/]+)\/status$/.exec(pathname);
+  if (teacherStatusMatch && method === 'PATCH') {
+    const teacherId = decodeURIComponent(teacherStatusMatch[1]);
+    let body;
+    try {
+      body = await readRequestBody(req);
+    } catch (_) {
+      sendJson(res, 400, { ok: false, error: { code: 'BAD_REQUEST', message: 'Malformed request body.' } }, privacyHeaders);
+      return true;
+    }
+    const store = ensureLocalStore();
+    const resStatus = setTeacherActiveStatus(store, teacherId, body.is_active);
+    if (!resStatus.ok) {
+      sendJson(
+        res,
+        resStatus.status || 422,
+        {
+          ok: false,
+          error: {
+            code: resStatus.code,
+            message: resStatus.message,
+            missing_fields: resStatus.missing_fields || []
+          }
+        },
+        privacyHeaders
+      );
+      return true;
+    }
+    writeLocalStore(store);
+    if (publicCache) {
+      publicCache.invalidate('our-teachers');
+      publicCache.warmAll();
+    }
+    sendJson(res, 200, { ok: true, data: resStatus }, privacyHeaders);
+    return true;
+  }
+
+  // PUT /api/admin/teachers/:id
+  const teacherIdMatch = /^\/api\/admin\/teachers\/([^/]+)$/.exec(pathname);
+  if (teacherIdMatch && method === 'PUT') {
+    const teacherId = decodeURIComponent(teacherIdMatch[1]);
+    let body;
+    try {
+      body = await readRequestBody(req);
+    } catch (_) {
+      sendJson(res, 400, { ok: false, error: { code: 'BAD_REQUEST', message: 'Malformed request body.' } }, privacyHeaders);
+      return true;
+    }
+    const store = ensureLocalStore();
+    const resTeacher = upsertTeacher(store, { ...body, id: teacherId }, { actor: user.email });
+    if (!resTeacher.ok) {
+      sendJson(
+        res,
+        resTeacher.status || 422,
+        {
+          ok: false,
+          error: {
+            code: resTeacher.code,
+            message: resTeacher.message,
+            missing_fields: resTeacher.missing_fields || []
+          }
+        },
+        privacyHeaders
+      );
+      return true;
+    }
+    writeLocalStore(store);
+    if (publicCache) {
+      publicCache.invalidate('our-teachers');
+      publicCache.warmAll();
+    }
+    sendJson(res, 200, { ok: true, data: resTeacher }, privacyHeaders);
+    return true;
+  }
+
+  // ===========================================================================
+  // EPIC 4 — SECTION 4: LETTERS, FEEDBACK INBOX & BROADCAST (FR-20, Story 4.2)
+  // ===========================================================================
+
+  // GET /api/admin/letters
+  if (pathname === '/api/admin/letters' && method === 'GET') {
+    const store = ensureLocalStore();
+    sendJson(res, 200, { ok: true, data: { letters: listLetters(store) } }, privacyHeaders);
+    return true;
+  }
+
+  // PUT /api/admin/letters/:slot
+  const letterSlotMatch = /^\/api\/admin\/letters\/([^/]+)$/.exec(pathname);
+  if (letterSlotMatch && method === 'PUT') {
+    const slotParam = decodeURIComponent(letterSlotMatch[1]);
+    let body;
+    try {
+      body = await readRequestBody(req);
+    } catch (_) {
+      sendJson(res, 400, { ok: false, error: { code: 'BAD_REQUEST', message: 'Malformed request body.' } }, privacyHeaders);
+      return true;
+    }
+    const store = ensureLocalStore();
+    const resLetter = updateLetter(store, slotParam, body, { actor: user.email });
+    if (!resLetter.ok) {
+      sendJson(
+        res,
+        resLetter.status || 422,
+        {
+          ok: false,
+          error: {
+            code: resLetter.code,
+            message: resLetter.message,
+            missing_fields: resLetter.missing_fields || []
+          }
+        },
+        privacyHeaders
+      );
+      return true;
+    }
+    writeLocalStore(store);
+    sendJson(res, 200, { ok: true, data: resLetter }, privacyHeaders);
+    return true;
+  }
+
+  // GET /api/admin/feedbacks
+  if (pathname === '/api/admin/feedbacks' && method === 'GET') {
+    const store = ensureLocalStore();
+    sendJson(res, 200, { ok: true, data: { feedbacks: listVisitFeedbacks(store) } }, privacyHeaders);
+    return true;
+  }
+
+  // POST /api/admin/broadcast/preview
+  if (pathname === '/api/admin/broadcast/preview' && method === 'POST') {
+    let body;
+    try {
+      body = await readRequestBody(req);
+    } catch (_) {
+      sendJson(res, 400, { ok: false, error: { code: 'BAD_REQUEST', message: 'Malformed request body.' } }, privacyHeaders);
+      return true;
+    }
+    const store = ensureLocalStore();
+    const preview = previewBroadcast(store, body.segment || body || {});
+    sendJson(res, 200, { ok: true, data: preview }, privacyHeaders);
+    return true;
+  }
+
+  // POST /api/admin/broadcast
+  if (pathname === '/api/admin/broadcast' && method === 'POST') {
+    let body;
+    try {
+      body = await readRequestBody(req);
+    } catch (_) {
+      sendJson(res, 400, { ok: false, error: { code: 'BAD_REQUEST', message: 'Malformed request body.' } }, privacyHeaders);
+      return true;
+    }
+    const store = ensureLocalStore();
+    const resCast = sendBroadcast(store, body, {
+      actor: user.email,
+      secret: sessionSecret,
+      siteConfig
+    });
+    if (!resCast.ok) {
+      sendJson(
+        res,
+        resCast.status || 422,
+        {
+          ok: false,
+          error: {
+            code: resCast.code,
+            message: resCast.message,
+            missing_fields: resCast.missing_fields || []
+          }
+        },
+        privacyHeaders
+      );
+      return true;
+    }
+    writeLocalStore(store);
+    await processOutboxQueue(ensureLocalStore, writeLocalStore);
+    sendJson(res, 200, { ok: true, data: resCast }, privacyHeaders);
+    return true;
+  }
+
+  // ===========================================================================
+  // EPIC 4 — SECTION 5: SCHOOL CALENDAR MANAGER (FR-20B, Story 4.3)
+  // ===========================================================================
+
+  // GET /api/admin/calendar
+  if (pathname === '/api/admin/calendar' && method === 'GET') {
+    const store = ensureLocalStore();
+    sendJson(res, 200, { ok: true, data: { events: listCalendarEvents(store) } }, privacyHeaders);
+    return true;
+  }
+
+  // POST /api/admin/calendar
+  if (pathname === '/api/admin/calendar' && method === 'POST') {
+    let body;
+    try {
+      body = await readRequestBody(req);
+    } catch (_) {
+      sendJson(res, 400, { ok: false, error: { code: 'BAD_REQUEST', message: 'Malformed request body.' } }, privacyHeaders);
+      return true;
+    }
+    const store = ensureLocalStore();
+    const resCal = createCalendarEvent(store, body);
+    if (!resCal.ok) {
+      sendJson(
+        res,
+        resCal.status || 422,
+        {
+          ok: false,
+          error: {
+            code: resCal.code,
+            message: resCal.message,
+            missing_fields: resCal.missing_fields || []
+          }
+        },
+        privacyHeaders
+      );
+      return true;
+    }
+    writeLocalStore(store);
+    if (publicCache) {
+      publicCache.invalidate('rise-community');
+      publicCache.invalidate('visit');
+      publicCache.warmAll();
+    }
+    sendJson(res, 200, { ok: true, data: resCal }, privacyHeaders);
+    return true;
+  }
+
+  // PUT /api/admin/calendar/:id
+  const calendarIdMatch = /^\/api\/admin\/calendar\/([^/]+)$/.exec(pathname);
+  if (calendarIdMatch && method === 'PUT') {
+    const eventId = decodeURIComponent(calendarIdMatch[1]);
+    let body;
+    try {
+      body = await readRequestBody(req);
+    } catch (_) {
+      sendJson(res, 400, { ok: false, error: { code: 'BAD_REQUEST', message: 'Malformed request body.' } }, privacyHeaders);
+      return true;
+    }
+    const store = ensureLocalStore();
+    const resCal = updateCalendarEvent(store, eventId, body);
+    if (!resCal.ok) {
+      sendJson(
+        res,
+        resCal.status || 422,
+        {
+          ok: false,
+          error: {
+            code: resCal.code,
+            message: resCal.message,
+            missing_fields: resCal.missing_fields || []
+          }
+        },
+        privacyHeaders
+      );
+      return true;
+    }
+    writeLocalStore(store);
+    if (publicCache) {
+      publicCache.invalidate('rise-community');
+      publicCache.invalidate('visit');
+      publicCache.warmAll();
+    }
+    sendJson(res, 200, { ok: true, data: resCal }, privacyHeaders);
+    return true;
+  }
+
+  // DELETE /api/admin/calendar/:id
+  if (calendarIdMatch && method === 'DELETE') {
+    const eventId = decodeURIComponent(calendarIdMatch[1]);
+    const store = ensureLocalStore();
+    const resDel = deleteCalendarEvent(store, eventId);
+    if (!resDel.ok) {
+      sendJson(
+        res,
+        resDel.status || 404,
+        { ok: false, error: { code: resDel.code, message: resDel.message } },
+        privacyHeaders
+      );
+      return true;
+    }
+    writeLocalStore(store);
+    if (publicCache) {
+      publicCache.invalidate('rise-community');
+      publicCache.invalidate('visit');
+      publicCache.warmAll();
+    }
+    sendJson(res, 200, { ok: true, data: resDel }, privacyHeaders);
+    return true;
+  }
+
+  // ===========================================================================
+  // EPIC 4 — SECTION 6: TUITION & TRIAL COST MANAGER (FR-20C, Story 4.3)
+  // ===========================================================================
+
+  // GET /api/admin/tuition
+  if (pathname === '/api/admin/tuition' && method === 'GET') {
+    const store = ensureLocalStore();
+    sendJson(res, 200, { ok: true, data: getTuitionManagerData(store) }, privacyHeaders);
+    return true;
+  }
+
+  // PUT /api/admin/tuition
+  if (pathname === '/api/admin/tuition' && method === 'PUT') {
+    let body;
+    try {
+      body = await readRequestBody(req);
+    } catch (_) {
+      sendJson(res, 400, { ok: false, error: { code: 'BAD_REQUEST', message: 'Malformed request body.' } }, privacyHeaders);
+      return true;
+    }
+    const store = ensureLocalStore();
+    const resTuition = updateTuitionData(store, body);
+    if (!resTuition.ok) {
+      sendJson(
+        res,
+        resTuition.status || 422,
+        {
+          ok: false,
+          error: {
+            code: resTuition.code,
+            message: resTuition.message,
+            missing_fields: resTuition.missing_fields || []
+          }
+        },
+        privacyHeaders
+      );
+      return true;
+    }
+    writeLocalStore(store);
+    if (publicCache) {
+      publicCache.invalidate('admissions-tuition');
+      publicCache.warmAll();
+    }
+    sendJson(res, 200, { ok: true, data: resTuition }, privacyHeaders);
+    return true;
+  }
+
+  // GET /api/admin/overview (combined snapshot summary)
   if (pathname === '/api/admin/overview' && method === 'GET') {
     const store = ensureLocalStore();
     sendJson(
