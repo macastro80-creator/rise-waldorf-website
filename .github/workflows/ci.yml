@@ -1,0 +1,32 @@
+name: CI — Validate & Test
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Validate blueprints, bilingual parity & Digital Book invariants
+        run: npm run validate
+
+      - name: Run automated tests
+        run: npm test
+
+      - name: Run 10-point pre-flight verification
+        run: node scripts/preflight-verify.js
