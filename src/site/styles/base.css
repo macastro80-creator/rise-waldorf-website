@@ -192,6 +192,7 @@ img, picture, video, svg {
   .rws-cta-band,
   .rws-chapter-footer-nav,
   .rws-watercolor-divider,
+  .rws-map-frame__viewport,
   .rws-video-trigger,
   .no-print {
     display: none !important;
