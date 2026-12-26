@@ -235,23 +235,6 @@ function runValidation(options = { quiet: false }) {
         );
       }
     }
-
-    // Zero Teachers Hub Leaks across ALL public pages (excludes v2 hubs themselves, hub-gate, and _specimen)
-    const isV2HubExempt =
-      relFromSite.startsWith('parents-hub/') ||
-      relFromSite.startsWith('es/parents-hub/') ||
-      relFromSite.startsWith('teachers-hub/') ||
-      relFromSite.startsWith('es/teachers-hub/') ||
-      relFromSite.startsWith('hub-gate/') ||
-      relFromSite.startsWith('es/hub-gate/') ||
-      relFromSite.startsWith('_specimen/');
-    if (!isV2HubExempt) {
-      if (/\/(?:es\/)?teachers-hub\//i.test(htmlWithoutComments)) {
-        errors.push(
-          `[v2 Hub Leak] ${relPath} must not link to /teachers-hub/ in v1`
-        );
-      }
-    }
   }
 
   // 3. Scan all JSON files in src/config/ and seeds/

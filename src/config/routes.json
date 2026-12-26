@@ -148,7 +148,7 @@
     "teachers-hub": {
       "en": "/teachers-hub/",
       "es": "/es/teachers-hub/",
-      "nav_group": "v2_deferred",
+      "nav_group": "header",
       "indexable": false
     },
     "privacy": {
