@@ -27,3 +27,12 @@ You **MUST** automatically update [SOP-NEW-STUDENTS-DIGITAL.md](SOP-NEW-STUDENTS
 - **Bilingual Parity:** Every public page has a 1:1 `EN` (`/`) and `ES` (`/es/`) counterpart with zero mixed-language chrome.
 - **No Unrequested Scope Creep:** Keep enrollment paperwork marked as pending in v1; no online card checkout or external CRM replacement.
 - **Validation:** Keep `npm run validate` (`node scripts/validate-blueprints.js`) passing whenever editing templates or config.
+
+---
+
+## Branch & Pull Request Workflow
+
+- Never push new feature work directly to `main`.
+- Create a focused branch from `main` using `feat/epic-X-...`, `fix/...`, or `chore/...`.
+- Run `npm run validate`, `npm test`, and `node scripts/preflight-verify.js` locally before opening a Pull Request.
+- Merge into `main` via Pull Request only after the GitHub Actions `verify` check passes (`.github/workflows/ci.yml`).
