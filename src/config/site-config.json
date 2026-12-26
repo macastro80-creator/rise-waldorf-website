@@ -2,6 +2,8 @@
   "school_name": "RISE Waldorf School",
   "school_short_name": "RISE Waldorf",
   "domain": "https://crwaldorf.org",
+  "age_cutoff_date": "2026-08-31",
+  "timezone": "America/Costa_Rica",
   "location": {
     "en": "Santa Elena de General Viejo, Pérez Zeledón, Costa Rica",
     "es": "Santa Elena de General Viejo, Pérez Zeledón, Costa Rica"
@@ -15,9 +17,11 @@
     "es": "Camino Evolutivo Waldorf Completo: Primera Infancia hasta 8.º Grado"
   },
   "contact": {
+    "director_name": "Amanda Easton",
     "coordinator_name": "Jakelin Jiron Arias",
     "email": "jakelinj@crwaldorf.org",
     "admissions_email": "admissions@crwaldorf.org",
+    "sales_lots_email": "sales@risecostarica.com",
     "privacy_email": "privacy@crwaldorf.org",
     "phone_display": "+506 7011 7892",
     "whatsapp_url": "https://wa.me/50670117892",
@@ -40,6 +44,7 @@
   },
   "external_links": {
     "director_calendly_url": "https://calendly.com/director-crwaldorf/45min",
+    "community_lots_url": "https://www.risecostarica.com",
     "trial_application_path": "/application/",
     "application_jotform_path": "/application/",
     "application_jotform_target": "/application/"

@@ -127,6 +127,12 @@
       "nav_group": "header_cta",
       "indexable": true
     },
+    "application": {
+      "en": "/application/",
+      "es": "/es/application/",
+      "nav_group": "admissions",
+      "indexable": true
+    },
     "work-with-us": {
       "en": "/work-with-us/",
       "es": "/es/work-with-us/",

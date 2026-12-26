@@ -48,7 +48,11 @@ const CHAPTER_SEQUENCE = [
 const BOOK_AND_FAQ_PAGES = new Set([
   ...CHAPTER_SEQUENCE.map((c) => c.rel),
   'faq/index.html',
-  'es/faq/index.html'
+  'es/faq/index.html',
+  'visit/index.html',
+  'es/visit/index.html',
+  'application/index.html',
+  'es/application/index.html'
 ]);
 
 const CHAPTER_BY_REL = new Map(CHAPTER_SEQUENCE.map((c) => [c.rel, c]));

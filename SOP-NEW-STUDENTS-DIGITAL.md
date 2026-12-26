@@ -5,9 +5,9 @@
 
 | Field | Detail |
 | --- | --- |
-| **Document Version** | `v1.1 — Epic 1 Live (5-Chapter Digital Book & FAQ)` |
+| **Document Version** | `v1.2 — Epic 2 Live (Unified /visit/, Native /application/, Lot Routing & 12 Monthly Letters)` |
 | **Last Updated** | `2026-12-26` |
-| **Status** | Epic 1 Live — Public storytelling, Chapter 5 admissions overview & standalone `/faq/` complete |
+| **Status** | Epics 1 & 2 Live — Public Digital Book, `/visit/`, native `/application/`, `< 60s` lot routing & 12 Monthly Rhythm Letters active; Admin Hub UI & 1-click alerts planned for Epics 3–4 |
 | **Source Baseline** | [SOP NEW STUDENTS.pdf](SOP%20NEW%20STUDENTS.pdf) (Director Amanda Easton) |
 | **Website / Admin Hub** | `https://crwaldorf.org` · Admin Hub: `/admin-hub/` |
 | **Director Calendly (45 min)** | `https://calendly.com/director-crwaldorf/45min` |
@@ -40,13 +40,13 @@ To ensure every incoming student inquiry, campus visit, and Two-Day Trial at RIS
 
 Both entry paths are supported on `crwaldorf.org` (in **English** and **Spanish**) and feed directly into **Admin Hub → Section 1 (*Families & Children in Process*)**:
 
-- **Path A — Exploratory Campus Visit / RISE Community Lots (`/visit/` and `/es/visit/`):**
+- **Path A — Exploratory Campus Visit / RISE Community Lots (`/visit/` and `/es/visit/`):** *(Live — Epic 2)*
   - Designed for local families or relocating families exploring RISE and the **15 remaining community lots** who want to start gently.
-  - Captures parent names, email, WhatsApp/phone, repeatable children (name + exact birth date), tentative visit date, and intentions (`Visit the school`, `Two-Day Trial`, `Explore RISE community lots`).
-  - Automatically calculates each child's age and estimated grade (or flags them as *Future Grade / Age Waitlist*), sends the **Immediate Welcome Email** (including the 4 steps & Amanda's Calendly link), and—if *Community Lots* is selected—routes the lead to `sales@risecostarica.com` in under 60 seconds.
-- **Path B — Direct Two-Day Trial Application (`/application/` and `/es/application/`):**
-  - Replaces the previous external application form and serves families ready to apply directly for the **Two-Day Trial (Experience Day Registration)**.
-  - Captures full pre-trial student details—including **allergies / dietary restrictions** and student background notes for teacher review—and saves directly into **Admin Hub → Section 1**.
+  - Displays the live public **School Calendar** (active class weeks, festivals, and school closures; internal field trips remain hidden), and captures parent names, email, WhatsApp/phone, repeatable children (name + exact birth date), tentative visit date, and intentions (`Visit the school`, `Two-Day Trial`, `Explore RISE community lots`).
+  - Automatically calculates each child's age and estimated grade (or flags them as *Future Grade / Age Waitlist*), sends the **Immediate Welcome Email** (including the 4 steps & Amanda's Calendly link) in the family's submission language, subscribes them to the **12 Monthly Rhythm of the Year** letters with 1-click unsubscribe (`/api/unsubscribe`), and—if *Community Lots* is selected—routes the lead to `sales@risecostarica.com` in under 60 seconds with a confirmation link to `www.risecostarica.com`.
+- **Path B — Direct Two-Day Trial Application (`/application/` and `/es/application/`):** *(Live — Epic 2)*
+  - Replaces the previous external application form (`/apply/` now redirects directly to `/application/`) and serves families ready to apply directly for the **Two-Day Trial (Experience Day Registration)**.
+  - Captures full pre-trial student details—including required **allergies / dietary restrictions** (for Kitchen safety) and **student background notes** for teacher review—and saves directly into the admissions store (ready for **Admin Hub → Section 1**), sends the automated Welcome Email with Amanda's Calendly link, and alerts Amanda and Jaky (`jakelinj@crwaldorf.org`).
 
 ---
 
@@ -77,11 +77,11 @@ When a family submits `/visit/` or `/application/`, the system automatically sen
 
 ## Step-by-Step Procedure (End-to-End)
 
-### Step 1 — Application / Inquiry Received *(Automated)*
-1. A family submits either **`/visit/`** (Path A) or **`/application/`** (Path B).
-2. The system creates the family record and child record(s) directly inside **Admin Hub → Section 1 (*Families & Children in Process*)**—replacing the *Potential Students* Google Sheet tab.
-3. Each child's age and estimated grade are calculated automatically against the school's configurable `Age Cutoff Date`.
-4. **Amanda** and **Jaky** receive an automated notification summarizing the family, child(ren), birth dates, intentions, and any allergies/background notes.
+### Step 1 — Application / Inquiry Received *(Live — Automated)*
+1. A family submits either **`/visit/`** (Path A, `POST /api/visit`) or **`/application/`** (Path B, `POST /api/application`).
+2. The system creates the family record and child record(s) directly in the school's admissions store—replacing the *Potential Students* Google Sheet tab (displayed in **Admin Hub → Section 1** once Epic 3 ships).
+3. Each child's age and estimated grade are calculated automatically against the school's configurable `Age Cutoff Date` (`src/domain/age-grade-calculator.js`).
+4. **Amanda** and **Jaky** receive an automated notification summarizing the family, child(ren), birth dates, intentions, and any allergies/background notes, while families receive their bilingual **Welcome Email** (plus subscription to the **12 Monthly Rhythm of the Year** letters with 1-click unsubscribe). If *Community Lots* is checked, `sales@risecostarica.com` is notified automatically within `< 60 seconds`.
 
 ### Step 2 — Director Review, Calendly Interview & Student Placement *(Amanda)*
 1. Amanda reviews the application summary in **Admin Hub → Section 1**.
@@ -175,3 +175,4 @@ On the day of the trial, the system automatically emails the **native Teacher Ob
 | `2026-12-26` | `v1.0 — Planning Baseline` | Created living English SOP integrating [SOP NEW STUDENTS.pdf](SOP%20NEW%20STUDENTS.pdf) with the RISE Waldorf Digital Book & Admin Hub plan (dual entry paths `/visit/` & `/application/`, native Teacher Observation & Family Feedback forms, Pre-Trial & Day-of Visit Checklists, field-trip clash detection, Thursday digest, Day-Before reminder, team Admin Hub accounts for Amanda, Jaky, Anastasia & Justin, and deferred final enrollment paperwork note). |
 | `2026-12-26` | `v1.1 — Epic 1 Live` | Published the bilingual 5-Chapter Interactive Digital Book (`/`, `/waldorf-education/`, `/programs/`, `/our-teachers/`, `/rise-community/`, `/admissions-tuition/`) and standalone `/faq/` (`/es/faq/`) with Warm Literary Organicism tokens, zero-button heroes, sequential chapter footers, `< 50ms` `SnapshotCache`, dynamic teacher/calendar/tuition hydration, and Chapter 5's dual-path admissions & Two-Day Trial overview linking to `/visit/`, `/application/`, and Amanda's Calendly (`https://calendly.com/director-crwaldorf/45min`). Backend automation for `/visit/`, `/application/`, alerts, and `/admin-hub/` remains planned for Epics 2–4. |
 | `2026-12-26` | `v1.1 — Work Plan Added` | Added explicit backlog Stories **2.4** (Native `/application/`, allergies/dietary capture & Amanda Calendly handoff) and **3.5** (Team Admin Hub accounts, Pre-Trial & Day-of Checklists, `field_trip` clash warnings, automated Trial emails & native `/trial/observation/` Teacher Observation Form) to `sprint-status.yaml`, `epics.md`, `epic-1-context.md`, and `EXPERIENCE.md`. |
+| `2026-12-26` | `v1.2 — Epic 2 Live` | Shipped Epic 2 (Stories 2.1–2.4): unified bilingual `/visit/` (`/es/visit/`) with hydrated public School Calendar, repeatable child birth dates, automatic `Age Cutoff Date` age/grade & future-grade waitlist calculation (`src/domain/age-grade-calculator.js`), `< 60s` outbox lot lead routing to `sales@risecostarica.com` (`src/domain/lot-router.js`), immediate bilingual Welcome Letter + **12 Monthly Rhythm of the Year** letters (`January–December`) with 1-click signed `/api/unsubscribe` (`src/domain/letters-engine.js`), and native bilingual `/application/` (`/es/application/`) capturing `allergies_dietary` & `student_background_notes` with Amanda's Calendly handoff and `/apply/` 302 redirect. Upgraded `/_health/` to monitor lot-lead SLA. |
