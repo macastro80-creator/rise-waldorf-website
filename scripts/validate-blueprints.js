@@ -45,16 +45,6 @@ const CHAPTER_SEQUENCE = [
   { rel: 'es/admissions-tuition/index.html', locale: 'es', next: '/es/visit/', visit: '/es/visit/', faq: '/es/faq/' }
 ];
 
-const BOOK_AND_FAQ_PAGES = new Set([
-  ...CHAPTER_SEQUENCE.map((c) => c.rel),
-  'faq/index.html',
-  'es/faq/index.html',
-  'visit/index.html',
-  'es/visit/index.html',
-  'application/index.html',
-  'es/application/index.html'
-]);
-
 const CHAPTER_BY_REL = new Map(CHAPTER_SEQUENCE.map((c) => [c.rel, c]));
 
 function walkFiles(dirPath, extFilter) {
@@ -194,15 +184,10 @@ function runValidation(options = { quiet: false }) {
         );
       }
 
-      // Standalone FAQ Invariant (no FAQ accordions or FAQPage JSON-LD inside Cover / Chapters 1-5)
-      if (/class=["'][^"']*\brws-faq-accordion\b/i.test(htmlWithoutComments) || /class=["'][^"']*\brws-accordion\b/i.test(htmlWithoutComments)) {
+      // Standalone FAQ Invariant (no .rws-accordion inside Cover / Chapters 1-5)
+      if (/class=["'][^"']*\brws-accordion\b/i.test(htmlWithoutComments)) {
         errors.push(
-          `[Standalone FAQ Violation] ${relPath} must not embed .rws-faq-accordion or .rws-accordion`
-        );
-      }
-      if (/"FAQPage"/.test(htmlWithoutComments)) {
-        errors.push(
-          `[Standalone FAQ Violation] ${relPath} must not emit FAQPage JSON-LD (exclusive to /faq/ and /es/faq/)`
+          `[Standalone FAQ Violation] ${relPath} must not embed .rws-accordion`
         );
       }
 
@@ -237,8 +222,30 @@ function runValidation(options = { quiet: false }) {
       }
     }
 
-    // Zero v2 Hub Leaks on Cover, Chapters 1-5, and /faq/
-    if (BOOK_AND_FAQ_PAGES.has(relFromSite)) {
+    // Standalone FAQ invariant across ALL non-/faq/ HTML pages
+    if (relFromSite !== 'faq/index.html' && relFromSite !== 'es/faq/index.html') {
+      if (/class=["'][^"']*\brws-faq-accordion\b/i.test(htmlWithoutComments)) {
+        errors.push(
+          `[Standalone FAQ Violation] ${relPath} must not embed .rws-faq-accordion (exclusive to /faq/ and /es/faq/)`
+        );
+      }
+      if (/"FAQPage"/.test(htmlWithoutComments)) {
+        errors.push(
+          `[Standalone FAQ Violation] ${relPath} must not emit FAQPage JSON-LD (exclusive to /faq/ and /es/faq/)`
+        );
+      }
+    }
+
+    // Zero v2 Hub Leaks across ALL public pages (excludes v2 hubs themselves, hub-gate, and _specimen)
+    const isV2HubExempt =
+      relFromSite.startsWith('parents-hub/') ||
+      relFromSite.startsWith('es/parents-hub/') ||
+      relFromSite.startsWith('teachers-hub/') ||
+      relFromSite.startsWith('es/teachers-hub/') ||
+      relFromSite.startsWith('hub-gate/') ||
+      relFromSite.startsWith('es/hub-gate/') ||
+      relFromSite.startsWith('_specimen/');
+    if (!isV2HubExempt) {
       if (/\/(?:es\/)?parents-hub\/|\/(?:es\/)?teachers-hub\//i.test(htmlWithoutComments)) {
         errors.push(
           `[v2 Hub Leak] ${relPath} must not link to /parents-hub/ or /teachers-hub/ in v1`
